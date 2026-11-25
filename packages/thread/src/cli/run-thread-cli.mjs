@@ -31,4 +31,4 @@ const runThreadBin = async (argv, layer = EMPTY_LAYER) => {
   return 1;
 };
 
-export { runThread, runThreadBin, runThreadCli, threadVerbNames };
+export { runThreadBin, runThreadCli, threadVerbNames };

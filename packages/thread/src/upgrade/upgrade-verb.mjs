@@ -31,7 +31,7 @@ const run = async (positional, options, ctx) => {
   return upgradeInWorktree(plan, { review: !flag(options, 'no-review') }, ctx);
 };
 
-/** @type {import('../workspace/workspace.type.mjs').Verb} */
+/** @type {import('@drizztdourden08/standards/thread/types').Verb} */
 const upgradeVerb = { usage: USAGE, run };
 
 export { upgradeVerb };

@@ -4,7 +4,7 @@ import { CHECK_EXIT } from './upgrade.constants.mjs';
 
 /**
  * @param {import('./upgrade.type.mjs').UpgradePlan} plan
- * @param {import('../workspace/workspace.type.mjs').ThreadContext} ctx
+ * @param {import('@drizztdourden08/standards/thread/types').ThreadContext} ctx
  * @returns {number} 0 up to date, 1 behind
  */
 const checkUpgrade = (plan, ctx) => {

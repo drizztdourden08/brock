@@ -47,7 +47,7 @@ const afterLaunch = (worktree) => {
 };
 
 /**
- * @returns {import('../workspace/workspace.type.mjs').ProvisionStep}
+ * @returns {import('@drizztdourden08/standards/thread/types').ProvisionStep}
  */
 const brockProfile = () => ({ name: 'brock-profile', run, afterLaunch });
 

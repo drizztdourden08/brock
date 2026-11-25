@@ -17,7 +17,7 @@ const run = async (positional, options, ctx) => {
   await handler(options, ctx);
 };
 
-/** @type {import('../workspace/workspace.type.mjs').Verb} */
+/** @type {import('@drizztdourden08/standards/thread/types').Verb} */
 const mobileVerb = { usage: MOBILE_USAGE, run, asks: false };
 
 export { mobileVerb };

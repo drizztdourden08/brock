@@ -17,7 +17,7 @@ const run = async (positional, options, ctx) => {
   return handler(options, ctx);
 };
 
-/** @type {import('../workspace/workspace.type.mjs').Verb} */
+/** @type {import('@drizztdourden08/standards/thread/types').Verb} */
 const linuxVerb = { usage: LINUX_USAGE, run, asks: false };
 
 export { linuxVerb };

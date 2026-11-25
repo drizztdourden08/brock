@@ -4,7 +4,7 @@ import { afterPrewarm } from './prewarm.mjs';
 import { sharedBuildRestorer } from './shared-build-restorer.mjs';
 
 /**
- * @param {{ appDir: string, worktree: import('../workspace/workspace.type.mjs').WorktreeContext, prod: boolean }} request
+ * @param {{ appDir: string, worktree: import('@drizztdourden08/standards/thread/types').WorktreeContext, prod: boolean }} request
  * @returns {Promise<(start: () => import('node:child_process').ChildProcess) => Promise<import('node:child_process').ChildProcess>>} waits for the prewarm, syncs, restores the shared build
  */
 const brockBeforeLaunch = async ({ appDir, worktree, prod }) => {

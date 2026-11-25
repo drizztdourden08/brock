@@ -22,7 +22,7 @@ const assertCommand = (value, key) => {
 
 /**
  * @param {string} rootDir
- * @param {import('../workspace/workspace.type.mjs').Workspace & { mobile?: object }} workspace
+ * @param {import('@drizztdourden08/standards/thread/types').Workspace & { mobile?: object }} workspace
  * @param {{ release?: boolean }} [opts]
  * @returns {MobileConfig}
  */

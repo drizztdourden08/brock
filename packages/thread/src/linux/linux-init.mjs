@@ -24,7 +24,7 @@ const keyStep = (host) => (process.platform === 'win32'
   : `ssh-copy-id you@${host}`);
 
 /**
- * @param {import('../workspace/workspace.type.mjs').ThreadContext} ctx
+ * @param {import('@drizztdourden08/standards/thread/types').ThreadContext} ctx
  */
 const linuxInit = (ctx) => {
   const file = machineFile(ctx.workspace.name);

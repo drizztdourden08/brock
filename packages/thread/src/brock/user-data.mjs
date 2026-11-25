@@ -3,7 +3,7 @@ import { mkdirSync } from 'node:fs';
 import { join } from 'node:path';
 
 /**
- * @returns {import('../workspace/workspace.type.mjs').ProvisionStep}
+ * @returns {import('@drizztdourden08/standards/thread/types').ProvisionStep}
  */
 const userDataStep = () => ({
   name: 'user-data',

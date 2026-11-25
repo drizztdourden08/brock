@@ -5,7 +5,7 @@ import { jsonFile } from '@drizztdourden08/standards/thread/kit';
 const STORE = ['.brock', 'profile-config.json'];
 
 /**
- * @param {import('../workspace/workspace.type.mjs').WorktreeContext} worktree
+ * @param {import('@drizztdourden08/standards/thread/types').WorktreeContext} worktree
  * @returns {{ dataDir: string, profileDir: string, profile: ReturnType<typeof jsonFile>, config: ReturnType<typeof jsonFile>, appState: ReturnType<typeof jsonFile>, store: ReturnType<typeof jsonFile> }}
  */
 const profilePaths = (worktree) => {

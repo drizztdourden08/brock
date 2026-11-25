@@ -39,8 +39,8 @@ const stateRefusal = (states) => (worktree, state) => {
 const productionProblem = (appDir) => buildIfStale(appDir) ?? (existsSync(join(appDir, DIST_SERVER)) ? null : `${DIST_SERVER} is missing`);
 
 /**
- * @param {{ app?: string, userData?: string, states?: import('../launch/state-hooks.mjs').StatesHook | null }} [options]
- * @returns {import('../workspace/workspace.type.mjs').LaunchTarget}
+ * @param {{ app?: string, userData?: string, states?: import('@drizztdourden08/standards/thread/types').StatesHook | null }} [options]
+ * @returns {import('@drizztdourden08/standards/thread/types').LaunchTarget}
  */
 const serverTarget = ({ app = '.', userData = '.user-data', states = null } = {}) => {
   const dirs = targetDirs(app, userData);

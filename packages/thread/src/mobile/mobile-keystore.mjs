@@ -7,7 +7,7 @@ import { mobileConfig } from './mobile-config.mjs';
 import { secretLines } from './secret-lines.mjs';
 
 /**
- * @param {import('../workspace/workspace.type.mjs').ThreadContext} ctx
+ * @param {import('@drizztdourden08/standards/thread/types').ThreadContext} ctx
  * @returns {Promise<void>} makes the keystore only after a yes; never runs gh
  */
 const mobileKeystore = async (ctx) => {

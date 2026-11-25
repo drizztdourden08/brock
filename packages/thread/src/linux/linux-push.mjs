@@ -38,7 +38,7 @@ const installAndLaunch = (remote, machine, settings, ctx) => {
 
 /**
  * @param {Record<string, string | boolean>} options build-only
- * @param {import('../workspace/workspace.type.mjs').ThreadContext} ctx
+ * @param {import('@drizztdourden08/standards/thread/types').ThreadContext} ctx
  */
 const linuxPush = async (options, ctx) => {
   const machine = loadMachine(ctx.workspace.name);

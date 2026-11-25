@@ -7,7 +7,7 @@ import { defaultTarget } from './default-target.mjs';
 import { prewarmStep } from './prewarm-step.mjs';
 import { userDataStep } from './user-data.mjs';
 
-/** @type {import('../workspace/workspace.type.mjs').ThreadLayer} */
+/** @type {import('@drizztdourden08/standards/thread/types').ThreadLayer} */
 const BROCK_LAYER = Object.freeze({
   verbs: Object.freeze({ mobile: mobileVerb, linux: linuxVerb, upgrade: upgradeVerb }),
   commands: BROCK_COMMANDS,

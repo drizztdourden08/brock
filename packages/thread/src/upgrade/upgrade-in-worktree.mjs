@@ -66,7 +66,7 @@ const prepareApps = (worktree, plan, ctx) => {
 /**
  * @param {import('./upgrade.type.mjs').UpgradePlan} plan
  * @param {{ review: boolean }} choice
- * @param {import('../workspace/workspace.type.mjs').ThreadContext} ctx
+ * @param {import('@drizztdourden08/standards/thread/types').ThreadContext} ctx
  * @returns {Promise<number>} 0 green, 1 red
  */
 const upgradeInWorktree = async (plan, { review }, ctx) => {

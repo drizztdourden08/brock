@@ -14,7 +14,7 @@ const reportLines = (check) => [
 ];
 
 /**
- * @param {import('../workspace/workspace.type.mjs').ThreadContext} ctx
+ * @param {import('@drizztdourden08/standards/thread/types').ThreadContext} ctx
  * @returns {number} 0 when every check passed
  */
 const linuxDoctor = (ctx) => {

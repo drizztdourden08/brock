@@ -8,7 +8,7 @@ import { signingEnv } from './signing-env.mjs';
 
 /**
  * @param {Record<string, string | boolean>} options release, out
- * @param {import('../workspace/workspace.type.mjs').ThreadContext} ctx
+ * @param {import('@drizztdourden08/standards/thread/types').ThreadContext} ctx
  */
 const mobileBuild = (options, ctx) => {
   const release = flag(options, 'release');

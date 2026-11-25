@@ -42,7 +42,7 @@ const installAndStart = (adb, serial, config, ctx) => {
 };
 
 /**
- * @param {import('../workspace/workspace.type.mjs').ThreadContext} ctx
+ * @param {import('@drizztdourden08/standards/thread/types').ThreadContext} ctx
  */
 const mobilePush = (ctx) => {
   const config = mobileConfig(ctx.rootDir, ctx.workspace);

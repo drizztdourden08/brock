@@ -15,7 +15,6 @@ const MACHINE_DEFAULTS = Object.freeze({ builder: 'vm', wslDistro: 'Ubuntu-24.04
 const SECRET_KEY = /pass(word|phrase)?|secret|token|credential/i;
 
 const REPO_DEFAULTS = Object.freeze({
-  build: ['pnpm', 'exec', 'brock', 'package'],
   artifactDir: 'release/velopack',
   launchFlags: ['--muted'],
 });

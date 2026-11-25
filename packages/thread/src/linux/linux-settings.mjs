@@ -31,9 +31,9 @@ const firstElectronApp = (workspace, rootDir) => {
 };
 
 const commandOf = (value, fallback) => {
-  if (value === undefined) return [...fallback];
+  if (value === undefined && fallback?.length) return [...fallback];
   if (!Array.isArray(value) || value.length === 0 || value.some((word) => typeof word !== 'string')) {
-    throw new Error('workspace.linux.build must be a non-empty command array, like ["pnpm", "exec", "brock", "package"].');
+    throw new Error('workspace.linux.build must be a non-empty command array, like ["pnpm", "build:linux"]. Without it, set workspace.commands.packageBuild.');
   }
   return value;
 };
@@ -63,7 +63,7 @@ const productOf = async (appRoot, fallback) => {
 
 /**
  * @param {string} rootDir the main checkout
- * @param {{ name: string, targets?: object, linux?: Record<string, any> }} workspace
+ * @param {{ name: string, targets?: object, linux?: Record<string, any>, commands?: { packageBuild?: readonly string[] } }} workspace
  * @returns {Promise<LinuxSettings>}
  */
 const linuxSettings = async (rootDir, workspace) => {
@@ -74,7 +74,7 @@ const linuxSettings = async (rootDir, workspace) => {
   return {
     repoName: workspace.name,
     appDir,
-    build: commandOf(linux.build, REPO_DEFAULTS.build),
+    build: commandOf(linux.build, workspace.commands?.packageBuild),
     artifactDir: typeof linux.artifactDir === 'string' ? linux.artifactDir : REPO_DEFAULTS.artifactDir,
     shares: sharesOf(linux.shares),
     launchFlags: Array.isArray(linux.launchFlags) ? linux.launchFlags : [...REPO_DEFAULTS.launchFlags],

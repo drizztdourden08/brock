@@ -4,9 +4,9 @@ import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { buildIfStale } from './build-if-stale.mjs';
 import { launchSynced } from './ensure-app-synced.mjs';
-import { notReadyWith, targetDirs } from './launch-readiness.mjs';
+import { notReadyWith, targetDirs } from '../launch/launch-readiness.mjs';
 import { brockBin } from './run-brock.mjs';
-import { checkStateWith, stateFlags } from './state-hooks.mjs';
+import { checkStateWith, stateFlags } from '../launch/state-hooks.mjs';
 
 const DIST_SERVER = join('dist', 'server', 'main.mjs');
 
@@ -40,7 +40,7 @@ const stateRefusal = (states) => (worktree, state) => {
 const productionProblem = (appDir) => buildIfStale(appDir) ?? (existsSync(join(appDir, DIST_SERVER)) ? null : `${DIST_SERVER} is missing`);
 
 /**
- * @param {{ app?: string, userData?: string, states?: import('./state-hooks.mjs').StatesHook | null }} [options]
+ * @param {{ app?: string, userData?: string, states?: import('../launch/state-hooks.mjs').StatesHook | null }} [options]
  * @returns {import('../workspace/workspace.type.mjs').LaunchTarget}
  */
 const serverTarget = ({ app = '.', userData = '.user-data', states = null } = {}) => {

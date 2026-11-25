@@ -17,7 +17,7 @@ const assertPluginName = (name) => {
   if (typeof name !== 'string' || !NAME_RULE.test(name)) throw new Error(`definePlugin: "name" must be a lowercase word, got "${name ?? ''}".`);
 };
 
-const stepsOf = (steps = {}) => ({ provision: steps.provision ?? [], build: steps.build ?? [] });
+const stepsOf = (steps = {}) => ({ provision: steps.provision ?? [], build: steps.build ?? [], afterCreate: steps.afterCreate ?? [] });
 
 const definePlugin = (plugin) => {
   assertPluginName(plugin?.name);

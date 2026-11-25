@@ -38,7 +38,7 @@ let envBefore;
 const lines = [];
 
 const wt = (name) => join(main, '.worktrees', name);
-const contextFor = (config) => ({ rootDir: main, workspace: defineWorkspace({ name: 'demo', base: 'main', ...config }), provision: [], targets: {}, log: (line) => lines.push(line) });
+const contextFor = (config) => ({ rootDir: main, workspace: defineWorkspace({ name: 'demo', base: 'main', ...config }), provision: [], afterCreate: [], targets: {}, log: (line) => lines.push(line) });
 const create = (ctx, name, options = {}) => createVerb.run([name], { 'skip-install': true, ...options }, ctx);
 const branchesOf = () => run(main, 'for-each-ref', '--format=%(refname:short)', 'refs/heads/agent/').split(/\r?\n/).filter(Boolean);
 

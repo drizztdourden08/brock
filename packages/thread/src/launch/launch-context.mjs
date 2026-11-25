@@ -1,7 +1,6 @@
 /* @layer tooling-scripts @kind logic */
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
-import { userDataStep } from '../provision/user-data.mjs';
 import { ensurePortSlot } from '../ports/ensure-port-slot.mjs';
 import { assertName, MAIN_CHECKOUT } from '../worktree/paths.mjs';
 import { createWorktreeContext } from '../worktree/worktree-context.mjs';
@@ -10,7 +9,7 @@ import { qualifyName } from '../worktree/qualify-name.mjs';
 const provisionMain = async (worktree, ctx) => {
   if (existsSync(worktree.userData)) return;
   ctx.log(`First launch of the main checkout: provisioning ${worktree.userData}`);
-  for (const step of [userDataStep(), ...ctx.provision]) await step.run(worktree);
+  for (const step of ctx.provision) await step.run(worktree);
 };
 
 /**

@@ -4,9 +4,6 @@ import { basename, join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { defineWorkspace } from './define-workspace.mjs';
 import { WORKSPACE_FILE } from './define-workspace.constants.mjs';
-import { electronTarget } from '../launch/electron-target.mjs';
-
-const APP_MARKER = 'brock.config.ts';
 
 const fallbackName = (rootDir) => {
   try {
@@ -17,21 +14,28 @@ const fallbackName = (rootDir) => {
   }
 };
 
-const implicitWorkspace = (rootDir) => {
-  const targets = existsSync(join(rootDir, APP_MARKER)) ? { app: electronTarget({ app: '.' }) } : {};
-  return defineWorkspace({ name: fallbackName(rootDir), targets });
+const implicitWorkspace = (rootDir, layer) => {
+  const target = layer?.defaultTarget?.(rootDir) ?? null;
+  return defineWorkspace({ name: fallbackName(rootDir), targets: target ? { app: target } : {} });
+};
+
+const withDefaultTarget = (workspace, rootDir) => {
+  if (typeof workspace.defaultTarget !== 'function' || Object.keys(workspace.targets ?? {}).length > 0) return workspace;
+  const target = workspace.defaultTarget(rootDir);
+  return target ? Object.freeze({ ...workspace, targets: { app: target } }) : workspace;
 };
 
 /**
  * @param {string} rootDir the main checkout
+ * @param {import('./workspace.type.mjs').ThreadLayer} [layer] the implicit workspace takes its default target from here
  * @returns {Promise<import('./workspace.type.mjs').Workspace>}
  */
-const loadWorkspace = async (rootDir) => {
+const loadWorkspace = async (rootDir, layer) => {
   const file = join(rootDir, WORKSPACE_FILE);
-  if (!existsSync(file)) return implicitWorkspace(rootDir);
+  if (!existsSync(file)) return implicitWorkspace(rootDir, layer);
   const loaded = (await import(pathToFileURL(file).href)).default;
   if (!loaded || typeof loaded !== 'object' || !loaded.name) throw new Error(`${WORKSPACE_FILE}: export default defineWorkspace({ ... }) is missing.`);
-  return loaded;
+  return withDefaultTarget(loaded, rootDir);
 };
 
 export { loadWorkspace };

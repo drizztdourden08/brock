@@ -1,6 +1,6 @@
 /* @layer tooling-scripts @kind logic */
 import { join } from 'node:path';
-import { jsonFile } from './json-file.mjs';
+import { jsonFile } from '../provision/json-file.mjs';
 
 const STORE = ['.brock', 'profile-config.json'];
 

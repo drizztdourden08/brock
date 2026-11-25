@@ -10,7 +10,7 @@ const REGISTRY = 'https://npm.pkg.github.com';
 const TOKEN_KEY = '//npm.pkg.github.com/:_authToken';
 const IS_WINDOWS = process.platform === 'win32';
 const CHECKOUT = dirname(import.meta.dirname).replace(/\\/g, '/');
-const OVERRIDE = process.env.BROCK_GLOBAL_PREFIX ?? '';
+const OVERRIDE = process.env.THREAD_GLOBAL_PREFIX ?? process.env.BROCK_GLOBAL_PREFIX ?? '';
 
 const say = (line) => process.stderr.write(`${line}\n`);
 const quote = (arg) => (/^[\w@:/.=+-]+$/.test(arg) ? arg : `"${arg.replace(/"/g, '\\"')}"`);

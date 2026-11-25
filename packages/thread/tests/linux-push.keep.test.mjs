@@ -7,6 +7,7 @@ import { wslMountPath } from '../src/linux/build-steps.mjs';
 import { wslDistros } from '../src/linux/linux-checks.mjs';
 import { machineTemplate } from '../src/linux/linux-init.mjs';
 import { machineFile, parseMachine } from '../src/linux/linux-machine.mjs';
+import { BROCK_COMMANDS } from '../src/brock/brock-commands.mjs';
 import { linuxSettings } from '../src/linux/linux-settings.mjs';
 import { wslUncPath } from '../src/linux/private-key.mjs';
 import { bashStdin, remoteTarget, shellQuote } from '../src/linux/remote.mjs';
@@ -96,7 +97,7 @@ describe('K1 the repo settings', { tags: ['critical'] }, () => {
 
   it('defaults to the first electron target, brock package and its AppImage folder', async () => {
     const root = repo();
-    const workspace = { name: 'atlas', targets: { app: { kind: 'electron', appDir: (checkout) => join(checkout.path, 'apps', 'desktop') } } };
+    const workspace = { name: 'atlas', commands: BROCK_COMMANDS, targets: { app: { kind: 'electron', appDir: (checkout) => join(checkout.path, 'apps', 'desktop') } } };
     const settings = await linuxSettings(root, workspace);
     expect(settings).toMatchObject({ repoName: 'atlas', appDir: 'apps/desktop', build: ['pnpm', 'exec', 'brock', 'package'], artifactDir: 'release/velopack', shares: [], launchFlags: ['--muted'], icon: null });
     expect(settings.product).toEqual({ id: 'atlas', name: 'atlas' });

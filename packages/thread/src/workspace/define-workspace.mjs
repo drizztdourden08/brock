@@ -31,6 +31,7 @@ const defineWorkspace = (config) => {
     protectedBranches: [...new Set([...(config.protectedBranches ?? []), config.base ?? WORKSPACE_DEFAULTS.base, ...WORKSPACE_DEFAULTS.protectedBranches])],
   };
   assertTargets(workspace.targets);
+  if (workspace.defaultTarget !== undefined && typeof workspace.defaultTarget !== 'function') throw new Error('brock.workspace.mjs: "defaultTarget" must be a function (rootDir) => launch target.');
   normalizePrefix(workspace.worktrees.prefix ?? '', 'brock.workspace.mjs worktrees.prefix');
   return Object.freeze(workspace);
 };

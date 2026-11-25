@@ -20,7 +20,7 @@
   },
   "exports": {
     ".": "./src/index.mjs",
-    "./cli": "./src/cli/run-thread-cli.mjs",
+    "./cli": "./src/brock/brock-cli.mjs",
     "./ports": "./src/ports/index.mjs",
     "./remote-mode": "./src/local/remote-mode.mjs"
   },

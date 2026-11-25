@@ -4,14 +4,10 @@ import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { dirname, join, normalize } from 'node:path';
 import { automationFlags } from './automation-flags.mjs';
-import { buildIfStale } from './build-if-stale.mjs';
 import { DIST_MAIN, distProblem } from './dist-problem.mjs';
 import { ensureElectronBinary } from './electron-binary.mjs';
-import { launchSynced } from './ensure-app-synced.mjs';
-import { afterPrewarm } from './prewarm.mjs';
 import { notReadyWith, targetDirs } from './launch-readiness.mjs';
 import { reviewDataDir } from './review-data.mjs';
-import { sharedBuildRestorer } from './shared-build-restorer.mjs';
 import { checkStateWith, stateFlags } from './state-hooks.mjs';
 
 const requireFrom = (dir) => createRequire(join(dir, 'package.json'));
@@ -54,25 +50,31 @@ const startProd = (appDir, args, log) => {
   return spawn(electron, [entry, ...args], { windowsHide: false, cwd: appDir, stdio: 'inherit', env });
 };
 
-const productionProblem = (appDir) => buildIfStale(appDir) ?? distProblem(appDir);
+/**
+ * @typedef {object} BeforeLaunchRequest
+ * @property {string} appDir
+ * @property {import('../workspace/workspace.type.mjs').WorktreeContext} worktree
+ * @property {boolean} prod
+ */
 
 /**
- * @param {{ app?: string, userData?: string, states?: import('./state-hooks.mjs').StatesHook | null }} [options]
+ * @typedef {(request: BeforeLaunchRequest) => Promise<(start: () => import('node:child_process').ChildProcess) => Promise<import('node:child_process').ChildProcess> | import('node:child_process').ChildProcess>} BeforeLaunch
+ * Runs before the app starts and returns the function that starts it, so a layer can sync, wait or restore around the spawn.
+ */
+
+/**
+ * @param {{ app?: string, userData?: string, states?: import('./state-hooks.mjs').StatesHook | null, beforeLaunch?: BeforeLaunch | null, buildIfStale?: ((appDir: string) => string | null) | null }} [options]
  * @returns {import('../workspace/workspace.type.mjs').LaunchTarget}
  */
-const electronTarget = ({ app = '.', userData = '.user-data', states = null } = {}) => {
+const electronTarget = ({ app = '.', userData = '.user-data', states = null, beforeLaunch = null, buildIfStale = null } = {}) => {
   const dirs = targetDirs(app, userData);
+  const productionProblem = (appDir) => buildIfStale?.(appDir) ?? distProblem(appDir);
   const launch = async (request) => {
     const { worktree, prod } = request;
     const args = appArgs(request, reviewDataDir(request.passthrough, dirs.userData(worktree)), states);
     const appDir = dirs.app(worktree);
-    await afterPrewarm(appDir, worktree.log);
-    if (prod) return launchSynced(appDir, worktree.log, () => startProd(appDir, args, worktree.log));
-    const restore = await sharedBuildRestorer(appDir);
-    return launchSynced(appDir, worktree.log, () => {
-      restore?.(appDir, { log: (line) => worktree.log(`Main and preload: ${line}`) });
-      return startDev(appDir, args, worktree.log);
-    });
+    const around = beforeLaunch ? await beforeLaunch({ appDir, worktree, prod }) : (start) => start();
+    return around(() => (prod ? startProd(appDir, args, worktree.log) : startDev(appDir, args, worktree.log)));
   };
   return { kind: 'electron', launch, appDir: dirs.app, notReady: notReadyWith(dirs, userData, productionProblem), checkState: checkStateWith(states) };
 };

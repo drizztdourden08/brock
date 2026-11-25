@@ -36,6 +36,12 @@
  */
 
 /**
+ * @typedef {object} AfterCreateStep
+ * @property {string} name
+ * @property {(worktree: WorktreeContext, created: { ctx: ThreadContext, warm: boolean }) => Promise<void> | void} run runs once the worktree is provisioned; warm is true when the build records came over
+ */
+
+/**
  * @typedef {object} BuildStep
  * @property {string} name
  * @property {(worktree: WorktreeContext) => boolean} isStale
@@ -60,7 +66,7 @@
  * @property {string} name
  * @property {Record<string, Verb>} verbs
  * @property {Record<string, LaunchTarget>} targets
- * @property {{ provision: ProvisionStep[], build: BuildStep[] }} steps
+ * @property {{ provision: ProvisionStep[], build: BuildStep[], afterCreate: AfterCreateStep[] }} steps
  * @property {GuardRule[]} guards
  * @property {{ ci?: Record<string, object[]>, release?: Record<string, object[]> }} [workflows] steps for the managed workflows
  */
@@ -79,6 +85,8 @@
  * @typedef {object} WorkspaceSlots
  * @property {string} name the alias and the instance prefix
  * @property {Record<string, LaunchTarget>} targets the first is the default
+ * @property {(rootDir: string) => LaunchTarget | null} [defaultTarget] the target of a workspace that declares none
+ * @property {{ webBuild?: string[], packageBuild?: string[] }} [commands] the web build and package commands the mobile and linux verbs run
  * @property {ProvisionStep[]} provision
  * @property {{ staleDirs: string[], steps: BuildStep[] }} build
  * @property {(string | Plugin)[]} plugins
@@ -89,10 +97,20 @@
 /** @typedef {WorkspaceGit & WorkspaceSlots} Workspace */
 
 /**
+ * @typedef {object} ThreadLayer what the app family on top of the core brings
+ * @property {Record<string, Verb>} verbs
+ * @property {{ webBuild?: readonly string[], packageBuild?: readonly string[] }} commands defaults for workspace.commands
+ * @property {ProvisionStep[]} provision runs before the workspace steps
+ * @property {AfterCreateStep[]} afterCreate
+ * @property {((rootDir: string) => LaunchTarget | null) | null} defaultTarget the target of a workspace file that is missing
+ */
+
+/**
  * @typedef {object} ThreadRegistry
  * @property {Record<string, Verb>} verbs every plugin verb
  * @property {Record<string, LaunchTarget>} targets
  * @property {ProvisionStep[]} provision
+ * @property {AfterCreateStep[]} afterCreate
  * @property {BuildStep[]} build
  * @property {GuardRule[]} guards
  */

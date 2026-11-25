@@ -1,5 +1,4 @@
 /* @layer tooling-scripts @kind logic */
-import { launchVerb } from '../launch/launch-verb.mjs';
 import { createVerb } from './create.mjs';
 import { refreshVerb } from './refresh.mjs';
 import { removeVerb } from './remove.mjs';
@@ -9,7 +8,7 @@ import { baseVerb } from './base.mjs';
 
 const launchSubVerb = {
   usage: '  brock worktree launch <name> <state|none> [--prod] [--visible [--sound]] [passthrough flags]',
-  run: (positional, options, ctx) => launchVerb.run(positional, options, ctx),
+  run: (positional, options, ctx) => ctx.verbs.launch.run(positional, options, ctx),
 };
 
 const SUB_VERBS = Object.freeze({

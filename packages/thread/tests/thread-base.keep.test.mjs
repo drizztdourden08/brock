@@ -85,7 +85,7 @@ beforeEach(() => {
   lines.length = 0;
   gh.calls.length = 0;
   gh.replies = {};
-  ctx = { rootDir: main, workspace: defineWorkspace({ name: 'demo', base: 'main' }), provision: [], targets: {}, log: (line) => lines.push(line) };
+  ctx = { rootDir: main, workspace: defineWorkspace({ name: 'demo', base: 'main' }), provision: [], afterCreate: [], targets: {}, log: (line) => lines.push(line) };
 });
 
 afterEach(() => {

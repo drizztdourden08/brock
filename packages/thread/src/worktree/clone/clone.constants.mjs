@@ -3,7 +3,8 @@ const CLONE_RECORD = '.brock-clone.json';
 const STORE_RECORD = '.brock-store.json';
 const STORE_LAYOUT = 4;
 const STORE_USERS = 'users';
-const STORE_ENV = 'BROCK_MODULES_STORE_DIR';
+const STORE_ENV = 'THREAD_MODULES_STORE_DIR';
+const STORE_ENV_ALIAS = 'BROCK_MODULES_STORE_DIR';
 const STORE_HOME_FOLDERS = ['.brock', 'cache', 'node-modules'];
 const STORE_VOLUME_FOLDERS = ['.brock-store', 'node-modules'];
 const MODULES_STATE = '.modules.yaml';
@@ -23,6 +24,7 @@ export {
   MODULES_STATE,
   STATE_KEYS,
   STORE_ENV,
+  STORE_ENV_ALIAS,
   STORE_HOME_FOLDERS,
   STORE_LAYOUT,
   STORE_RECORD,

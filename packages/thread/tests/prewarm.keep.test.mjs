@@ -4,7 +4,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, describe, expect, it } from 'vitest';
 import { announceJob } from '@drizztdourden08/build-cache/jobs';
-import { afterPrewarm, prewarmRecord } from '../src/launch/prewarm.mjs';
+import { afterPrewarm, prewarmRecord } from '../src/brock/prewarm.mjs';
 
 const made = [];
 afterEach(() => {

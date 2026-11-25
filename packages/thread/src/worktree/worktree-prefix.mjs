@@ -1,7 +1,8 @@
 /* @layer tooling-scripts @kind logic */
 import { normalizePrefix } from './normalize-prefix.mjs';
 
-const ENV_NAME = 'BROCK_WORKTREE_PREFIX';
+const ENV_NAME = 'THREAD_WORKTREE_PREFIX';
+const ENV_ALIAS = 'BROCK_WORKTREE_PREFIX';
 
 const fromFlag = (options) => {
   if (options.prefix === undefined) return null;
@@ -9,7 +10,10 @@ const fromFlag = (options) => {
   return normalizePrefix(options.prefix, '--prefix');
 };
 
-const fromEnv = () => (process.env[ENV_NAME] ? normalizePrefix(process.env[ENV_NAME], ENV_NAME) : null);
+const fromEnv = () => {
+  const name = process.env[ENV_NAME] ? ENV_NAME : ENV_ALIAS;
+  return process.env[name] ? normalizePrefix(process.env[name], name) : null;
+};
 
 const fromConfig = (workspace) => (workspace.worktrees?.prefix ? normalizePrefix(workspace.worktrees.prefix, 'brock.workspace.mjs worktrees.prefix') : null);
 

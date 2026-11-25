@@ -4,7 +4,7 @@ import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { setImmediate } from 'node:timers';
 import { afterEach, describe, expect, it } from 'vitest';
-import { ensureAppSynced, runGuideLater } from '../src/launch/ensure-app-synced.mjs';
+import { ensureAppSynced, runGuideLater } from '../src/brock/ensure-app-synced.mjs';
 
 const apps = [];
 

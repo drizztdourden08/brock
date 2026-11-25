@@ -2,6 +2,7 @@
 import { createThreadContext } from './thread-context.mjs';
 import { parseThreadArgs } from './thread-args.mjs';
 import { CORE_VERBS } from './core-verbs.mjs';
+import { EMPTY_LAYER } from './empty-layer.mjs';
 import { usageFor } from './usage-for.mjs';
 import { fail } from '../log.mjs';
 
@@ -9,17 +10,18 @@ const usageOf = (verbs, workspace) => usageFor(Object.values(verbs).map((verb) =
 
 /**
  * @param {string[]} argv the words after the program name
+ * @param {import('../workspace/workspace.type.mjs').ThreadLayer} [layer]
  * @returns {Promise<number>}
  */
-const runThread = async (argv) => {
+const runThread = async (argv, layer = EMPTY_LAYER) => {
   const [verbName, ...rest] = argv;
   let ctx;
   try {
-    ctx = await createThreadContext();
+    ctx = await createThreadContext(process.cwd(), layer);
   } catch (error) {
     return fail('brock', error.message);
   }
-  const verbs = { ...CORE_VERBS, ...ctx.verbs };
+  const { verbs } = ctx;
   const verb = verbs[verbName];
   if (!verb) {
     console.error(`Unknown verb "${verbName ?? ''}".\n\n${usageOf(verbs, ctx.workspace)}`);
@@ -33,6 +35,6 @@ const runThread = async (argv) => {
   }
 };
 
-const threadVerbNames = () => Object.keys(CORE_VERBS);
+const threadVerbNames = (layer = EMPTY_LAYER) => Object.keys({ ...CORE_VERBS, ...layer.verbs });
 
 export { runThread, threadVerbNames };

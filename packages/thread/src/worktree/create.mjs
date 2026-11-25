@@ -1,6 +1,5 @@
 /* @layer tooling-scripts @kind logic */
 import { existsSync } from 'node:fs';
-import { flag } from '../cli/thread-args.mjs';
 import { tryGit } from '../git.mjs';
 import { assertName } from './paths.mjs';
 import { qualifyName } from './qualify-name.mjs';
@@ -10,21 +9,17 @@ import { installDependencies } from './install.mjs';
 import { cloneArtefacts } from './clone/clone-artefacts.mjs';
 import { threadBase } from './thread-base.mjs';
 import { createWorktreeContext } from './worktree-context.mjs';
-import { userDataStep } from '../provision/user-data.mjs';
 import { portSlotStep } from '../ports/port-slot-step.mjs';
-import { startPrewarm } from '../launch/prewarm.mjs';
 
 const runProvision = async (worktree, ctx) => {
-  for (const step of [userDataStep(), portSlotStep(), ...ctx.provision]) {
+  for (const step of [portSlotStep(), ...ctx.provision]) {
     ctx.log(`Provision: ${step.name}`);
     await step.run(worktree);
   }
 };
 
-const electronAppDirs = (worktree, ctx) => [...new Set(Object.values(ctx.targets).filter((target) => target.kind === 'electron').map((target) => target.appDir(worktree)))];
-
-const prewarmApps = (worktree, ctx) => {
-  for (const dir of electronAppDirs(worktree, ctx)) startPrewarm(dir, ctx.log);
+const runAfterCreate = async (worktree, ctx, warm) => {
+  for (const step of ctx.afterCreate) await step.run(worktree, { ctx, warm });
 };
 
 /**
@@ -77,7 +72,7 @@ const createVerb = {
     if (cloned) lockClone(worktree.path, ctx.rootDir, ctx.log);
     const warm = cloneOutputs(worktree, cloned, ctx);
     await runProvision(worktree, ctx);
-    if (!flag(options, 'skip-install') && !warm) prewarmApps(worktree, ctx);
+    await runAfterCreate(worktree, ctx, warm);
     ctx.log(`"${name}" is ready.`);
     ctx.log(`Worktree: ${worktree.path}`);
     ctx.log(`Launch: ${ctx.workspace.name} worktree launch ${name} none [--visible]`);

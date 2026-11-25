@@ -4,7 +4,6 @@ import { afterPrewarm } from './prewarm.mjs';
 import { sharedBuildRestorer } from './shared-build-restorer.mjs';
 
 /**
- * Waits for the prewarm, restores the shared main and preload build in dev, and syncs the app before the spawn.
  * @type {import('../launch/electron-target.mjs').BeforeLaunch}
  */
 const brockBeforeLaunch = async ({ appDir, worktree, prod }) => {

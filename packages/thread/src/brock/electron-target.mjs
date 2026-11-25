@@ -5,7 +5,7 @@ import { buildIfStale } from './build-if-stale.mjs';
 
 /**
  * @param {Parameters<typeof baseElectronTarget>[0]} [options]
- * @returns {import('../workspace/workspace.type.mjs').LaunchTarget} an electron target wired to the Brock build, sync and prewarm
+ * @returns {import('../workspace/workspace.type.mjs').LaunchTarget} the electron target with the Brock hooks
  */
 const electronTarget = (options = {}) => baseElectronTarget({ beforeLaunch: brockBeforeLaunch, buildIfStale, ...options });
 

@@ -38,7 +38,7 @@
 /**
  * @typedef {object} AfterCreateStep
  * @property {string} name
- * @property {(worktree: WorktreeContext, created: { ctx: ThreadContext, warm: boolean }) => Promise<void> | void} run runs once the worktree is provisioned; warm is true when the build records came over
+ * @property {(worktree: WorktreeContext, created: { ctx: ThreadContext, warm: boolean }) => Promise<void> | void} run runs after provision; warm: build records came over
  */
 
 /**
@@ -86,7 +86,7 @@
  * @property {string} name the alias and the instance prefix
  * @property {Record<string, LaunchTarget>} targets the first is the default
  * @property {(rootDir: string) => LaunchTarget | null} [defaultTarget] the target of a workspace that declares none
- * @property {{ webBuild?: string[], packageBuild?: string[] }} [commands] the web build and package commands the mobile and linux verbs run
+ * @property {{ webBuild?: string[], packageBuild?: string[] }} [commands] the build commands of the mobile and linux verbs
  * @property {ProvisionStep[]} provision
  * @property {{ staleDirs: string[], steps: BuildStep[] }} build
  * @property {(string | Plugin)[]} plugins

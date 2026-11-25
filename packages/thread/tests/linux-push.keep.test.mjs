@@ -108,7 +108,7 @@ describe('K1 the repo settings', { tags: ['critical'] }, () => {
     writeFileSync(join(root, 'apps', 'desktop', 'package.json'), '{}');
     const linux = { app: 'apps/desktop', build: ['pnpm', 'build:linux'], shares: [{ name: 'fixtures', path: 'tests/fixtures' }], launchFlags: [] };
     expect(await linuxSettings(root, { name: 'atlas', linux })).toMatchObject({ build: ['pnpm', 'build:linux'], shares: [{ name: 'fixtures', path: 'tests/fixtures' }], launchFlags: [] });
-    await expect(linuxSettings(root, { name: 'atlas', linux: { shares: [{ name: 'a b', path: 'x' }] } })).rejects.toThrow(/shares/);
+    await expect(linuxSettings(root, { name: 'atlas', commands: BROCK_COMMANDS, linux: { shares: [{ name: 'a b', path: 'x' }] } })).rejects.toThrow(/shares/);
     await expect(linuxSettings(root, { name: 'atlas', linux: { build: [] } })).rejects.toThrow(/build/);
   });
 });

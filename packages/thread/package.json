@@ -21,8 +21,8 @@
   "exports": {
     ".": "./src/index.mjs",
     "./cli": "./src/brock/brock-cli.mjs",
-    "./ports": "./src/ports/index.mjs",
-    "./remote-mode": "./src/local/remote-mode.mjs"
+    "./ports": "./src/brock/ports.mjs",
+    "./remote-mode": "./src/brock/remote-mode.mjs"
   },
   "files": [
     "bin",
@@ -32,7 +32,6 @@
   ],
   "dependencies": {
     "@drizztdourden08/build-cache": "workspace:*",
-    "@drizztdourden08/standards": ">=0.11.0 <1",
-    "yaml": "^2.9.1"
+    "@drizztdourden08/standards": ">=0.18.0 <1"
   }
 }

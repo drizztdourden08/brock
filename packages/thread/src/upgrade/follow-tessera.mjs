@@ -1,8 +1,7 @@
 /* @layer tooling-scripts @kind logic */
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { jsonFile } from '../provision/json-file.mjs';
-import { readYamlScalar, yamlScalar } from '../yaml/yaml-scalar.mjs';
+import { jsonFile, readYamlScalar, yamlScalar } from '@drizztdourden08/standards/thread/kit';
 import { CATALOG_SPEC, DEPENDENCY_BLOCKS, LOCAL_SPEC, TESSERA_PACKAGE } from './upgrade.constants.mjs';
 
 const CATALOG_LINE = new RegExp(String.raw`^([ \t]+['"]?${TESSERA_PACKAGE.replace('/', String.raw`\/`)}['"]?:[ \t]*)(\S.*?)[ \t]*$`, 'm');

@@ -1,7 +1,7 @@
 /* @layer tooling-scripts @kind logic */
 import { existsSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
-import { jsonFile } from '../provision/json-file.mjs';
+import { jsonFile } from '@drizztdourden08/standards/thread/kit';
 import { BROCK_PACKAGE, BUILD_PACKAGE } from './upgrade.constants.mjs';
 
 const packageOf = (dir) => jsonFile(join(dir, 'package.json')).read();

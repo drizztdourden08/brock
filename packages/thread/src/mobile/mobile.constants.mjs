@@ -4,6 +4,7 @@ const MOBILE_DEFAULTS = Object.freeze({ syncCommand: ['npx', 'cap', 'sync'], gra
 const CONVENTION = Object.freeze({
   dir: '.',
   config: 'capacitor.config.json',
+  webBuild: ['pnpm', 'exec', 'brock', 'web', 'build'],
   syncCommand: ['pnpm', 'exec', 'cap', 'sync'],
 });
 

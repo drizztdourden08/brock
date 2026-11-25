@@ -1,8 +1,7 @@
 /* @layer tooling-scripts @kind logic */
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { jsonFile } from '../provision/json-file.mjs';
-import { readYamlScalar } from '../yaml/yaml-scalar.mjs';
+import { jsonFile, readYamlScalar } from '@drizztdourden08/standards/thread/kit';
 import { npm, scopeRegistry } from './npm-view.mjs';
 import { REACT_PACKAGE, TESSERA_PACKAGE, WORKSPACE_FILE } from './upgrade.constants.mjs';
 

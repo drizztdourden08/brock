@@ -1,13 +1,7 @@
 /* @layer tooling-scripts @kind logic */
 import { rmSync } from 'node:fs';
 import { join } from 'node:path';
-import { git } from '../git.mjs';
-import { NO_PURGE_PROMPT } from '../pnpm.constants.mjs';
-import { createVerb } from '../worktree/create.mjs';
-import { commitVerb } from '../worktree/commit.mjs';
-import { excludeLocally } from '../worktree/exclude-worktrees.mjs';
-import { worktreePathFor } from '../worktree/paths.mjs';
-import { qualifyName } from '../worktree/qualify-name.mjs';
+import { NO_PURGE_PROMPT, commitVerb, createVerb, excludeLocally, git, qualifyName, worktreePathFor } from '@drizztdourden08/standards/thread/kit';
 import { bumpApp } from './bump-app.mjs';
 import { changelogBetween } from './changelog-between.mjs';
 import { gateSteps } from './gate-steps.mjs';

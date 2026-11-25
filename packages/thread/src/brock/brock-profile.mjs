@@ -1,6 +1,6 @@
 /* @layer tooling-scripts @kind logic */
 import { mkdirSync } from 'node:fs';
-import { excludeLocally } from '../worktree/exclude-worktrees.mjs';
+import { excludeLocally } from '@drizztdourden08/standards/thread/kit';
 import { profilePaths } from './profile-paths.mjs';
 
 const STORE_EXCLUDE = '/.brock/profile-config.json';

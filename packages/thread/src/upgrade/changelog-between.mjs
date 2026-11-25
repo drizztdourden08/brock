@@ -1,7 +1,7 @@
 /* @layer tooling-scripts @kind logic */
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { tryGh } from '../gh.mjs';
+import { tryGh } from '@drizztdourden08/standards/thread/kit';
 import { compareVersions } from './compare-versions.mjs';
 import { BROCK_PACKAGE, BROCK_REPO, BROCK_SCOPE, BUILD_PACKAGE } from './upgrade.constants.mjs';
 

@@ -1,8 +1,7 @@
 /* @layer tooling-scripts @kind logic */
 import { existsSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
-import { linkSpec } from '../links/link-spec.mjs';
-import { jsonFile } from '../provision/json-file.mjs';
+import { jsonFile, linkSpec } from '@drizztdourden08/standards/thread/kit';
 import { BROCK_PACKAGE, CHECKOUT_PACKAGE_DIRS, DEPENDENCY_BLOCKS } from './upgrade.constants.mjs';
 
 const packagesUnder = (dir) =>

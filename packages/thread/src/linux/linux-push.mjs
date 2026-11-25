@@ -1,7 +1,6 @@
 /* @layer tooling-scripts @kind logic */
 import { resolve } from 'node:path';
-import { flag } from '../cli/thread-args.mjs';
-import { checkoutRoot } from '../ports/checkout-root.mjs';
+import { checkoutRoot, flag } from '@drizztdourden08/standards/thread/kit';
 import { buildInVm, buildInWsl, mountShare } from './build-steps.mjs';
 import { SCRIPT_FILES, SHARE_PREFIX } from './linux.constants.mjs';
 import { loadMachine } from './linux-machine.mjs';

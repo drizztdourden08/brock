@@ -1,6 +1,8 @@
 <!-- @layer docs @kind doc -->
 # @drizztdourden08/brock-thread
 
+The core of the thread lifecycle (worktrees, launch, pr, ci, release, replay, ports, plugins, the launcher) lives in `@drizztdourden08/standards/thread`. brock-thread is the Brock layer on top of it: the `upgrade`, `mobile` and `linux` verbs, the electron launch hooks (the shared build restore, the sync before a launch, the build when stale), the background prewarm after a worktree is created, the user data and profile setup, and the electron binary kept in the build cache. The public paths are the same: `.`, `./cli`, `./ports`, `./remote-mode` and the `brock-thread` bin.
+
 The thread lifecycle every Brock repo runs: one git worktree per piece of work, launched in isolation, committed through the repo hooks and published through two verbs that ask.
 
 ```
@@ -23,7 +25,7 @@ A hidden launch passes `--no-focus --muted`, which makes it an automation launch
 
 `worktree create` and `upgrade` start the new worktree from `origin/<base>` after a fetch (the thread base, see Thread bases), or from the local base branch when it is ahead of origin. When the two have diverged they stop and say so; `--from <ref>` picks the start by hand. `worktree create --skip-install` adds the worktree and runs its provision steps with no `pnpm install`, at the root or in a target app, for a thread that only writes a file, such as a release note. `launch` runs `brock sync --if-stale` in the app first, so a fresh checkout whose `.brock` is ignored or old launches with its generated files, and it stops with the sync's message instead of starting a renderer whose entry imports a missing file.
 
-`worktree refresh` (and `finish` and `remove`) stop on uncommitted changes, but not on the untracked files the worktree setup writes itself: `CLAUDE.md`, `.ai-config.json`, `.mcp.json`, `.brock-port-slot` and `.user-data/` (the list is in `src/worktree/generated-files.constants.mjs`). A tracked file with changes, even a tracked `CLAUDE.md`, and any other untracked file still block.
+`worktree refresh` (and `finish` and `remove`) stop on uncommitted changes, but not on the untracked files the worktree setup writes itself: `CLAUDE.md`, `.ai-config.json`, `.mcp.json`, `.brock-port-slot` and `.user-data/` (the list is in `@drizztdourden08/standards`). A tracked file with changes, even a tracked `CLAUDE.md`, and any other untracked file still block.
 
 `worktree create` clones instead of installing when it can. When the main checkout, or the newest other worktree, has `node_modules` installed from a lockfile byte for byte equal to the new worktree's `pnpm-lock.yaml`, the new `node_modules` is made of links only: packages point into a shared copy of that checkout's package store (built once per lockfile, under `~/.brock/cache/node-modules` or `<volume>/.brock-store/node-modules`, or `BROCK_MODULES_STORE_DIR`), workspace packages into the new worktree. No link points into the source checkout. The content-keyed build records (`node_modules/.vite/brock-build-reuse`) come over too, and the generated outputs (`dist`, `guide`, brand icons) when the source's app folder matches the new commit, so the first launch reuses the main and preload bundles. No match, a link to nothing or any failure runs `pnpm install` as before; `--no-clone` always does. A plain `pnpm install` in a cloned worktree asks to recreate `node_modules` and never writes into the shared store. See [docs/worktree-clone.md](../../docs/worktree-clone.md).
 

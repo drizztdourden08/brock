@@ -1,7 +1,7 @@
 /* @layer tooling-scripts @kind logic */
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
-import { jsonFile } from '../provision/json-file.mjs';
+import { jsonFile } from '@drizztdourden08/standards/thread/kit';
 import { renderReport } from './render-report.mjs';
 import { MIGRATIONS_FILE, REPORT_FILE } from './upgrade.constants.mjs';
 

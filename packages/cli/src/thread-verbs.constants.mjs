@@ -1,6 +1,7 @@
 /* @layer tooling-scripts @kind constants */
+import { threadVerbNames } from '@drizztdourden08/brock-thread/cli';
 
-const THREAD_VERBS = Object.freeze(new Set(['worktree', 'launch', 'pr', 'mobile', 'linux', 'release', 'upgrade', 'ci', 'replay']));
+const THREAD_VERBS = Object.freeze(new Set(threadVerbNames()));
 
 const GITHUB_VERBS = Object.freeze(new Set(['release', 'pr', 'replay', 'publish']));
 

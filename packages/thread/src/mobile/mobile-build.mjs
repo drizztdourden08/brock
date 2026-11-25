@@ -1,7 +1,7 @@
 /* @layer tooling-scripts @kind logic */
 import { copyFileSync, mkdirSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
-import { flag } from '../cli/thread-args.mjs';
+import { flag } from '@drizztdourden08/standards/thread/kit';
 import { buildApk } from './build-apk.mjs';
 import { mobileConfig } from './mobile-config.mjs';
 import { signingEnv } from './signing-env.mjs';

@@ -1,8 +1,7 @@
 /* @layer tooling-scripts @kind logic */
 import { join, relative } from 'node:path';
 import { workspaceDirs } from '@drizztdourden08/standards/structure';
-import { keepCrossDriveLinks } from '../links/keep-cross-drive-links.mjs';
-import { jsonFile } from '../provision/json-file.mjs';
+import { jsonFile, keepCrossDriveLinks } from '@drizztdourden08/standards/thread/kit';
 import { appDirs } from './app-dirs.mjs';
 import { followBrockCatalog } from './follow-brock-catalog.mjs';
 import { followBrockPin } from './follow-brock-pin.mjs';

@@ -2,11 +2,10 @@
 import { spawn } from 'node:child_process';
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
+import { checkStateWith, notReadyWith, stateFlags, targetDirs } from '@drizztdourden08/standards/thread/kit';
 import { buildIfStale } from './build-if-stale.mjs';
 import { launchSynced } from './ensure-app-synced.mjs';
-import { notReadyWith, targetDirs } from '../launch/launch-readiness.mjs';
 import { brockBin } from './run-brock.mjs';
-import { checkStateWith, stateFlags } from '../launch/state-hooks.mjs';
 
 const DIST_SERVER = join('dist', 'server', 'main.mjs');
 

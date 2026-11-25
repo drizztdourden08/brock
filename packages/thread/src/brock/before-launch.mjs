@@ -1,0 +1,19 @@
+/* @layer tooling-scripts @kind logic */
+import { launchSynced } from './ensure-app-synced.mjs';
+import { afterPrewarm } from './prewarm.mjs';
+import { sharedBuildRestorer } from './shared-build-restorer.mjs';
+
+/**
+ * @param {{ appDir: string, worktree: import('../workspace/workspace.type.mjs').WorktreeContext, prod: boolean }} request
+ * @returns {Promise<(start: () => import('node:child_process').ChildProcess) => Promise<import('node:child_process').ChildProcess>>} waits for the prewarm, syncs, restores the shared build
+ */
+const brockBeforeLaunch = async ({ appDir, worktree, prod }) => {
+  await afterPrewarm(appDir, worktree.log);
+  const restore = prod ? null : await sharedBuildRestorer(appDir);
+  return (start) => launchSynced(appDir, worktree.log, () => {
+    restore?.(appDir, { log: (line) => worktree.log(`Main and preload: ${line}`) });
+    return start();
+  });
+};
+
+export { brockBeforeLaunch };

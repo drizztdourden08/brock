@@ -1,7 +1,4 @@
 /* @layer tooling-scripts @kind constants */
-const BROCK_COMMANDS = Object.freeze({
-  webBuild: Object.freeze(['pnpm', 'exec', 'brock', 'web', 'build']),
-  packageBuild: Object.freeze(['pnpm', 'exec', 'brock', 'package']),
-});
+const BROCK_COMMANDS = Object.freeze({ gate: Object.freeze(['pnpm', 'exec', 'brock', 'gate']) });
 
 export { BROCK_COMMANDS };

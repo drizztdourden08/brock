@@ -1,6 +1,5 @@
 /* @layer tooling-scripts @kind logic */
-import { flag } from '../cli/thread-args.mjs';
-import { fail } from '../log.mjs';
+import { fail, flag } from '@drizztdourden08/standards/thread/kit';
 import { checkUpgrade } from './check-upgrade.mjs';
 import { compareVersions } from './compare-versions.mjs';
 import { planUpgrade } from './plan-upgrade.mjs';

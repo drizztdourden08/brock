@@ -1,12 +1,13 @@
 /* @layer tooling-scripts @kind logic */
-import { electronTarget as baseElectronTarget } from '../launch/electron-target.mjs';
-import { brockBeforeLaunch } from './brock-before-launch.mjs';
+import { electronTarget as standardsTarget } from '@drizztdourden08/standards/thread/kit';
+import { brockBeforeLaunch } from './before-launch.mjs';
 import { buildIfStale } from './build-if-stale.mjs';
+import { ensureElectronBinary } from './electron-binary.mjs';
 
 /**
- * @param {Parameters<typeof baseElectronTarget>[0]} [options]
- * @returns {import('../workspace/workspace.type.mjs').LaunchTarget} the electron target with the Brock hooks
+ * @param {Parameters<typeof standardsTarget>[0]} [options]
+ * @returns {import('../workspace/workspace.type.mjs').LaunchTarget} the standards electron target with the Brock hooks
  */
-const electronTarget = (options = {}) => baseElectronTarget({ beforeLaunch: brockBeforeLaunch, buildIfStale, ...options });
+const electronTarget = (options = {}) => standardsTarget({ beforeLaunch: brockBeforeLaunch, buildIfStale, ensureBinary: ensureElectronBinary, ...options });
 
 export { electronTarget };

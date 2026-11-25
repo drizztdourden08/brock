@@ -1,6 +1,6 @@
 /* @layer tooling-scripts @kind logic */
 import { brockInstallOf } from './brock-install.mjs';
-import { NO_PURGE_PROMPT } from '../pnpm.constants.mjs';
+import { NO_PURGE_PROMPT } from '@drizztdourden08/standards/thread/kit';
 import { coversEveryPackage } from './covers-every-package.mjs';
 import { runIn } from './run-in.mjs';
 import { GATE_SCRIPTS, MIGRATIONS_FILE } from './upgrade.constants.mjs';

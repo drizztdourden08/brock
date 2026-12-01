@@ -45,7 +45,7 @@ const writeDevMarker = (rootDir) => {
 
 /**
  * @param {string} rootDir the app root
- * @returns {number | null} the pid of the live dev run, or null when none; a stale marker is removed
+ * @returns {number | null} the live dev pid, else null (drops a stale marker)
  */
 const liveDevPid = (rootDir) => {
   if (!existsSync(markerPath(rootDir))) return null;
@@ -58,7 +58,7 @@ const liveDevPid = (rootDir) => {
 /**
  * @param {string} rootDir the app root
  * @param {boolean} [force] skip the check
- * @returns {boolean} true when the build must not go on (the message is already printed)
+ * @returns {boolean} true when the build must stop (message printed)
  */
 const refuseBuildDuringDev = (rootDir, force = false) => {
   if (force) return false;

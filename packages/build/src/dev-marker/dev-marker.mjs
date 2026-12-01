@@ -71,4 +71,4 @@ const refuseBuildDuringDev = (rootDir, force = false) => {
   return true;
 };
 
-export { liveDevPid, refuseBuildDuringDev, writeDevMarker };
+export { refuseBuildDuringDev, writeDevMarker };

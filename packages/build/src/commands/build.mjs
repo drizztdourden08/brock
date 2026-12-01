@@ -1,4 +1,5 @@
 /* @layer tooling-scripts @kind logic */
+import { refuseBuildDuringDev } from '../dev-marker/dev-marker.mjs';
 import { buildStaleReason } from '../freshness/build-stale-reason.mjs';
 import { appShape } from '../platforms/server/app-shape.mjs';
 import { runElectronVite } from './electron-vite.mjs';
@@ -9,6 +10,7 @@ import { runServer } from './server.mjs';
  * @returns {Promise<number>} exit code
  */
 const buildApp = async (ctx) => {
+  if (refuseBuildDuringDev(ctx.rootDir, ctx.force)) return 2;
   const shape = appShape(ctx.rootDir);
   if (shape.windowless) return runServer({ rootDir: ctx.rootDir, args: ['build'] });
   const code = await runElectronVite('build', ctx);

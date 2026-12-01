@@ -25,7 +25,6 @@ const readMarker = (rootDir) => {
 };
 
 /**
- * Records that a dev run owns this app's dist folder, and clears the record when the run ends.
  * @param {string} rootDir the app root
  * @returns {() => void} removes the marker now (also runs on exit and on signals)
  */
@@ -45,9 +44,8 @@ const writeDevMarker = (rootDir) => {
 };
 
 /**
- * Looks for a live dev run in this app. A stale marker (dead pid) is removed.
  * @param {string} rootDir the app root
- * @returns {number | null} the pid of the live dev run, or null when none
+ * @returns {number | null} the pid of the live dev run, or null when none; a stale marker is removed
  */
 const liveDevPid = (rootDir) => {
   if (!existsSync(markerPath(rootDir))) return null;
@@ -58,7 +56,6 @@ const liveDevPid = (rootDir) => {
 };
 
 /**
- * Refuses a build while a dev run owns dist, unless forced.
  * @param {string} rootDir the app root
  * @param {boolean} [force] skip the check
  * @returns {boolean} true when the build must not go on (the message is already printed)

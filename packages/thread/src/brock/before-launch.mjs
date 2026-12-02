@@ -1,4 +1,5 @@
 /* @layer tooling-scripts @kind logic */
+import { markDevRun } from './dev-run-marker.mjs';
 import { launchSynced } from './ensure-app-synced.mjs';
 import { afterPrewarm } from './prewarm.mjs';
 import { sharedBuildRestorer } from './shared-build-restorer.mjs';
@@ -12,7 +13,7 @@ const brockBeforeLaunch = async ({ appDir, worktree, prod }) => {
   const restore = prod ? null : await sharedBuildRestorer(appDir);
   return (start) => launchSynced(appDir, worktree.log, () => {
     restore?.(appDir, { log: (line) => worktree.log(`Main and preload: ${line}`) });
-    return start();
+    return prod ? start() : markDevRun(appDir, start());
   });
 };
 

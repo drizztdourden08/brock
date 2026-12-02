@@ -1,5 +1,12 @@
 # @drizztdourden08/brock-electron
 
+## 0.124.1
+
+### Patch Changes
+
+- 519b414: `ctx.log` now also writes to `main-console.log`, so boot-time service errors reach the main log file even before the window opens.
+  - @drizztdourden08/brock-core@0.124.1
+
 ## 0.124.0
 
 ### Patch Changes

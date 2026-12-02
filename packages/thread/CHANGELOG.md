@@ -1,5 +1,12 @@
 # @drizztdourden08/brock-thread
 
+## 0.124.1
+
+### Patch Changes
+
+- 9a2fe92: `worktree launch` now records its dev run too, so `brock build` refuses while that run is live, not only under `brock dev`.
+  - @drizztdourden08/build-cache@0.124.1
+
 ## 0.124.0
 
 ### Minor Changes

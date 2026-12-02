@@ -1,5 +1,16 @@
 # @drizztdourden08/brock-build
 
+## 0.124.1
+
+### Patch Changes
+
+- e2d4159: `brock build` now refuses to run while `brock dev` is live in the same app, since both write dist; `--force` overrides it.
+- Updated dependencies [9a2fe92]
+  - @drizztdourden08/brock-thread@0.124.1
+  - @drizztdourden08/brock-core@0.124.1
+  - @drizztdourden08/brock-lint-config@0.124.1
+  - @drizztdourden08/build-cache@0.124.1
+
 ## 0.124.0
 
 ### Patch Changes

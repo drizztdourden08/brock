@@ -29,7 +29,9 @@ import { servicesProxy } from '../services/services-proxy';
 import { openRouter } from '../open/open-router';
 import { createAppBridge } from '../bridge/create-app-bridge';
 import { bridgeFileName } from '../bridge/bridge-file-name';
+import { appendMainLog } from '../logs/append-main-log';
 import { clockStamp } from '../logs/clock-stamp';
+import { rawConsole } from '../logs/raw-console';
 import { mainI18n } from '../i18n/main-i18n';
 
 const createMainContext = ({ product, flags, instance, profileHooks, dataDomains = [], icon, bridge }: ContextInput): MainContext => {
@@ -46,7 +48,8 @@ const createMainContext = ({ product, flags, instance, profileHooks, dataDomains
   };
 
   const log = (message: string, level: MainLogLevel = 'info'): void => {
-    console[level](`${clockStamp()} [main] ${message}`);
+    rawConsole[level](`${clockStamp()} [main] ${message}`);
+    appendMainLog(level, `[main] ${message}`);
     emitToWindow('log:entry', { channel: 'main', level, message });
   };
 

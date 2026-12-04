@@ -1,7 +1,7 @@
 /* @layer tooling-scripts @kind constants */
 const ALWAYS_INCLUDED = ['react', 'react/jsx-runtime', 'react/jsx-dev-runtime', 'react-dom', 'react-dom/client'];
 const TESSERA_PACKAGE = '@drizztdourden08/tessera';
-const NON_RENDERER_ENTRIES = new Set(['main', 'preload', 'splash-preload', 'node', 'zip', 'worker', 'cli', 'config', 'ensure-wasm', 'augment', 'package.json']);
+const NON_RENDERER_ENTRIES = new Set(['main', 'preload', 'splash-preload', 'node', 'zip', 'worker', 'cli', 'config', 'ensure-wasm', 'ensure-addon', 'augment', 'package.json']);
 const ENTRY_CONDITIONS = ['browser', 'import', 'module', 'default'];
 const DECLARATION_FILE = /\.d\.[cm]?ts$/;
 const SOURCE_FILE = /\.(?:[cm]?[jt]sx?)$/;

@@ -23,6 +23,18 @@ const threadDirOf = (packageDir) => {
   }
 };
 
+const LOCAL_MODE = join('src', 'local', 'remote-mode.mjs');
+const STANDARDS_LOCAL_MODE = join('node_modules', '@drizztdourden08', 'standards', 'thread', LOCAL_MODE);
+
+const standardsHasLocalMode = (threadDir) => {
+  for (let dir = threadDir; ; dir = dirname(dir)) {
+    if (existsSync(join(dir, STANDARDS_LOCAL_MODE))) return true;
+    if (dirname(dir) === dir) return false;
+  }
+};
+
+const knowsLocalMode = (threadDir) => existsSync(join(threadDir, LOCAL_MODE)) || standardsHasLocalMode(threadDir);
+
 /**
  * @typedef {object} RunnerPackage
  * @property {string} label the package name and version
@@ -37,7 +49,7 @@ const runnerPackage = (bin) => {
   const packageDir = dirname(dirname(bin));
   const { name, version } = manifestOf(packageDir);
   const threadDir = threadDirOf(packageDir);
-  const hasLocalMode = threadDir !== null && existsSync(join(threadDir, 'src', 'local', 'remote-mode.mjs'));
+  const hasLocalMode = threadDir !== null && knowsLocalMode(threadDir);
   return { label: `${name.split('/').pop()} ${version}`, hasLocalMode };
 };
 

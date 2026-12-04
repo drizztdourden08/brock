@@ -59,6 +59,13 @@ describe('K5 local mode with a stale runner', { tags: ['critical'] }, () => {
     expect(runnerPackage(threadPackage(folder(), false))).toEqual({ label: 'brock-thread 0.116.0', hasLocalMode: false });
   });
 
+  it('finds local mode in the standards thread that brock-thread re-exports', () => {
+    const dir = folder();
+    const bin = threadPackage(dir, false);
+    write(join(dir, 'node_modules', '@drizztdourden08', 'standards', 'thread', 'src', 'local', 'remote-mode.mjs'), '');
+    expect(runnerPackage(bin).hasLocalMode).toBe(true);
+  });
+
   it('counts a brock-build whose brock-thread has no local mode as stale', () => {
     expect(runnerPackage(staleBuild())).toEqual({ label: 'brock-build 0.1.0', hasLocalMode: false });
   });

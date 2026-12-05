@@ -1,5 +1,15 @@
 # @drizztdourden08/brock-catalog
 
+## 0.124.3
+
+### Patch Changes
+
+- c0c29fe: Every package is now MIT licensed, with an MIT LICENSE file at the repo root.
+- Updated dependencies [c0c29fe]
+  - @drizztdourden08/brock-core@0.124.3
+  - @drizztdourden08/brock-electron@0.124.3
+  - @drizztdourden08/brock-react@0.124.3
+
 ## 0.124.2
 
 ### Patch Changes

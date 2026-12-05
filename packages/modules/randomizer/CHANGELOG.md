@@ -1,5 +1,16 @@
 # @drizztdourden08/brock-randomizer
 
+## 0.124.3
+
+### Patch Changes
+
+- c0c29fe: Every package is now MIT licensed, with an MIT LICENSE file at the repo root.
+- bd10fd1: A build that ships its world proof (the apworld's `.sigstore.json`) says hello with its signed client id, so a strict lobby admits a signed release.
+- Updated dependencies [c0c29fe]
+  - @drizztdourden08/brock-core@0.124.3
+  - @drizztdourden08/brock-electron@0.124.3
+  - @drizztdourden08/brock-react@0.124.3
+
 ## 0.124.2
 
 ### Patch Changes

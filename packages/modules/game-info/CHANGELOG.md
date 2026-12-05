@@ -1,5 +1,13 @@
 # @drizztdourden08/brock-game-info
 
+## 0.124.3
+
+### Patch Changes
+
+- c0c29fe: Every package is now MIT licensed, with an MIT LICENSE file at the repo root.
+- Updated dependencies [c0c29fe]
+  - @drizztdourden08/brock-react@0.124.3
+
 ## 0.124.2
 
 ### Patch Changes

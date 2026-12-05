@@ -1,5 +1,15 @@
 # @drizztdourden08/brock-plugin-snes
 
+## 0.124.3
+
+### Patch Changes
+
+- c0c29fe: Every package is now MIT licensed, with an MIT LICENSE file at the repo root.
+- Updated dependencies [c0c29fe]
+- Updated dependencies [7ea9b4e]
+  - @drizztdourden08/brock-port-kit@0.124.3
+  - @drizztdourden08/brock-thread@0.124.3
+
 ## 0.124.2
 
 ### Patch Changes

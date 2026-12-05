@@ -12,6 +12,7 @@ type JoinInput = {
   yaml: string;
   build: WorldPackageBuild;
   bytes: Uint8Array;
+  bundle?: Record<string, unknown> | null;
   client: LobbyClientInfo;
   seat?: string;
   token?: string;

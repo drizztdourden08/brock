@@ -7,4 +7,6 @@ const BUILDS_INDEX_RETRY_MS = 750;
 
 const buildPathOf = (moduleName: string, apVersion: string): string => `archipelago/${apVersion}/${moduleName}.apworld`;
 
-export { BUILDS_INDEX_ATTEMPTS, BUILDS_INDEX_PATH, BUILDS_INDEX_RETRY_MS, buildPathOf };
+const bundlePathOf = (moduleName: string, apVersion: string): string => `${buildPathOf(moduleName, apVersion)}.sigstore.json`;
+
+export { BUILDS_INDEX_ATTEMPTS, BUILDS_INDEX_PATH, BUILDS_INDEX_RETRY_MS, buildPathOf, bundlePathOf };

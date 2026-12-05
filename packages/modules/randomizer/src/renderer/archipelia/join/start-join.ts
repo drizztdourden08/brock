@@ -6,6 +6,7 @@ import { clientInfoOf } from '../client-info/client-info-of';
 import { archipeliaOf } from '../game/archipelia-of';
 import { createMainSocket } from '../socket/create-main-socket';
 import { loadBuildsIndex } from '../world-package/load-builds-index';
+import { worldBundleFor } from '../world-package/world-bundle-for';
 import { worldPackageFor } from '../world-package/world-package-for';
 import { joinConfigOf } from './join-config-of';
 import type { StartJoinInput, StartJoinResult } from './join-input.type';
@@ -15,10 +16,11 @@ const startJoin = async (input: StartJoinInput): Promise<StartJoinResult> => {
   const build = pickBuild((await loadBuildsIndex())?.builds ?? [], ap);
   const bytes = await worldPackageFor(ap);
   if (build === null || bytes === null) return { error: `The bundled build for Archipelago ${ap} is missing.` };
+  const bundle = await worldBundleFor(ap);
   const client = await clientInfoOf();
   try {
     const { slotName, yaml } = archipeliaOf().archipelia.playerFile(config, client.version);
-    return { session: joinLobby(joinConfigOf({ server, lobby, ap, slotName, yaml, build, bytes: new Uint8Array(bytes), client, seat, token }), { createSocket: createMainSocket }) };
+    return { session: joinLobby(joinConfigOf({ server, lobby, ap, slotName, yaml, build, bytes: new Uint8Array(bytes), bundle, client, seat, token }), { createSocket: createMainSocket }) };
   } catch (failure) {
     if (isKitError(failure)) return { error: failure.message };
     throw failure;

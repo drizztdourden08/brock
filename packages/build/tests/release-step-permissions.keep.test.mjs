@@ -16,6 +16,8 @@ const releaseOf = (workflows, targets = CONFIG.targets) => {
 
 const stepOf = (job, name) => job.steps.find((step) => step.name === name);
 
+const stepNamesOf = (job) => job.steps.map((step) => step.name);
+
 describe('K4 permissions of a release step', { tags: ['critical'] }, () => {
   const steps = { release: { afterPackage: [{ name: 'Sign', run: 'echo sign', jobs: 'build-linux', permissions: { 'id-token': 'write', contents: 'read' } }] } };
   const { workflow } = releaseOf({ steps });
@@ -44,11 +46,13 @@ describe('K4 workflows.attest', { tags: ['critical'] }, () => {
   const { workflow } = releaseOf({ attest });
   const linux = workflow.jobs['build-linux'];
 
-  it('gives the Linux job that uploads the assets id-token and attestations write on release.yml itself', () => {
-    expect(linux.permissions).toEqual({ attestations: 'write', contents: 'write', 'id-token': 'write', packages: 'read' });
+  it('gives every desktop job id-token and attestations write on release.yml itself', () => {
+    const lifted = { attestations: 'write', contents: 'write', 'id-token': 'write', packages: 'read' };
+    expect(linux.permissions).toEqual(lifted);
     expect(linux.steps.at(-1).uses).toMatch(/^actions\/upload-artifact@/);
-    expect(workflow.jobs['build-windows'].permissions).toBeUndefined();
-    expect(workflow.jobs['build-macos'].permissions).toBeUndefined();
+    expect(workflow.jobs['build-windows'].permissions).toEqual(lifted);
+    expect(workflow.jobs['build-macos'].permissions).toEqual(lifted);
+    expect(workflow.jobs.prepare.permissions).toBeUndefined();
   });
 
   it('attests the collected files with an action pinned to a full commit SHA', () => {
@@ -67,10 +71,27 @@ describe('K4 workflows.attest', { tags: ['critical'] }, () => {
     expect(names.indexOf('Attest the release files')).toBeLessThan(names.indexOf('Package'));
   });
 
-  it('refuses a malformed attest and targets with no Linux build', () => {
+  it('attests in the Windows and macOS jobs too', () => {
+    ['build-windows', 'build-macos'].forEach((id) => {
+      expect(stepOf(workflow.jobs[id], 'Attest the release files').uses).toMatch(/^actions\/attest-build-provenance@/);
+    });
+  });
+
+  it('renders afterAttest right after the attest steps and before Package in every desktop job', () => {
+    const copy = { name: 'Ship the bundle', run: 'cp a b' };
+    const early = releaseOf({ attest: { paths: ['dist/*.bin'], stage: 'beforePackage' }, afterAttest: [copy] }).workflow;
+    ['build-windows', 'build-macos', 'build-linux'].forEach((id) => {
+      const names = stepNamesOf(early.jobs[id]);
+      expect(names.indexOf('Ship the bundle')).toBe(names.indexOf('Write the attestation bundles') + 1);
+      expect(names.indexOf('Ship the bundle')).toBeLessThan(names.indexOf('Package'));
+    });
+    expect(() => releaseOf({ afterAttest: [copy] })).toThrow(/afterAttest needs workflows.attest/);
+  });
+
+  it('refuses a malformed attest and targets with no desktop build', () => {
     expect(() => releaseOf({ attest: { paths: [], stage: 'afterPackage' } })).toThrow(/paths is a list of file paths/);
     expect(() => releaseOf({ attest: { paths: ['a'], stage: 'afterRelease' } })).toThrow(/stage takes beforePackage or afterPackage/);
     expect(() => releaseOf({ attest: { paths: ['a'], stage: 'afterPackage', extra: 1 } })).toThrow(/unknown key extra/);
-    expect(() => releaseOf({ attest }, ['windows'])).toThrow(/targets build no linux platform/);
+    expect(() => releaseOf({ attest }, ['web'])).toThrow(/targets build no desktop platform/);
   });
 });

@@ -1,12 +1,13 @@
 /* @layer tooling-scripts @kind logic */
 import { resolvePlatforms } from '../platforms/resolve-platforms.mjs';
 import {
-  APP_ATTEST_LABEL, ATTEST_ACTION, ATTEST_BUNDLE_SUFFIX, ATTEST_FILE_SLOTS, ATTEST_JOB, ATTEST_LIST_FILE, ATTEST_LIST_ID, ATTEST_PERMISSIONS, ATTEST_STAGES,
+  APP_ATTEST_LABEL, ATTEST_ACTION, ATTEST_BUNDLE_SUFFIX, ATTEST_DESKTOP_PLATFORMS, ATTEST_FILE_SLOTS, ATTEST_LIST_FILE, ATTEST_LIST_ID, ATTEST_PERMISSIONS, ATTEST_STAGES,
   ATTEST_STEP_ID,
 } from './workflow-steps.constants.mjs';
 
 /**
  * @typedef {import('@drizztdourden08/brock-core/module').WorkflowAttest} WorkflowAttest
+ * @typedef {import('@drizztdourden08/brock-core/module').WorkflowStep} WorkflowStep
  * @typedef {import('@drizztdourden08/brock-core/module').WorkflowSteps} WorkflowSteps
  */
 
@@ -109,19 +110,33 @@ const perFileSteps = (attest, where) => [
   },
 ];
 
+const desktopJobs = (targets) => resolvePlatforms(targets).platforms
+  .filter((platform) => ATTEST_DESKTOP_PLATFORMS.includes(platform.id))
+  .map((platform) => `build-${platform.id}`);
+
+const afterAttestSteps = (afterAttest, jobs) => {
+  if (!Array.isArray(afterAttest)) fail('afterAttest is a list of steps.');
+  return afterAttest.map((step) => (typeof step === 'object' && step !== null && !Array.isArray(step) && !step.jobs ? { ...step, jobs } : step));
+};
+
 /**
  * @param {WorkflowAttest | undefined} attest
  * @param {string[]} targets
- * @returns {WorkflowSteps | null} the attest and bundle steps
+ * @param {WorkflowStep[]} [afterAttest] run after the attest steps
+ * @returns {WorkflowSteps | null} the attest, bundle and afterAttest steps
  */
-const attestSteps = (attest, targets) => {
-  if (attest === undefined || attest === null) return null;
-  assertAttest(attest);
-  if (!resolvePlatforms(targets).platforms.some((platform) => `build-${platform.id}` === ATTEST_JOB)) {
-    fail(`attests in the ${ATTEST_JOB} job, and the targets build no linux platform.`);
+const attestSteps = (attest, targets, afterAttest) => {
+  if (attest === undefined || attest === null) {
+    if (afterAttest !== undefined) fail('afterAttest needs workflows.attest.');
+    return null;
   }
-  const where = { os: 'linux', platforms: ['linux'], jobs: [ATTEST_JOB] };
-  return { release: { [attest.stage]: attest.perFile ? perFileSteps(attest, where) : allFilesSteps(attest, where) } };
+  assertAttest(attest);
+  const jobs = desktopJobs(targets);
+  if (!jobs.length) fail('attests in the desktop packaging jobs, and the targets build no desktop platform.');
+  const where = { jobs };
+  const attested = attest.perFile ? perFileSteps(attest, where) : allFilesSteps(attest, where);
+  const after = afterAttest === undefined ? [] : afterAttestSteps(afterAttest, jobs);
+  return { release: { [attest.stage]: [...attested, ...after] } };
 };
 
 export { attestSteps };

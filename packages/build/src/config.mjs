@@ -30,7 +30,7 @@
 
 /**
  * @typedef {BrockAppConfig & BrockToolingConfig} BrockConfig
- * @typedef {{ ci?: 'managed' | 'own', release?: 'managed' | 'own', testEnv?: { linuxPackages?: string[], userNamespaces?: boolean }, steps?: import('@drizztdourden08/brock-core/module').WorkflowSteps, attest?: import('@drizztdourden08/brock-core/module').WorkflowAttest, publish?: import('@drizztdourden08/brock-core/module').WorkflowPublish }} BrockWorkflowOptions
+ * @typedef {{ ci?: 'managed' | 'own', release?: 'managed' | 'own', testEnv?: { linuxPackages?: string[], userNamespaces?: boolean }, steps?: import('@drizztdourden08/brock-core/module').WorkflowSteps, attest?: import('@drizztdourden08/brock-core/module').WorkflowAttest, afterAttest?: import('@drizztdourden08/brock-core/module').WorkflowStep[], publish?: import('@drizztdourden08/brock-core/module').WorkflowPublish }} BrockWorkflowOptions
  */
 
 /**

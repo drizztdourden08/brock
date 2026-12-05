@@ -1,5 +1,18 @@
 # @drizztdourden08/brock-build
 
+## 0.124.3
+
+### Patch Changes
+
+- 54e756a: The attest steps run on Node instead of bash 4, so `build-macos` (bash 3.2) lists and bundles the release files too.
+- c0c29fe: Every package is now MIT licensed, with an MIT LICENSE file at the repo root.
+- Updated dependencies [c0c29fe]
+- Updated dependencies [7ea9b4e]
+  - @drizztdourden08/build-cache@0.124.3
+  - @drizztdourden08/brock-core@0.124.3
+  - @drizztdourden08/brock-lint-config@0.124.3
+  - @drizztdourden08/brock-thread@0.124.3
+
 ## 0.124.2
 
 ### Patch Changes

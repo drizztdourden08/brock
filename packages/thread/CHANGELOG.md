@@ -1,5 +1,14 @@
 # @drizztdourden08/brock-thread
 
+## 0.124.3
+
+### Patch Changes
+
+- c0c29fe: Every package is now MIT licensed, with an MIT LICENSE file at the repo root.
+- 7ea9b4e: `brock upgrade` with localpkg on rebuilds the lockfile from the registry before it commits, so the commit carries no local tarball paths or pnpmfile checksum.
+- Updated dependencies [c0c29fe]
+  - @drizztdourden08/build-cache@0.124.3
+
 ## 0.124.2
 
 ### Patch Changes

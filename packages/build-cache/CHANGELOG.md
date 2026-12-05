@@ -1,5 +1,11 @@
 # @drizztdourden08/build-cache
 
+## 0.124.3
+
+### Patch Changes
+
+- c0c29fe: Every package is now MIT licensed, with an MIT LICENSE file at the repo root.
+
 ## 0.124.2
 
 ## 0.124.1

@@ -1,5 +1,14 @@
 # @drizztdourden08/create-brock
 
+## 0.124.3
+
+### Patch Changes
+
+- c0c29fe: Every package is now MIT licensed, with an MIT LICENSE file at the repo root.
+- Updated dependencies [54e756a]
+- Updated dependencies [c0c29fe]
+  - @drizztdourden08/brock-build@0.124.3
+
 ## 0.124.2
 
 ### Patch Changes

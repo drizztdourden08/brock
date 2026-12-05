@@ -34,7 +34,7 @@ const stepSources = (config, modules, pluginSteps, targets = DEFAULT_TARGETS) =>
   ...modules.map((m) => ({ label: `module ${m.manifest.id} brock.workflows`, workflows: m.manifest.workflows })),
   ...pluginSteps,
   { label: APP_STEPS_LABEL, workflows: config.workflows?.steps },
-  { label: APP_ATTEST_LABEL, workflows: attestSteps(config.workflows?.attest, targets) },
+  { label: APP_ATTEST_LABEL, workflows: attestSteps(config.workflows?.attest, targets, config.workflows?.afterAttest) },
 ];
 
 export { managedWorkflows, stepSources };

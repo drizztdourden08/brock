@@ -1,5 +1,5 @@
 /* @layer tooling-scripts @kind types */
-import type { WorkflowAttest, WorkflowPublish, WorkflowSteps } from '@drizztdourden08/brock-core/module';
+import type { WorkflowAttest, WorkflowPublish, WorkflowStep, WorkflowSteps } from '@drizztdourden08/brock-core/module';
 import type { ProductInput } from '@drizztdourden08/brock-core/product';
 
 type BrockPlatform = 'windows' | 'macos' | 'linux' | 'android' | 'ios' | 'web' | 'server';
@@ -87,8 +87,10 @@ interface BrockWorkflowOptions {
   testEnv?: WorkflowTestEnv;
   /** The app's own steps, spliced into the managed workflows at fixed points, after the steps of the modules and plugins. */
   steps?: WorkflowSteps;
-  /** Attests release files with a provenance bundle in the Linux build job of the managed release workflow. */
+  /** Attests release files with a provenance bundle in every desktop packaging job of the managed release workflow. */
   attest?: WorkflowAttest;
+  /** Steps rendered right after the attest steps in each desktop packaging job, before the Package step when attest runs at beforePackage. */
+  afterAttest?: WorkflowStep[];
   /** Publishes workspace library packages to GitHub Packages from a job of the managed release workflow. */
   publish?: WorkflowPublish;
 }

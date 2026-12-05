@@ -1,5 +1,7 @@
 # @drizztdourden08/build-cache
 
+## 0.124.2
+
 ## 0.124.1
 
 ## 0.124.0

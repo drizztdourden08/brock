@@ -1,5 +1,16 @@
 # @drizztdourden08/brock
 
+## 0.124.2
+
+### Patch Changes
+
+- ce5d486: The global brock no longer refuses `pr` and other GitHub verbs in local mode when the project's thread code lives in standards. It now finds local mode there too.
+- Updated dependencies [43b9680]
+- Updated dependencies [c58185b]
+  - @drizztdourden08/brock-build@0.124.2
+  - @drizztdourden08/create-brock@0.124.2
+  - @drizztdourden08/brock-thread@0.124.2
+
 ## 0.124.1
 
 ### Patch Changes

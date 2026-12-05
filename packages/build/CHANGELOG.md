@@ -1,5 +1,16 @@
 # @drizztdourden08/brock-build
 
+## 0.124.2
+
+### Patch Changes
+
+- 43b9680: The managed release workflow now attests release files in every desktop packaging job, not only Linux, and a new `workflows.afterAttest` list of steps runs right after the attest steps.
+- c58185b: The renderer dev server no longer pre-bundles a module's `ensure-addon` entry, which is Node only, so a hidden dev launch with brock-input starts again.
+  - @drizztdourden08/brock-core@0.124.2
+  - @drizztdourden08/brock-lint-config@0.124.2
+  - @drizztdourden08/brock-thread@0.124.2
+  - @drizztdourden08/build-cache@0.124.2
+
 ## 0.124.1
 
 ### Patch Changes

@@ -16,6 +16,8 @@ const releaseOf = (workflows, targets = CONFIG.targets) => {
 
 const stepOf = (job, name) => job.steps.find((step) => step.name === name);
 
+const stepNamesOf = (job) => job.steps.map((step) => step.name);
+
 describe('K4 permissions of a release step', { tags: ['critical'] }, () => {
   const steps = { release: { afterPackage: [{ name: 'Sign', run: 'echo sign', jobs: 'build-linux', permissions: { 'id-token': 'write', contents: 'read' } }] } };
   const { workflow } = releaseOf({ steps });
@@ -79,7 +81,7 @@ describe('K4 workflows.attest', { tags: ['critical'] }, () => {
     const copy = { name: 'Ship the bundle', run: 'cp a b' };
     const early = releaseOf({ attest: { paths: ['dist/*.bin'], stage: 'beforePackage' }, afterAttest: [copy] }).workflow;
     ['build-windows', 'build-macos', 'build-linux'].forEach((id) => {
-      const names = early.jobs[id].steps.map((step) => step.name);
+      const names = stepNamesOf(early.jobs[id]);
       expect(names.indexOf('Ship the bundle')).toBe(names.indexOf('Write the attestation bundles') + 1);
       expect(names.indexOf('Ship the bundle')).toBeLessThan(names.indexOf('Package'));
     });

@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "description": "Brock: the base-app foundation for Electron + React apps built on Tessera. Packages, optional modules and the create-brock builder.",
-  "license": "UNLICENSED",
+  "license": "MIT",
   "author": {
     "name": "drizztdourden_",
     "email": "drizztdourden08@users.noreply.github.com"

@@ -3,7 +3,7 @@
   "version": "0.124.2",
   "description": "Brock MSU module: the shared MSU-1 and MSU-L music pack format, pack storage, the layered music player and the session that follows a running game. The game supplies its track loops, music classifier, sound channels and save paths.",
   "type": "module",
-  "license": "UNLICENSED",
+  "license": "MIT",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/drizztdourden08/brock.git",

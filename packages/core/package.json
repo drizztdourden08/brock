@@ -3,7 +3,7 @@
   "version": "0.124.2",
   "description": "Brock core: product config, the open IPC contract, platform ports, storage and profiles, settings and feature gating, the log bus, module manifests. Isomorphic, no Electron and no React.",
   "type": "module",
-  "license": "UNLICENSED",
+  "license": "MIT",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/drizztdourden08/brock.git",

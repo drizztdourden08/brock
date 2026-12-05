@@ -3,7 +3,7 @@
   "version": "0.124.2",
   "description": "The thread lifecycle every Brock repo runs: worktrees, isolated launches, publish verbs, plugins.",
   "type": "module",
-  "license": "UNLICENSED",
+  "license": "MIT",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/drizztdourden08/brock.git",

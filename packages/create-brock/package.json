@@ -3,7 +3,7 @@
   "version": "0.124.2",
   "description": "Scaffold a Brock app: pnpm create @drizztdourden08/brock my-app",
   "type": "module",
-  "license": "UNLICENSED",
+  "license": "MIT",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/drizztdourden08/brock.git",

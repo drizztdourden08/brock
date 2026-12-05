@@ -13,11 +13,11 @@ const nodePlatformOf = (agent: string): string => {
 
 const nodeArchOf = (agent: string): string => (/arm64|aarch64/i.test(agent) ? 'arm64' : 'x64');
 
-const clientInfoOf = async (): Promise<LobbyClientInfo> => {
+const clientInfoOf = async (signed: boolean): Promise<LobbyClientInfo> => {
   const version = await requireHostApi().getAppVersion();
   const agent = globalThis.navigator.userAgent;
   const platform = lobbyPlatformOf(nodePlatformOf(agent), nodeArchOf(agent));
-  return createLobbyClientInfo(archipeliaOf().archipelia.client, { version, platform });
+  return createLobbyClientInfo(archipeliaOf().archipelia.client, { version, platform, signed });
 };
 
 export { clientInfoOf };

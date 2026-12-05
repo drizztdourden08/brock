@@ -17,7 +17,7 @@ const startJoin = async (input: StartJoinInput): Promise<StartJoinResult> => {
   const bytes = await worldPackageFor(ap);
   if (build === null || bytes === null) return { error: `The bundled build for Archipelago ${ap} is missing.` };
   const bundle = await worldBundleFor(ap);
-  const client = await clientInfoOf();
+  const client = await clientInfoOf(bundle !== null);
   try {
     const { slotName, yaml } = archipeliaOf().archipelia.playerFile(config, client.version);
     return { session: joinLobby(joinConfigOf({ server, lobby, ap, slotName, yaml, build, bytes: new Uint8Array(bytes), bundle, client, seat, token }), { createSocket: createMainSocket }) };

@@ -63,6 +63,7 @@ describe('K1 the upgrade gate in a monorepo', { tags: ['critical'] }, () => {
       'pnpm lint in apps/desktop', 'pnpm typecheck in apps/desktop', 'pnpm lint:md in apps/desktop', 'pnpm structure in apps/desktop', 'pnpm test in apps/desktop',
       'brock gate in apps/desktop',
       'brock icons in apps/desktop', 'launch brock-0-17-0 none --review',
+      'pnpm lockfile from the registry',
     ]);
   });
 });

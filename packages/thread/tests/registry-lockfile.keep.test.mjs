@@ -1,5 +1,5 @@
 /* @layer tooling-scripts @kind test */
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, describe, expect, it } from 'vitest';
@@ -9,7 +9,6 @@ const made = [];
 const worktree = (hook) => {
   const dir = mkdtempSync(join(tmpdir(), 'brock-lockfile-'));
   made.push(dir);
-  mkdirSync(dir, { recursive: true });
   if (hook !== null) writeFileSync(join(dir, '.pnpmfile.cjs'), hook);
   return dir;
 };

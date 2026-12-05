@@ -1,5 +1,14 @@
 # @drizztdourden08/brock-randomizer
 
+## 0.124.2
+
+### Patch Changes
+
+- c89e011: A randomizer join now sends the world proof. It loads the Sigstore bundle beside the bundled apworld (`archipelago/<ap>/<module>.apworld.sigstore.json`) and passes it, so strict lobbies accept the game. A build without the file joins with no proof, as before.
+  - @drizztdourden08/brock-core@0.124.2
+  - @drizztdourden08/brock-electron@0.124.2
+  - @drizztdourden08/brock-react@0.124.2
+
 ## 0.124.1
 
 ### Patch Changes

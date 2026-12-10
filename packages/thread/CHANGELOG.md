@@ -1,5 +1,12 @@
 # @drizztdourden08/brock-thread
 
+## 0.124.4
+
+### Patch Changes
+
+- 361f515: brock-thread needs standards 0.18.3 or later, so an upgraded app gets the launcher without a nested ternary and its lint passes.
+  - @drizztdourden08/build-cache@0.124.4
+
 ## 0.124.3
 
 ### Patch Changes

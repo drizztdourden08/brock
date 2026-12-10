@@ -1,5 +1,7 @@
 # @drizztdourden08/brock-core
 
+## 0.124.4
+
 ## 0.124.3
 
 ### Patch Changes

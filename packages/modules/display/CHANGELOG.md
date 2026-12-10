@@ -1,5 +1,13 @@
 # @drizztdourden08/brock-display
 
+## 0.124.4
+
+### Patch Changes
+
+- @drizztdourden08/brock-core@0.124.4
+- @drizztdourden08/brock-electron@0.124.4
+- @drizztdourden08/brock-react@0.124.4
+
 ## 0.124.3
 
 ### Patch Changes

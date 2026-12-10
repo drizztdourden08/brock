@@ -1,8 +1,10 @@
 /* @layer electron-main @kind test */
+import { spawnSync } from 'child_process';
 import { existsSync, readFileSync } from 'fs';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { healthFilePath } from '../src/server/health-file-path';
 import { runServer } from '../src/server/run-server';
+import { writeHealthFile } from '../src/server/write-health-file';
 import { createHarness, idle, removeHarnessRoots } from './server-harness';
 
 afterEach(removeHarnessRoots);
@@ -53,6 +55,15 @@ describe('K2 the heartbeat and the health command', { tags: ['critical'] }, () =
     await runServer(idle(), healthOptions);
     await faulty?.stop();
     expect(exitCodes).toEqual([1, 1, 1]);
+  });
+
+  it('exits 1 when the process that wrote a fresh heartbeat is gone', async () => {
+    const { healthOptions, clock, dataDir, exitCodes, out } = await createHarness();
+    const { pid } = spawnSync(process.execPath, ['-e', '']);
+    writeHealthFile(dataDir, { ok: true, pid, at: clock.value });
+    await runServer(idle(), healthOptions);
+    expect(exitCodes).toEqual([1]);
+    expect(out).toEqual(['unhealthy: the server process is gone\n']);
   });
 
   it('does not start the server for the health command', async () => {

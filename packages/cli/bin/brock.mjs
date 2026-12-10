@@ -32,7 +32,7 @@ const main = () => {
   const note = mismatchNote(project, globalBuild.version);
   if (note) process.stderr.write(note);
   const thread = project ? null : findProjectThread(process.cwd());
-  const runner = runnerFor(command, project, join(globalBuild.dir, 'bin', 'brock.mjs'), thread);
+  const runner = runnerFor(command, project, join(globalBuild.dir, 'bin', 'brock.mjs'), thread, globalBuild.version);
   const refusal = staleRunnerRefusal(command, localModeOn(), runner);
   if (refusal) {
     process.stderr.write(refusal);

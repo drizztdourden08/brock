@@ -65,6 +65,17 @@ describe('K4 the runner a project gets', { tags: ['critical'] }, () => {
     expect(runnerFor('release', build, GLOBAL_BIN, findProjectThread(root))).toBe(build.bin);
   });
 
+  it('runs upgrade through the global brock-build when it is newer than the project one', () => {
+    const root = project();
+    install(root, '@drizztdourden08/brock-build', 'brock.mjs', '0.120.1');
+    mkdirSync(join(root, 'node_modules', '@drizztdourden08', 'brock-build', 'src', 'upgrade'), { recursive: true });
+    const build = findProjectBuild(root);
+    expect(runnerFor('upgrade', build, GLOBAL_BIN, null, '0.124.5')).toBe(GLOBAL_BIN);
+    expect(runnerFor('upgrade', build, GLOBAL_BIN, null, '0.120.1')).toBe(build.bin);
+    expect(runnerFor('upgrade', build, GLOBAL_BIN, null, '0.99.0')).toBe(build.bin);
+    expect(runnerFor('lint', build, GLOBAL_BIN, null, '0.124.5')).toBe(build.bin);
+  });
+
   it('lists exactly the verbs brock-thread owns', () => {
     expect([...THREAD_VERBS].sort()).toEqual([...threadVerbNames()].sort());
   });

@@ -59,7 +59,7 @@ describe('K2 the heartbeat and the health command', { tags: ['critical'] }, () =
 
   it('exits 1 when the process that wrote a fresh heartbeat is gone', async () => {
     const { healthOptions, clock, dataDir, exitCodes, out } = await createHarness();
-    const { pid } = spawnSync(process.execPath, ['-e', '']);
+    const { pid } = spawnSync(process.execPath, ['-e', ''], { windowsHide: true });
     writeHealthFile(dataDir, { ok: true, pid, at: clock.value });
     await runServer(idle(), healthOptions);
     expect(exitCodes).toEqual([1]);

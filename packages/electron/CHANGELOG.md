@@ -1,5 +1,12 @@
 # @drizztdourden08/brock-electron
 
+## 0.124.5
+
+### Patch Changes
+
+- 9e43a5c: The server health command checks that the process named in the health file is still alive, so a hard kill reads as unhealthy at once instead of after 30 seconds.
+  - @drizztdourden08/brock-core@0.124.5
+
 ## 0.124.4
 
 ### Patch Changes

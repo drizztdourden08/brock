@@ -1,5 +1,14 @@
 # @drizztdourden08/brock-i18n
 
+## 0.124.5
+
+### Patch Changes
+
+- Updated dependencies [9e43a5c]
+  - @drizztdourden08/brock-electron@0.124.5
+  - @drizztdourden08/brock-core@0.124.5
+  - @drizztdourden08/brock-react@0.124.5
+
 ## 0.124.4
 
 ### Patch Changes

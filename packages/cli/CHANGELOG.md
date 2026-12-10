@@ -1,5 +1,14 @@
 # @drizztdourden08/brock
 
+## 0.124.6
+
+### Patch Changes
+
+- 2f9049e: The global `brock upgrade` runs its own upgrade code when it is newer than the project's brock-build, so an upgrade gets the newest steps (such as the registry lockfile under localpkg) and not the ones of the version it leaves.
+  - @drizztdourden08/brock-build@0.124.6
+  - @drizztdourden08/brock-thread@0.124.6
+  - @drizztdourden08/create-brock@0.124.6
+
 ## 0.124.5
 
 ### Patch Changes

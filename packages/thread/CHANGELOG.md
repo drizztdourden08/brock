@@ -1,5 +1,12 @@
 # @drizztdourden08/brock-thread
 
+## 0.124.8
+
+### Patch Changes
+
+- 07e82cb: The upgrade rebuilds the lockfile from the registry after the gate even when a gate step fails, so a red worktree left to fix no longer holds the localpkg paths.
+  - @drizztdourden08/build-cache@0.124.8
+
 ## 0.124.7
 
 ### Patch Changes

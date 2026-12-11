@@ -1,5 +1,11 @@
 # @drizztdourden08/brock-game-info
 
+## 0.124.8
+
+### Patch Changes
+
+- @drizztdourden08/brock-react@0.124.8
+
 ## 0.124.7
 
 ### Patch Changes

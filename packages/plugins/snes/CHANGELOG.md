@@ -1,5 +1,12 @@
 # @drizztdourden08/brock-plugin-snes
 
+## 0.124.7
+
+### Patch Changes
+
+- @drizztdourden08/brock-port-kit@0.124.7
+- @drizztdourden08/brock-thread@0.124.7
+
 ## 0.124.6
 
 ### Patch Changes

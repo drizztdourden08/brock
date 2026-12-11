@@ -1,5 +1,12 @@
 # @drizztdourden08/brock-react
 
+## 0.124.7
+
+### Patch Changes
+
+- 550b4e6: The review reads hub, page, menu and widget labels through the app's live text, so a page titled with an app message such as `app:general.title` is found by the label the app draws.
+  - @drizztdourden08/brock-core@0.124.7
+
 ## 0.124.6
 
 ### Patch Changes

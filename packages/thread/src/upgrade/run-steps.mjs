@@ -27,4 +27,16 @@ const runSteps = (steps, log) => {
   return { results, failed: null };
 };
 
-export { notRun, runSteps };
+/**
+ * @param {{ name: string, run: () => number | null, skipped?: string }[]} steps
+ * @param {{ name: string, run: () => number | null, skipped?: string }} last runs even when a step failed
+ * @param {(message: string) => void} log
+ * @returns {{ results: import('./upgrade.type.mjs').StepResult[], failed: string | null }}
+ */
+const runStepsThen = (steps, last, log) => {
+  const gate = runSteps(steps, log);
+  const tail = runSteps([last], log);
+  return { results: [...gate.results, ...tail.results], failed: gate.failed ?? tail.failed };
+};
+
+export { notRun, runSteps, runStepsThen };

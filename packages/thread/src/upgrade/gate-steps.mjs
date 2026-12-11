@@ -2,7 +2,6 @@
 import { brockInstallOf } from './brock-install.mjs';
 import { NO_PURGE_PROMPT } from '@drizztdourden08/standards/thread/kit';
 import { coversEveryPackage } from './covers-every-package.mjs';
-import { registryLockfileStep } from './registry-lockfile.mjs';
 import { runIn } from './run-in.mjs';
 import { GATE_SCRIPTS, MIGRATIONS_FILE } from './upgrade.constants.mjs';
 
@@ -64,7 +63,6 @@ const gateSteps = (worktree) => [
   ...scriptPlaces(worktree.path, worktree.apps).flatMap((place) => GATE_SCRIPTS.map((script) => scriptStep(place, script, worktree.path))),
   ...worktree.apps.map((app) => ({ name: inApp('brock gate', app), run: () => runIn.brock(app.dir, ['gate']) })),
   ...reviewSteps(worktree),
-  registryLockfileStep(worktree),
 ];
 
 export { gateSteps };

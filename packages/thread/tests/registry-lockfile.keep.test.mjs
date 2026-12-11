@@ -4,6 +4,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, describe, expect, it } from 'vitest';
 import { LOCKFILE_ARGS, needsRegistryLockfile, registryLockfileStep } from '../src/upgrade/registry-lockfile.mjs';
+import { runStepsThen } from '../src/upgrade/run-steps.mjs';
 
 const made = [];
 const worktree = (hook) => {
@@ -32,5 +33,16 @@ describe('K1 the upgrade commits a lockfile from the registry', { tags: ['critic
   it('skips the step when the lockfile needs nothing', () => {
     const step = registryLockfileStep({ path: worktree(null), plan: { mode: 'registry' } });
     expect(step.run()).toBeNull();
+  });
+});
+
+describe('K1 the lockfile step runs after a red gate', { tags: ['critical'] }, () => {
+  it('rebuilds the lockfile even when a gate step failed, and keeps the first failure', () => {
+    const ran = [];
+    const step = (name, code) => ({ name, run: () => { ran.push(name); return code; } });
+    const { results, failed } = runStepsThen([step('lint', 0), step('review', 1), step('icons', 0)], step('lockfile', 0), () => {});
+    expect(ran).toEqual(['lint', 'review', 'lockfile']);
+    expect(failed).toBe('review');
+    expect(results.map((result) => `${result.name}: ${result.status}`)).toEqual(['lint: passed', 'review: failed', 'icons: not run', 'lockfile: passed']);
   });
 });

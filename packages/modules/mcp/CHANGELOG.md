@@ -1,5 +1,13 @@
 # @drizztdourden08/brock-mcp
 
+## 0.124.8
+
+### Patch Changes
+
+- @drizztdourden08/brock-core@0.124.8
+- @drizztdourden08/brock-electron@0.124.8
+- @drizztdourden08/brock-react@0.124.8
+
 ## 0.124.7
 
 ### Patch Changes

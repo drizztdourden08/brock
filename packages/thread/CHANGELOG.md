@@ -1,5 +1,12 @@
 # @drizztdourden08/brock-thread
 
+## 0.124.9
+
+### Patch Changes
+
+- 104096b: The brock-thread package needs standards 0.18.6, whose launcher runs the global Brock first, so a synced app command reaches Brock again.
+  - @drizztdourden08/build-cache@0.124.9
+
 ## 0.124.8
 
 ### Patch Changes

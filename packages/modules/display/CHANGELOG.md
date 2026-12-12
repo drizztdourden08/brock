@@ -1,5 +1,14 @@
 # @drizztdourden08/brock-display
 
+## 0.124.11
+
+### Patch Changes
+
+- Updated dependencies [79d1b3d]
+  - @drizztdourden08/brock-electron@0.124.11
+  - @drizztdourden08/brock-core@0.124.11
+  - @drizztdourden08/brock-react@0.124.11
+
 ## 0.124.10
 
 ### Patch Changes

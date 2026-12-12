@@ -1,5 +1,14 @@
 # @drizztdourden08/brock-input
 
+## 0.124.10
+
+### Patch Changes
+
+- @drizztdourden08/brock-core@0.124.10
+- @drizztdourden08/brock-electron@0.124.10
+- @drizztdourden08/brock-react@0.124.10
+- @drizztdourden08/build-cache@0.124.10
+
 ## 0.124.9
 
 ### Patch Changes

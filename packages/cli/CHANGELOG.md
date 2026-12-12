@@ -1,5 +1,14 @@
 # @drizztdourden08/brock
 
+## 0.124.10
+
+### Patch Changes
+
+- Updated dependencies [a33bba8]
+  - @drizztdourden08/brock-build@0.124.10
+  - @drizztdourden08/create-brock@0.124.10
+  - @drizztdourden08/brock-thread@0.124.10
+
 ## 0.124.9
 
 ### Patch Changes

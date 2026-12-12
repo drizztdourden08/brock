@@ -123,8 +123,8 @@ importers:
         specifier: workspace:*
         version: link:packages/lint-config
       '@drizztdourden08/standards':
-        specifier: ^0.18.6
-        version: 0.18.6(eslint@10.11.0(jiti@2.7.0))(stylelint@17.15.0(typescript@6.0.3))(typescript@6.0.3)(vitest@4.1.11(@types/node@24.19.0)(happy-dom@20.14.5)(vite@7.3.6(@types/node@24.19.0)(jiti@2.7.0)(lightningcss@1.33.0)(yaml@2.9.1)))
+        specifier: ^0.18.7
+        version: 0.18.7(eslint@10.11.0(jiti@2.7.0))(stylelint@17.15.0(typescript@6.0.3))(typescript@6.0.3)(vitest@4.1.11(@types/node@24.19.0)(happy-dom@20.14.5)(vite@7.3.6(@types/node@24.19.0)(jiti@2.7.0)(lightningcss@1.33.0)(yaml@2.9.1)))
       '@drizztdourden08/tessera':
         specifier: 'catalog:'
         version: 0.132.0(@types/react@19.3.0)(react-dom@19.3.0(react@19.3.0))(react@19.3.0)(typescript@6.0.3)
@@ -671,8 +671,8 @@ importers:
         specifier: workspace:*
         version: link:../build-cache
       '@drizztdourden08/standards':
-        specifier: '>=0.18.6 <1'
-        version: 0.18.6(eslint@10.11.0(jiti@2.7.0))(stylelint@17.15.0(typescript@6.0.3))(typescript@6.0.3)(vitest@4.1.11(@types/node@26.6.3)(happy-dom@20.14.5)(vite@8.3.1(@types/node@26.6.3)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1)))
+        specifier: '>=0.18.7 <1'
+        version: 0.18.7(eslint@10.11.0(jiti@2.7.0))(stylelint@17.15.0(typescript@6.0.3))(typescript@6.0.3)(vitest@4.1.11(@types/node@26.6.3)(happy-dom@20.14.5)(vite@8.3.1(@types/node@26.6.3)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1)))
 
   templates/app:
     dependencies:
@@ -1015,8 +1015,8 @@ packages:
       vitest:
         optional: true
 
-  '@drizztdourden08/standards@0.18.6':
-    resolution: {integrity: sha512-HFZGNBh0nufGVtDtAQZ5HjxFZb/Bxi791Rc1CN4FRri6p27g8tY4W1vvDXt2eWhUbOHFvZIURTD9ayHiSBnXjg==, tarball: https://npm.pkg.github.com/download/@drizztdourden08/standards/0.18.6/56bfd71b959aea5094a70c8ba6e41f46332f3da8}
+  '@drizztdourden08/standards@0.18.7':
+    resolution: {integrity: sha512-gJ8piuWIVdFil4M0PaYkp80iJAwsraEzcYrxd/5K7rTxNNuJxTKIUh33EzQBsVHgGUr8Qpi0J5Fk2BzPfHDW2A==, tarball: https://npm.pkg.github.com/download/@drizztdourden08/standards/0.18.7/30a8ce9c555e69cb7967f259ef2fb3eea7d35e3e}
     engines: {node: '>=24'}
     hasBin: true
     peerDependencies:
@@ -5809,7 +5809,7 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  '@drizztdourden08/standards@0.18.6(eslint@10.11.0(jiti@2.7.0))(stylelint@17.15.0(typescript@6.0.3))(typescript@6.0.3)(vitest@4.1.11(@types/node@24.19.0)(happy-dom@20.14.5)(vite@7.3.6(@types/node@24.19.0)(jiti@2.7.0)(lightningcss@1.33.0)(yaml@2.9.1)))':
+  '@drizztdourden08/standards@0.18.7(eslint@10.11.0(jiti@2.7.0))(stylelint@17.15.0(typescript@6.0.3))(typescript@6.0.3)(vitest@4.1.11(@types/node@24.19.0)(happy-dom@20.14.5)(vite@7.3.6(@types/node@24.19.0)(jiti@2.7.0)(lightningcss@1.33.0)(yaml@2.9.1)))':
     dependencies:
       '@eslint/js': 10.0.1(eslint@10.11.0(jiti@2.7.0))
       eslint: 10.11.0(jiti@2.7.0)
@@ -5826,7 +5826,7 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  '@drizztdourden08/standards@0.18.6(eslint@10.11.0(jiti@2.7.0))(stylelint@17.15.0(typescript@6.0.3))(typescript@6.0.3)(vitest@4.1.11(@types/node@26.6.3)(happy-dom@20.14.5)(vite@8.3.1(@types/node@26.6.3)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1)))':
+  '@drizztdourden08/standards@0.18.7(eslint@10.11.0(jiti@2.7.0))(stylelint@17.15.0(typescript@6.0.3))(typescript@6.0.3)(vitest@4.1.11(@types/node@26.6.3)(happy-dom@20.14.5)(vite@8.3.1(@types/node@26.6.3)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1)))':
     dependencies:
       '@eslint/js': 10.0.1(eslint@10.11.0(jiti@2.7.0))
       eslint: 10.11.0(jiti@2.7.0)

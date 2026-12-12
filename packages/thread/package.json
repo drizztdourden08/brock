@@ -32,6 +32,6 @@
   ],
   "dependencies": {
     "@drizztdourden08/build-cache": "workspace:*",
-    "@drizztdourden08/standards": ">=0.18.6 <1"
+    "@drizztdourden08/standards": ">=0.18.7 <1"
   }
 }

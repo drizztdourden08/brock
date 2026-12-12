@@ -16,6 +16,10 @@
     "**/.brock/**",
     "**/fonts/**"
   ],
+  "ignorePattern": [
+    "(?:import|export)\\s[^;]*?\\sfrom\\s*['\"][^'\"]+['\"];?",
+    "import\\s*['\"][^'\"]+['\"];?"
+  ],
   "gitignore": true,
   "reporters": [
     "console"

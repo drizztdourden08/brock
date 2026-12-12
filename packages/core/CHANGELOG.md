@@ -1,5 +1,11 @@
 # @drizztdourden08/brock-core
 
+## 0.124.12
+
+### Patch Changes
+
+- e5776a0: The `lanAddresses()` helper is exported from `@drizztdourden08/brock-electron/node`, so a plain Node process such as a headless server can use it, and each `LanAddress` carries its `netmask`.
+
 ## 0.124.11
 
 ## 0.124.10

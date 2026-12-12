@@ -1,5 +1,7 @@
 # @drizztdourden08/brock-lint-config
 
+## 0.124.12
+
 ## 0.124.11
 
 ## 0.124.10

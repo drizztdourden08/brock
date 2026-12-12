@@ -1,5 +1,12 @@
 # @drizztdourden08/brock-thread
 
+## 0.124.12
+
+### Patch Changes
+
+- ec61292: The thread package needs standards 0.18.7, whose clone detector skips import blocks.
+  - @drizztdourden08/build-cache@0.124.12
+
 ## 0.124.11
 
 ### Patch Changes

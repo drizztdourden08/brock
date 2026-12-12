@@ -1,7 +1,7 @@
 /* @layer electron-main @kind test */
 import type { NetworkInterfaceInfo } from 'os';
 import { describe, expect, it } from 'vitest';
-import { rankLanAddresses } from '../src/main/network/lan-addresses';
+import { rankLanAddresses } from '../src/main/network/rank-lan-addresses';
 
 const v4 = (address: string, internal = false): NetworkInterfaceInfo =>
   ({ address, family: 'IPv4', internal, netmask: '255.255.255.0', mac: '00:00:00:00:00:00', cidr: `${address}/24` });

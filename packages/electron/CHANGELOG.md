@@ -1,5 +1,12 @@
 # @drizztdourden08/brock-electron
 
+## 0.124.11
+
+### Patch Changes
+
+- 79d1b3d: The `lanAddresses()` helper puts the real network adapter first. It drops loopback and link-local addresses, and ranks virtual adapters (VirtualBox, VMware, Hyper-V, WSL, Docker) last, so a host-only VirtualBox address is no longer offered as the LAN address on Windows.
+  - @drizztdourden08/brock-core@0.124.11
+
 ## 0.124.10
 
 ### Patch Changes

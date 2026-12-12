@@ -18,5 +18,6 @@ describe('K1 the LAN address is the real adapter', { tags: ['critical'] }, () =>
       Ethernet: [v6('2001:db8::5'), v4('192.168.2.41')],
     });
     expect(ranked.map((entry) => entry.address)).toEqual(['192.168.2.41', '2001:db8::5', '192.168.56.1', '172.20.0.1']);
+    expect(ranked[0]).toEqual({ interfaceName: 'Ethernet', address: '192.168.2.41', family: 'IPv4', netmask: '255.255.255.0', cidr: '192.168.2.41/24' });
   });
 });

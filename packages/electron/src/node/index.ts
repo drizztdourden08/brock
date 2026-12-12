@@ -13,3 +13,6 @@ export type { DataDomains, DomainFiles } from '../main/storage/domain-files.type
 export { recoveryDir } from './recovery-dir';
 export { listRecoverySnapshots } from './list-recovery-snapshots';
 export { SNAPSHOT_EXT } from '../main/documents/recovery-snapshots.constants';
+export { lanAddresses } from '../main/network/lan-addresses';
+export { rankLanAddresses } from '../main/network/rank-lan-addresses';
+export type { LanAddress } from '@drizztdourden08/brock-core/types';

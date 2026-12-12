@@ -10,7 +10,7 @@ const rankLanAddresses = (interfaces: NodeJS.Dict<NetworkInterfaceInfo[]>): LanA
   Object.entries(interfaces)
     .flatMap(([interfaceName, infos]) => (infos ?? [])
       .filter((info) => !info.internal && !UNREACHABLE_ADDRESS.test(info.address))
-      .map((info): LanAddress => ({ interfaceName, address: info.address, family: info.family, cidr: info.cidr })))
+      .map((info): LanAddress => ({ interfaceName, address: info.address, family: info.family, netmask: info.netmask, cidr: info.cidr })))
     .sort((a, b) => rankOf(a) - rankOf(b));
 
 export { rankLanAddresses };

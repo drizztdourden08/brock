@@ -1,5 +1,12 @@
 # @drizztdourden08/brock-react
 
+## 0.124.12
+
+### Patch Changes
+
+- Updated dependencies [e5776a0]
+  - @drizztdourden08/brock-core@0.124.12
+
 ## 0.124.11
 
 ### Patch Changes

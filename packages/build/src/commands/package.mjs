@@ -11,12 +11,13 @@ import {
   BUILDER_CONFIG_FILE, BUILDER_TARGETS, COMMENT_LINE, NOTES_DIR, PACKED_NOTES, RELEASE_DIR, UNPACKED_DIRS, VELOPACK_OUT,
 } from '../packaging/packaging.constants.mjs';
 import { velopackIconOf } from '../packaging/app-packaging.mjs';
+import { builderEnv } from '../packaging/builder-env.mjs';
 import { artifactPrefixOf } from '../packaging/release-names.mjs';
 import { runVpk } from '../packaging/run-vpk.mjs';
 import { shipInstaller } from '../packaging/ship-installer.mjs';
 import { vpkPackArgs } from '../packaging/vpk-args.mjs';
 import { appShape } from '../platforms/server/app-shape.mjs';
-import { runBin } from '../run.mjs';
+import { resolveBin, runInherit } from '../run.mjs';
 import { findWorkspaceRoot } from '../workspace.mjs';
 import { runBuild } from './build.mjs';
 import { runServer } from './server.mjs';
@@ -40,8 +41,11 @@ const releaseNotesFor = (rootDir, version) => {
  * @param {string} rootDir
  * @param {string} platform
  */
-const runBuilder = (rootDir, platform) =>
-  runBin(rootDir, 'electron-builder', [...BUILDER_TARGETS[platform], '--publish', 'never', '--config', BUILDER_CONFIG_FILE]);
+const runBuilder = (rootDir, platform) => runInherit(
+  process.execPath,
+  [resolveBin(rootDir, 'electron-builder'), ...BUILDER_TARGETS[platform], '--publish', 'never', '--config', BUILDER_CONFIG_FILE],
+  { cwd: rootDir, env: builderEnv(process.env) },
+);
 
 /**
  * @param {string} rootDir

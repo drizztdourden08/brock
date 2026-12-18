@@ -1,5 +1,12 @@
 # @drizztdourden08/brock-electron
 
+## 0.124.13
+
+### Patch Changes
+
+- e61e84d: `lanAddresses()` ranks a virtual adapter after the real ones by its MAC prefix too, so a VirtualBox, VMware, Hyper-V or Parallels adapter that Windows names `Ethernet 2` no longer comes first.
+  - @drizztdourden08/brock-core@0.124.13
+
 ## 0.124.12
 
 ### Patch Changes

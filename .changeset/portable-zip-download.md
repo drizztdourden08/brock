@@ -3,3 +3,5 @@
 ---
 
 The release body's Downloads list now links the portable Windows zip when the build made one. Run `brock sync` to write the new release workflow.
+
+`brock apworld` prints the text of each release warning instead of `[object Object]`.

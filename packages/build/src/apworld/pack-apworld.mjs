@@ -27,7 +27,7 @@ const packApworld = async (kit, job, data) => {
     builds: versions.map((archipelagoVersion) => ({ archipelagoVersion })),
   });
   const release = await kit.writeReleaseFiles({ dir: outDir, module: moduleName, direct: true, playerFile: 'app' });
-  for (const warning of release.warnings) console.warn(`brock apworld: ${warning}`);
+  for (const warning of release.warnings) console.warn(`brock apworld: ${typeof warning === 'string' ? warning : warning.message}`);
   return {
     files: [...result.files.map((file) => file.file), `${moduleName}.apworld`],
     index: result.index,

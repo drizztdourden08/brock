@@ -1,5 +1,18 @@
 # @drizztdourden08/brock-updater
 
+## 0.125.0
+
+### Minor Changes
+
+- 1292bd7: `offWhenEnv` turns updates off when one of the named environment variables is set, for a launcher that updates the app itself.
+
+### Patch Changes
+
+- Updated dependencies [c01e569]
+  - @drizztdourden08/brock-react@0.125.0
+  - @drizztdourden08/brock-core@0.125.0
+  - @drizztdourden08/brock-electron@0.125.0
+
 ## 0.124.14
 
 ### Patch Changes

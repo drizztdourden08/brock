@@ -5,7 +5,7 @@ import { MANUAL_OPTIMIZE_WARNING } from './optimize-deps.constants.mjs';
 
 /**
  * @param {any} config the resolved renderer config
- * @param {() => Promise<any>} run the call that would print Vite's manual-call deprecation line
+ * @param {() => Promise<any>} run the optimizeDeps call
  * @returns {Promise<any>} what run returned
  */
 const withoutManualWarning = async (config, run) => {

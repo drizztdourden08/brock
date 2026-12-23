@@ -8,16 +8,13 @@ const writePackEntries = async (
   config: MsuGameConfig, store: FileStore, pack: string, source: PackEntries,
 ): Promise<Set<string>> => {
   const written = new Set<string>();
-  let done = 0;
-  for (const entry of source.entries) {
-    const name = entry.name.split('/').pop() ?? '';
-    if (name && !written.has(name)) {
-      await writeTrackFile(config, store, pack, { name, bytes: entry.bytes });
-      written.add(name);
+  await source.walkFiles(async (entry, done, total) => {
+    if (entry.name && !written.has(entry.name)) {
+      await writeTrackFile(config, store, pack, entry);
+      written.add(entry.name);
     }
-    done += 1;
-    source.onProgress?.(done, source.entries.length);
-  }
+    source.onProgress?.(done, total);
+  });
   return written;
 };
 

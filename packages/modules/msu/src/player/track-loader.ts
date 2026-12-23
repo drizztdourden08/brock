@@ -1,51 +1,56 @@
 /* @layer core @kind logic */
 import type { MsuLayer } from '../types';
-import { decodeAudioFile } from './decode/decode-audio-file';
-import type { DecodedAudio } from './decode/decode-audio-file';
-import type { LoadBytes, LoadedLayer } from './track-loader.type';
-import { TRACK_CACHE_LIMIT } from './track-loader.constants';
+import { createByteCache } from './byte-cache';
+import { createFileLoader } from './load-file';
+import { loadLayers } from './load-layers';
+import { memoryBytesOf, releaseAudio } from './stream';
+import type { TrackAudio } from './stream';
+import type { LoadBytes, LoadedLayer, TrackLoaderOptions } from './track-loader.type';
+import { MUSIC_CACHE_BYTES } from './track-memory';
 
-const createTrackLoader = (
-  ctx: BaseAudioContext, loadBytes: LoadBytes,
-  onError?: (message: string) => void, cacheLimit = TRACK_CACHE_LIMIT,
-) => {
-  const cache = new Map<number, LoadedLayer[]>();
+const filesOf = (layers: LoadedLayer[]): TrackAudio[] => layers.flatMap((layer) => layer.files);
 
-  const decodeOne = async (fileName: string): Promise<DecodedAudio | null> => {
-    try {
-      const bytes = await loadBytes(fileName);
-      if (!bytes) { onError?.(`${fileName}: not found in the pack`); return null; }
-      return await decodeAudioFile(ctx, fileName, bytes);
-    } catch (err) {
-      onError?.(`${fileName}: ${err instanceof Error ? err.message : String(err)}`);
-      return null;
+const createTrackLoader = (ctx: BaseAudioContext, loadBytes: LoadBytes, options: TrackLoaderOptions = {}) => {
+  const { onError, cacheBytes = MUSIC_CACHE_BYTES, streamOverBytes = null } = options;
+  let playing: () => number[] = () => [];
+  const loadFile = createFileLoader({ ctx, loadBytes, onError, streamOverBytes });
+  let cleared = 0;
+  const pending = new Map<number, Promise<LoadedLayer[]>>();
+  const cache = createByteCache<number, LoadedLayer[]>({
+    budgetBytes: cacheBytes,
+    isPinned: (key) => playing().includes(key),
+    onEvict: (layers) => { filesOf(layers).forEach(releaseAudio); },
+  });
+
+  const loadFresh = async (key: number, trackLayers: MsuLayer[]): Promise<LoadedLayer[]> => {
+    const mine = cleared;
+    const layers = await loadLayers(trackLayers, loadFile);
+    if (mine !== cleared) {
+      filesOf(layers).forEach(releaseAudio);
+      return [];
     }
-  };
-
-  const load = async (key: number, trackLayers: MsuLayer[]): Promise<LoadedLayer[]> => {
-    const cached = cache.get(key);
-    if (cached) return cached;
-
-    const layers: LoadedLayer[] = [];
-    for (const [layerIndex, layer] of trackLayers.entries()) {
-      const decoded = await Promise.all(layer.files.map(decodeOne));
-      const kept = decoded.map((d, i) => ({ d, name: layer.files[i] })).filter((e): e is { d: DecodedAudio; name: string } => e.d !== null);
-      if (kept.length > 0) {
-        layers.push({ layerIndex, files: kept.map((e) => e.d), fileNames: kept.map((e) => e.name) });
-      }
-    }
-
-    cache.set(key, layers);
-    if (cache.size > cacheLimit) {
-      const oldest = cache.keys().next();
-      if (!oldest.done) cache.delete(oldest.value);
-    }
+    cache.set(key, layers, filesOf(layers).reduce((sum, audio) => sum + memoryBytesOf(audio), 0));
+    pending.delete(key);
     return layers;
   };
 
-  const clear = (): void => { cache.clear(); };
+  const load = (key: number, trackLayers: MsuLayer[]): Promise<LoadedLayer[]> => {
+    const cached = cache.get(key);
+    if (cached) return Promise.resolve(cached);
+    const running = pending.get(key) ?? loadFresh(key, trackLayers);
+    pending.set(key, running);
+    return running;
+  };
 
-  return { load, clear };
+  const protect = (keys: () => number[]): void => { playing = keys; };
+
+  const clear = (): void => {
+    cleared += 1;
+    pending.clear();
+    cache.clear();
+  };
+
+  return { load, protect, clear };
 };
 
 export { createTrackLoader };

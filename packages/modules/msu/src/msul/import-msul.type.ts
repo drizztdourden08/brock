@@ -1,10 +1,10 @@
 /* @layer core @kind types */
 import type { MsuPackManifest } from '../types';
-import type { ArchiveEntry } from '../archive';
+import type { EntryWalk } from '../archive';
 
 interface MsulPack {
   manifest: MsuPackManifest;
-  files: ArchiveEntry[];
+  walkFiles: EntryWalk;
 }
 
 export type { MsulPack };

@@ -17,6 +17,7 @@ const createStatefulChannel = (options: ChannelOptions): SoundChannelApi => {
   let active: ActiveProgram | null = null;
   let generation = 0;
   let pendingId: number | null = null;
+  loader.protect(() => (active ? [active.id] : []));
 
   const snapshot = (): ChannelResume | null =>
     active ? { id: active.id, layers: layerPositions(active.layers) } : null;

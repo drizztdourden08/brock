@@ -9,12 +9,13 @@ import { restoreMsu } from './engine-parts/restore-msu';
 import { snapshotMsu } from './engine-parts/snapshot-msu';
 import type { MsuEngineOptions } from './msu-engine-options.type';
 import { targetTrack } from './target-track';
+import { resolveTrackMemory } from './track-memory';
 
 const createMsuEngine = <Ctx = unknown>(options: MsuEngineOptions<Ctx>): MsuEngine<Ctx> => {
   const {
     ctx, destination, manifest, loadBytes, config, variant,
     musicVolume, sfxVolume, ambientVolume, resumeEnabled, resetAtTitle, onError, onReset,
-    onTrack, onAmbient,
+    onTrack, onAmbient, memory,
   } = options;
 
   const gains = createEngineGains(ctx, destination, {
@@ -24,6 +25,7 @@ const createMsuEngine = <Ctx = unknown>(options: MsuEngineOptions<Ctx>): MsuEngi
   const channels = buildChannels({
     ctx, musicOut: gains.musicGain, busOut: { ambient: gains.ambientGain, sfx: gains.sfxGain },
     soundChannels: config.soundChannels, manifest, loadBytes, resumeEnabled, onError, onTrack, onAmbient,
+    memory: resolveTrackMemory(memory),
   });
   const { music, sounds } = channels;
   const bed = sounds.find((entry) => entry.config.kind === 'stateful')?.api;

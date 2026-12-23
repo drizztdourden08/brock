@@ -1,5 +1,6 @@
 /* @layer core @kind logic */
-import type { DecodedAudio } from './decode/decode-audio-file';
+import { createStreamVoice, isStreamed } from './stream';
+import type { TrackAudio } from './stream';
 import type { Voice, VoiceOptions } from './voice.type';
 import { createFadePlan } from './voice-parts/create-fade-plan';
 import { fadeAt } from './voice-parts/fade-at';
@@ -12,7 +13,9 @@ const stopIfPlaying = (source: AudioBufferSourceNode): void => {
   try { source.stop(); } catch { return undefined; }
 };
 
-const createVoice = (ctx: BaseAudioContext, destination: AudioNode, decoded: DecodedAudio, options: VoiceOptions): Voice => {
+const createVoice = (ctx: BaseAudioContext, destination: AudioNode, decoded: TrackAudio, options: VoiceOptions): Voice => {
+  if (isStreamed(decoded)) return createStreamVoice(ctx as AudioContext, destination, decoded, options);
+
   const { loop, offsetSeconds: startOffset = 0, onEnded, loopSecondsOverride } = options;
   const { buffer } = decoded;
 

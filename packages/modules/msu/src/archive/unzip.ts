@@ -1,15 +1,17 @@
 /* @layer core @kind logic */
 import JSZip from 'jszip';
-import type { ArchiveEntry } from './archive-entry.type';
+import type { UnzipOptions } from './unzip.type';
 
-const unzip = async (bytes: Uint8Array): Promise<ArchiveEntry[]> => {
+const baseName = (path: string): string => path.split('/').pop() ?? path;
+
+const unzip = async (bytes: Uint8Array, options: UnzipOptions): Promise<number> => {
+  const { accept = () => true, onEntry } = options;
   const zip = await JSZip.loadAsync(bytes);
-  const out: ArchiveEntry[] = [];
-  for (const entry of Object.values(zip.files)) {
-    if (entry.dir) continue;
-    out.push({ name: entry.name.split('/').pop() ?? entry.name, bytes: await entry.async('uint8array') });
+  const wanted = Object.values(zip.files).filter((entry) => !entry.dir && accept(baseName(entry.name)));
+  for (const [index, entry] of wanted.entries()) {
+    await onEntry({ name: baseName(entry.name), bytes: await entry.async('uint8array') }, index + 1, wanted.length);
   }
-  return out;
+  return wanted.length;
 };
 
 export { unzip };

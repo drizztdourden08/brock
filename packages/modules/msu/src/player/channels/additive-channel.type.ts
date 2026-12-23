@@ -16,6 +16,7 @@ interface LiveSets {
   clear: () => void;
   newest: () => LiveSet | undefined;
   size: () => number;
+  ids: () => number[];
 }
 
 interface StartSetParams {

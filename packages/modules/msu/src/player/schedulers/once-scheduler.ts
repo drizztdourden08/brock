@@ -2,6 +2,7 @@
 import type { LayerResume } from '../../types';
 import type { LayerActivity, LayerContext, LayerScheduler } from './scheduler.type';
 import type { Voice } from '../voice';
+import { durationOf } from '../stream';
 
 const createOnceScheduler = (ctx: LayerContext): LayerScheduler => {
   let voice: Voice | null = null;
@@ -18,6 +19,11 @@ const createOnceScheduler = (ctx: LayerContext): LayerScheduler => {
     });
   };
 
+  const durationAt = (index: number): number | null => {
+    const file = ctx.files[index];
+    return file === undefined ? null : durationOf(file);
+  };
+
   const position = (): LayerResume => ({
     fileIndex,
     offsetSeconds: finished ? 0 : (voice?.offsetSeconds() ?? 0),
@@ -29,7 +35,7 @@ const createOnceScheduler = (ctx: LayerContext): LayerScheduler => {
     nextEventInSeconds: null,
     waitSeconds: null,
     positionSeconds: voice ? voice.offsetSeconds() : null,
-    durationSeconds: ctx.files[fileIndex]?.buffer.duration ?? null,
+    durationSeconds: durationAt(fileIndex),
     sounding: voice !== null,
     voiceCount: voice ? 1 : 0,
     voices: voice ? [{

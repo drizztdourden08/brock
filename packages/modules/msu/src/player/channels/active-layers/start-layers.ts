@@ -5,6 +5,7 @@ import { publishMsuDebug } from '../../debug-bus';
 import type { LoadedLayer } from '../../track-loader';
 import { MSU1_SAMPLE_RATE } from '../../decode/parse-msu1';
 import { createVoice } from '../../voice';
+import { durationOf } from '../../stream';
 import { buildEffectChain } from '../../layer-effects';
 import type { ActiveLayer } from '../channel.type';
 import type { StartLayersParams } from './active-layers.type';
@@ -20,10 +21,12 @@ const layerSounds = (channel: string, programId: number, layer: MsuLayer): boole
   return passed;
 };
 
-const loopStartSeconds = (layer: MsuLayer, entry: LoadedLayer): number =>
-  (entry.files.length === 1
-    ? Math.min((layer.loopSample ?? 0) / MSU1_SAMPLE_RATE, entry.files[0]?.buffer.duration ?? 0)
-    : 0);
+const loopStartSeconds = (layer: MsuLayer, entry: LoadedLayer): number => {
+  const [only] = entry.files;
+  return entry.files.length === 1 && only !== undefined
+    ? Math.min((layer.loopSample ?? 0) / MSU1_SAMPLE_RATE, durationOf(only))
+    : 0;
+};
 
 const fileAt = (entry: LoadedLayer, fileIndex: number): LoadedLayer['files'][number] => {
   const file = entry.files[fileIndex];

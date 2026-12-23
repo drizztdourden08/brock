@@ -1,10 +1,10 @@
 /* @layer core @kind types */
 import type { LayerResume } from '../../types';
 import type { Voice, VoiceFade, VoiceOptions } from '../voice';
-import type { DecodedAudio } from '../decode/decode-audio-file';
+import type { TrackAudio } from '../stream';
 
 interface LayerContext {
-  files: DecodedAudio[];
+  files: TrackAudio[];
   fileNames: string[];
   play: (fileIndex: number, options: VoiceOptions) => Voice;
   elapsedSeconds: () => number;

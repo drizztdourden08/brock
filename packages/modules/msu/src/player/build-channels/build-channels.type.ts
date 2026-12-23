@@ -3,6 +3,7 @@ import type { MsuSoundChannel } from '../../config';
 import type { MsuPackManifest } from '../../types';
 import type { SoundChannelApi } from '../channel';
 import type { LoadBytes } from '../track-loader';
+import type { TrackMemory } from '../track-memory';
 
 interface BuildChannelsParams {
   ctx: BaseAudioContext;
@@ -11,6 +12,7 @@ interface BuildChannelsParams {
   soundChannels: readonly MsuSoundChannel[];
   manifest: MsuPackManifest;
   loadBytes: LoadBytes;
+  memory: TrackMemory;
   resumeEnabled?: () => boolean;
   onError?: (message: string) => void;
   onTrack?: (trackNum: number, layerCount: number, resumed: boolean) => void;

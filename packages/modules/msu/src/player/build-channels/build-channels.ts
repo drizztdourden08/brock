@@ -3,12 +3,11 @@ import type { MsuSoundChannel } from '../../config';
 import { createSoundChannel } from '../channel';
 import type { SoundChannelApi } from '../channel';
 import type { BuildChannelsParams, BuiltChannels } from './build-channels.type';
-import { SOUND_CACHE_LIMIT } from './build-channels.constants';
 import { soundPrograms } from './sound-programs';
 
 const buildChannels = (params: BuildChannelsParams): BuiltChannels => {
-  const { ctx, musicOut, busOut, soundChannels, manifest, loadBytes, resumeEnabled, onError, onTrack, onAmbient } = params;
-  const shared = { ctx, loadBytes, onError };
+  const { ctx, musicOut, busOut, soundChannels, manifest, loadBytes, memory, resumeEnabled, onError, onTrack, onAmbient } = params;
+  const shared = { ctx, loadBytes, onError, streamOverBytes: memory.streamOverBytes };
 
   const soundChannel = (config: MsuSoundChannel): SoundChannelApi => createSoundChannel({
     ...shared,
@@ -16,7 +15,7 @@ const buildChannels = (params: BuildChannelsParams): BuiltChannels => {
     name: config.name,
     kind: config.kind,
     programs: soundPrograms(manifest, config.name),
-    cacheLimit: SOUND_CACHE_LIMIT,
+    cacheBytes: memory.soundCacheBytes,
     resumeEnabled: config.kind === 'stateful' ? resumeEnabled : undefined,
     onStart: config.kind === 'stateful' ? onAmbient : undefined,
   });
@@ -25,6 +24,7 @@ const buildChannels = (params: BuildChannelsParams): BuiltChannels => {
     ...shared,
     destination: musicOut,
     name: 'music',
+    cacheBytes: memory.musicCacheBytes,
     kind: 'stateful',
     programs: manifest.tracks.map((track) => ({ id: track.trackNum, layers: track.layers })),
     resumeEnabled,

@@ -1,5 +1,5 @@
 /* @layer core @kind types */
-import type { ArchiveEntry } from '../../archive';
+import type { EntryWalk } from '../../archive';
 
 interface InstallOptions {
   desiredName?: string;
@@ -15,7 +15,7 @@ interface InstallResult {
 }
 
 interface PackEntries {
-  entries: ArchiveEntry[];
+  walkFiles: EntryWalk;
   onProgress?: InstallOptions['onProgress'];
 }
 

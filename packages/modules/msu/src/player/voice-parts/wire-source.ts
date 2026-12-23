@@ -7,7 +7,7 @@ const needsEnvelope = (options: VoiceOptions): boolean => {
 };
 
 const wireSource = (
-  ctx: BaseAudioContext, source: AudioBufferSourceNode, destination: AudioNode, options: VoiceOptions,
+  ctx: BaseAudioContext, source: AudioNode, destination: AudioNode, options: VoiceOptions,
 ): GainNode | null => {
   const envelope = needsEnvelope(options) ? ctx.createGain() : null;
   if (envelope) {

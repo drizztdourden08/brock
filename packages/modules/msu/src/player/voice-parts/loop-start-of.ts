@@ -1,9 +1,10 @@
 /* @layer core @kind logic */
-import type { DecodedAudio } from '../decode/decode-audio-file';
+import { durationOf, sampleRateOf } from '../stream';
+import type { TrackAudio } from '../stream';
 
-const loopStartOf = (decoded: DecodedAudio, override: number | undefined): number => {
-  const { buffer, loopSample } = decoded;
-  return Math.min(override ?? (loopSample > 0 ? loopSample / buffer.sampleRate : 0), buffer.duration);
+const loopStartOf = (audio: TrackAudio, override: number | undefined): number => {
+  const { loopSample } = audio;
+  return Math.min(override ?? (loopSample > 0 ? loopSample / sampleRateOf(audio) : 0), durationOf(audio));
 };
 
 export { loopStartOf };

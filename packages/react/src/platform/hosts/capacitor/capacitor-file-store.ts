@@ -1,11 +1,12 @@
 /* @layer renderer-shell @kind logic */
 import type { FileStat, FileStore } from '@drizztdourden08/brock-core';
 import { base64 } from './base64';
+import { readInChunks } from './read-in-chunks';
+import { writeInChunks } from './write-in-chunks';
 import { capacitorPlugins } from './capacitor-plugins';
-import { DATA_DIRECTORY, UTF8 } from './capacitor.constants';
-import type { FilesystemPlugin, FsTarget } from './capacitor-plugins.type';
-
-const at = (path: string): FsTarget => ({ path, directory: DATA_DIRECTORY });
+import { FILE_CHUNK_BYTES, UTF8 } from './capacitor.constants';
+import type { FilesystemPlugin } from './capacitor-plugins.type';
+import { dataTarget as at } from './data-target';
 
 const orNull = async <T>(work: Promise<T>): Promise<T | null> => {
   try {
@@ -23,16 +24,27 @@ const required = (): FilesystemPlugin => {
 
 const textOf = (data: string | Blob): Promise<string> => (typeof data === 'string' ? Promise.resolve(data) : data.text());
 
+const readWhole = async (files: FilesystemPlugin, path: string): Promise<Uint8Array | null> => {
+  const read = await orNull(files.readFile(at(path)));
+  return read ? base64.decode(await textOf(read.data)) : null;
+};
+
+const readParts = async (files: FilesystemPlugin, path: string): Promise<Uint8Array | null> => {
+  if (!files.readFileInChunks) return null;
+  const size = (await orNull(files.stat(at(path))))?.size ?? 0;
+  return size > FILE_CHUNK_BYTES ? orNull(readInChunks(files, path, size)) : null;
+};
+
 const createCapacitorFileStore = (): FileStore => ({
   readBytes: async (path) => {
-    const read = await orNull(required().readFile(at(path)));
-    return read ? base64.decode(await textOf(read.data)) : null;
+    const files = required();
+    return (await readParts(files, path)) ?? readWhole(files, path);
   },
   readText: async (path) => {
     const read = await orNull(required().readFile({ ...at(path), encoding: UTF8 }));
     return read ? textOf(read.data) : null;
   },
-  writeBytes: async (path, data) => { await required().writeFile({ ...at(path), data: base64.encode(data), recursive: true }); },
+  writeBytes: async (path, data) => { await writeInChunks(required(), path, data); },
   writeText: async (path, data) => { await required().writeFile({ ...at(path), data, encoding: UTF8, recursive: true }); },
   list: async (dir) => ((await orNull(required().readdir(at(dir))))?.files ?? []).map((entry) => entry.name),
   remove: async (path) => {

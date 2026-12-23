@@ -1,6 +1,7 @@
 /* @layer core @kind types */
 import type { MsuGameConfig, MsuHost } from '../config';
 import type { LoadBytes } from '../player/track-loader';
+import type { TrackMemoryOptions } from '../player/track-memory';
 import type { MsuEngine, MsuPackManifest } from '../types';
 
 interface MsuSessionLog {
@@ -13,6 +14,7 @@ interface MsuSessionOptions<Ctx = unknown> {
   host: MsuHost;
   manifest: MsuPackManifest;
   loadBytes: LoadBytes;
+  memory?: TrackMemoryOptions;
   variant?: string;
   musicVolume: () => number;
   sfxVolume: () => number;

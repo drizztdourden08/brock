@@ -51,7 +51,8 @@ interface ChannelOptions {
   kind: ChannelKind;
   programs: SoundProgram[];
   loadBytes: LoadBytes;
-  cacheLimit?: number;
+  cacheBytes?: number;
+  streamOverBytes?: number | null;
   resumeEnabled?: () => boolean;
   restartOnRepeat?: boolean;
   onError?: (message: string) => void;

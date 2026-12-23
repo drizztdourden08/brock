@@ -123,8 +123,8 @@ importers:
         specifier: workspace:*
         version: link:packages/lint-config
       '@drizztdourden08/standards':
-        specifier: ^0.18.7
-        version: 0.18.7(eslint@10.11.0(jiti@2.7.0))(stylelint@17.15.0(typescript@6.0.3))(typescript@6.0.3)(vitest@4.1.11(@types/node@24.19.0)(happy-dom@20.14.5)(vite@7.3.6(@types/node@24.19.0)(jiti@2.7.0)(lightningcss@1.33.0)(yaml@2.9.1)))
+        specifier: ^0.19.0
+        version: 0.19.0(eslint@10.11.0(jiti@2.7.0))(stylelint@17.15.0(typescript@6.0.3))(typescript@6.0.3)(vitest@4.1.11(@types/node@24.19.0)(happy-dom@20.14.5)(vite@7.3.6(@types/node@24.19.0)(jiti@2.7.0)(lightningcss@1.33.0)(yaml@2.9.1)))
       '@drizztdourden08/tessera':
         specifier: 'catalog:'
         version: 0.146.0(@types/react@19.3.0)(react-dom@19.3.0(react@19.3.0))(react@19.3.0)(typescript@6.0.3)
@@ -1032,6 +1032,16 @@ packages:
       vitest:
         optional: true
 
+  '@drizztdourden08/standards@0.19.0':
+    resolution: {integrity: sha512-UKz7RX2piODVmEjf438GBdSNn8foS92KF99T3omzcV8NspIHSSXPs4QznTHVYZxP5odvRoxTzwtfq0IL1qbsSw==, tarball: https://npm.pkg.github.com/download/@drizztdourden08/standards/0.19.0/20aaba2381fe6cb3aa365f630c138c12da75dc37}
+    engines: {node: '>=24'}
+    hasBin: true
+    peerDependencies:
+      eslint: ^10.0.0
+      stylelint: ^17.0.0
+      typescript: ^6.0.0
+      vitest: ^4.1.0
+
   '@drizztdourden08/tessera@0.146.0':
     resolution: {integrity: sha512-hOoIHr+8rshvYz1eVT+Q8FtMPnth8dg5fCyDUvTqaA86yB1fMvHXJf59QHyfSIkP6fBObv3P9LyZM5ro6THVfg==, tarball: https://npm.pkg.github.com/download/@drizztdourden08/tessera/0.146.0/a96b7db83a2b1bc4ffc6e58215b387d352a305c0}
     engines: {node: '>=24'}
@@ -1040,6 +1050,9 @@ packages:
       react: ^19.0.0
       react-dom: ^19.0.0
       typescript: '>=5.0'
+    peerDependenciesMeta:
+      typescript:
+        optional: true
 
   '@electron-internal/extract-zip@1.0.5':
     resolution: {integrity: sha512-+bqFCP98pLI0Tt0XQo1TmlXtwjWchISndDOxCkEcIuUgXWpBnLyRI+2DU+mesvnMMX6L1XDqYNA0lXNDHd/yiA==}
@@ -5813,24 +5826,6 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  '@drizztdourden08/standards@0.18.7(eslint@10.11.0(jiti@2.7.0))(stylelint@17.15.0(typescript@6.0.3))(typescript@6.0.3)(vitest@4.1.11(@types/node@24.19.0)(happy-dom@20.14.5)(vite@7.3.6(@types/node@24.19.0)(jiti@2.7.0)(lightningcss@1.33.0)(yaml@2.9.1)))':
-    dependencies:
-      '@eslint/js': 10.0.1(eslint@10.11.0(jiti@2.7.0))
-      eslint: 10.11.0(jiti@2.7.0)
-      eslint-plugin-react-hooks: 7.1.1(eslint@10.11.0(jiti@2.7.0))
-      jscpd: 5.4.0
-      knip: 6.39.0
-      markdownlint-cli2: 0.22.1
-      stylelint-config-standard: 40.0.0(stylelint@17.15.0(typescript@6.0.3))
-      typescript-eslint: 8.71.0(eslint@10.11.0(jiti@2.7.0))(typescript@6.0.3)
-      yaml: 2.9.1
-    optionalDependencies:
-      stylelint: 17.15.0(typescript@6.0.3)
-      typescript: 6.0.3
-      vitest: 4.1.11(@types/node@24.19.0)(happy-dom@20.14.5)(vite@7.3.6(@types/node@24.19.0)(jiti@2.7.0)(lightningcss@1.33.0)(yaml@2.9.1))
-    transitivePeerDependencies:
-      - supports-color
-
   '@drizztdourden08/standards@0.18.7(eslint@10.11.0(jiti@2.7.0))(stylelint@17.15.0(typescript@6.0.3))(typescript@6.0.3)(vitest@4.1.11(@types/node@26.6.3)(happy-dom@20.14.5)(vite@8.3.1(@types/node@26.6.3)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1)))':
     dependencies:
       '@eslint/js': 10.0.1(eslint@10.11.0(jiti@2.7.0))
@@ -5849,6 +5844,23 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
+  '@drizztdourden08/standards@0.19.0(eslint@10.11.0(jiti@2.7.0))(stylelint@17.15.0(typescript@6.0.3))(typescript@6.0.3)(vitest@4.1.11(@types/node@24.19.0)(happy-dom@20.14.5)(vite@7.3.6(@types/node@24.19.0)(jiti@2.7.0)(lightningcss@1.33.0)(yaml@2.9.1)))':
+    dependencies:
+      '@eslint/js': 10.0.1(eslint@10.11.0(jiti@2.7.0))
+      eslint: 10.11.0(jiti@2.7.0)
+      eslint-plugin-react-hooks: 7.1.1(eslint@10.11.0(jiti@2.7.0))
+      jscpd: 5.4.0
+      knip: 6.39.0
+      markdownlint-cli2: 0.22.1
+      stylelint: 17.15.0(typescript@6.0.3)
+      stylelint-config-standard: 40.0.0(stylelint@17.15.0(typescript@6.0.3))
+      typescript: 6.0.3
+      typescript-eslint: 8.71.0(eslint@10.11.0(jiti@2.7.0))(typescript@6.0.3)
+      vitest: 4.1.11(@types/node@24.19.0)(happy-dom@20.14.5)(vite@7.3.6(@types/node@24.19.0)(jiti@2.7.0)(lightningcss@1.33.0)(yaml@2.9.1))
+      yaml: 2.9.1
+    transitivePeerDependencies:
+      - supports-color
+
   '@drizztdourden08/tessera@0.146.0(@types/react@19.3.0)(react-dom@19.3.0(react@19.3.0))(react@19.3.0)(typescript@6.0.3)':
     dependencies:
       '@iconify-icons/lucide': 1.2.136
@@ -5862,6 +5874,7 @@ snapshots:
       react-dom: 19.3.0(react@19.3.0)
       react-markdown: 10.1.0(@types/react@19.3.0)(react@19.3.0)
       remark-gfm: 4.0.1
+    optionalDependencies:
       typescript: 6.0.3
     transitivePeerDependencies:
       - '@types/react'

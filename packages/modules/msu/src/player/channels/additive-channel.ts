@@ -11,6 +11,7 @@ const createAdditiveChannel = (options: ChannelOptions): SoundChannelApi => {
   const { fadeGain, loader, byId, teardown } = createChannelCore(options);
   const pool = createTriggerPool();
   const live = createLiveSets(fadeGain);
+  loader.protect(live.ids);
 
   let lastId = 0;
   let generation = 0;

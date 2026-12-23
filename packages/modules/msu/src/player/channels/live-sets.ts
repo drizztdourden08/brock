@@ -31,7 +31,9 @@ const createLiveSets = (fadeGain: GainNode): LiveSets => {
     sets = [];
   };
 
-  return { prune, add, clear, newest: () => sets[sets.length - 1], size: () => sets.length };
+  const ids = (): number[] => sets.map((set) => set.id);
+
+  return { prune, add, clear, ids, newest: () => sets[sets.length - 1], size: () => sets.length };
 };
 
 export { createLiveSets };

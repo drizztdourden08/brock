@@ -14,6 +14,7 @@ const createEngine = <Ctx>(
     variant: options.variant,
     manifest: options.manifest,
     loadBytes: options.loadBytes,
+    memory: options.memory,
     musicVolume: options.musicVolume,
     sfxVolume: options.sfxVolume,
     ambientVolume: options.ambientVolume,

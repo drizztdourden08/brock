@@ -4,22 +4,23 @@ import { isZip, unzip } from '../../archive';
 import { packDir } from '../../paths';
 import type { ImportReport } from './import-job/import-job.type';
 import { MSU_TRACK_PATTERN, NO_TRACKS_ERROR } from './msu-store.constants';
-import type { MsuResult, MsuStoreEnv, MsuTrackEntry, MsuTrackSource } from './msu-store.type';
+import type { MsuResult, MsuStoreEnv, MsuTrackEntry, MsuTrackSource, PackSource } from './msu-store.type';
 
-const resolveTracks = async (bytes: Uint8Array, name: string): Promise<MsuTrackEntry[]> => {
-  if (isZip(bytes)) return (await unzip(bytes)).filter((e) => MSU_TRACK_PATTERN.test(e.name));
-  return MSU_TRACK_PATTERN.test(name) ? [{ name, bytes }] : [];
-};
-
-const install = async (env: MsuStoreEnv, pack: string, tracks: MsuTrackEntry[], report: ImportReport): Promise<MsuResult> => {
-  if (tracks.length === 0) return { success: false, error: NO_TRACKS_ERROR };
+const install = async (env: MsuStoreEnv, pack: string, source: PackSource, report: ImportReport): Promise<MsuResult> => {
+  const { bytes, name } = source;
+  const write = async (track: MsuTrackEntry, done: number, total: number): Promise<void> => {
+    await env.files.writeBytes(`${packDir(env.game.config, pack)}/${track.name}`, track.bytes);
+    report.count('copy', done, total);
+  };
+  const accept = (entry: string): boolean => MSU_TRACK_PATTERN.test(entry);
   let copied = 0;
-  for (const t of tracks) {
-    await env.files.writeBytes(`${packDir(env.game.config, pack)}/${t.name}`, t.bytes);
-    copied += 1;
-    report.count('copy', copied, tracks.length);
+  if (isZip(bytes)) {
+    copied = await unzip(bytes, { accept, onEntry: write });
+  } else if (accept(name)) {
+    await write({ name, bytes }, 1, 1);
+    copied = 1;
   }
-  return { success: true, fileCount: tracks.length };
+  return copied === 0 ? { success: false, error: NO_TRACKS_ERROR } : { success: true, fileCount: copied };
 };
 
 const failureOf = (result: MsuResult): string | null => (result.success ? null : (result.error ?? null));
@@ -32,8 +33,7 @@ const installMsuTracks = async (env: MsuStoreEnv, pack: string, read: MsuTrackSo
       kind: 'msu',
       title: msg('msu:job.import'),
       work: async (report) => {
-        const { bytes, name } = await read(report);
-        return install(env, pack, await resolveTracks(bytes, name), report);
+        return install(env, pack, await read(report), report);
       },
       failureOf,
     });

@@ -2,12 +2,14 @@
 import type { MsuGameConfig } from '../config';
 import type { MsuPackManifest } from '../types';
 import type { LoadBytes } from './track-loader';
+import type { TrackMemoryOptions } from './track-memory';
 
 interface MsuEngineOptions<Ctx = unknown> {
   ctx: BaseAudioContext;
   destination: AudioNode;
   manifest: MsuPackManifest;
   loadBytes: LoadBytes;
+  memory?: TrackMemoryOptions;
   config: MsuGameConfig<Ctx>;
   variant?: string;
   musicVolume: () => number;

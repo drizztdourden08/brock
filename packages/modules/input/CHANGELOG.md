@@ -1,5 +1,15 @@
 # @drizztdourden08/brock-input
 
+## 0.125.0
+
+### Patch Changes
+
+- Updated dependencies [c01e569]
+  - @drizztdourden08/brock-react@0.125.0
+  - @drizztdourden08/brock-core@0.125.0
+  - @drizztdourden08/brock-electron@0.125.0
+  - @drizztdourden08/build-cache@0.125.0
+
 ## 0.124.14
 
 ### Patch Changes

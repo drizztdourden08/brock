@@ -1,5 +1,12 @@
 # @drizztdourden08/brock-react
 
+## 0.125.0
+
+### Patch Changes
+
+- c01e569: Brock needs Tessera 0.146.0 or later. In borderless mode the hidden title bar now shows a cue at the top edge: hover there or tap Alt to show the menu.
+  - @drizztdourden08/brock-core@0.125.0
+
 ## 0.124.14
 
 ### Patch Changes

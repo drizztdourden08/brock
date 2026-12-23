@@ -1,5 +1,18 @@
 # @drizztdourden08/brock-build
 
+## 0.125.0
+
+### Minor Changes
+
+- 1292bd7: `packaging.portableZip` in `brock.config.ts` attaches `<prefix>windows-portable.zip` to every Windows release, with the app exe at the top of the zip.
+
+### Patch Changes
+
+- @drizztdourden08/brock-core@0.125.0
+- @drizztdourden08/brock-lint-config@0.125.0
+- @drizztdourden08/brock-thread@0.125.0
+- @drizztdourden08/build-cache@0.125.0
+
 ## 0.124.14
 
 ### Patch Changes

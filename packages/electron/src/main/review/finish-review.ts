@@ -1,18 +1,11 @@
 /* @layer electron-main @kind logic */
-import { app } from 'electron';
 import { buildReviewReport } from '@drizztdourden08/brock-core/review';
 import type { ReviewEnding, ReviewRun } from '@drizztdourden08/brock-core/review';
 import { readMainLogIssues } from '../logs/read-main-log-issues';
 import { applyBaselines } from './baselines/apply-baselines';
-import { REVIEW_QUIT_GRACE_MS } from './review.constants';
 import type { ReviewSession } from './review-session.type';
 import { writeReviewReport } from './write-review-report';
-
-const quitWith = (code: number): void => {
-  app.once('quit', () => app.exit(code));
-  setTimeout(() => app.exit(code), REVIEW_QUIT_GRACE_MS);
-  app.quit();
-};
+import { quitWith } from './quit-with';
 
 const failedChecksOf = (run: ReviewRun, ending: ReviewEnding): string[] =>
   buildReviewReport(run, ending).checks.filter((check) => !check.pass).map((check) => `${check.id} (${check.step})`);

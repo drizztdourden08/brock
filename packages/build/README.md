@@ -646,6 +646,7 @@ packaging: {
   afterPack: 'build/after-pack.mjs',
   fileAssociations: { mypack: { role: 'Editor', icon: 'mypack' } },
   velopackIcons: { windows: 'build/setup.ico', linux: 'build/setup.png' },
+  portableZip: true,
 },
 ```
 
@@ -656,6 +657,9 @@ packaging: {
   `Shell`, `None`) and an `icon` in place of the product's; the Windows file icon follows it. An icon set here
   or in `product.fileAssociations` wins over the brand's file type icon.
 - `velopackIcons`: the icon `vpk pack` takes, an `.ico` on Windows and a `.png` on Linux, in place of the app icon.
+- `portableZip`: off by default. When `true`, every Windows release also carries
+  `<prefix>windows-portable.zip`, the unpacked build with the app exe at the top of the zip. It is for a
+  third party launcher that unzips and starts the exe. A copy from this zip cannot update itself.
 
 `helpers` names the standalone Node scripts an outside program runs, such as a stdio MCP helper:
 

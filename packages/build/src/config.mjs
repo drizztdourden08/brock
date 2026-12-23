@@ -39,6 +39,7 @@
  * @property {string} [afterPack] a module of the app, run after Brock's afterPack
  * @property {Record<string, { role?: 'Editor' | 'Viewer' | 'Shell' | 'None', icon?: string }>} [fileAssociations] by extension
  * @property {{ windows?: string, linux?: string }} [velopackIcons] the vpk pack icon, from the app
+ * @property {boolean} [portableZip] ship the portable Windows zip
  */
 
 const CONFIG_FILE = 'brock.config.ts';

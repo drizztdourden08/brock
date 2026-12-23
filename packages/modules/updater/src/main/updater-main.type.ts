@@ -26,6 +26,7 @@ interface UpdaterOptions {
   channel?: string;
   firstCheckDelayMs?: number;
   installSize?: boolean;
+  offWhenEnv?: readonly string[];
 }
 
 type RunCommand = (file: string, args: readonly string[]) => Promise<{ stdout: string }>;
@@ -64,6 +65,7 @@ interface UpdaterRuntime {
   feed: UpdateFeed | null;
   state: UpdaterState;
   manager: () => UpdateManager | null;
+  off?: boolean;
 }
 
 interface UpdaterMain extends Pick<UpdaterApi, 'check' | 'listVersions' | 'apply' | 'openReleasePage' | 'setPrefs' | 'installSize'> {

@@ -71,6 +71,16 @@ const updater = createUpdaterMain({
 
 `hooks` also takes `beforeUpdate`, `firstRun` and `restarted`. `channel` sets Velopack's `ExplicitChannel` and wins over `product.updateChannel`.
 
+## Turning updates off with an environment variable
+
+A third party launcher often updates the app itself. `offWhenEnv` names environment variables. When any of them holds a non-empty value other than `0`, the updater never checks, downloads or installs, and Velopack does not apply a pending update at startup. The capabilities report `canCheck: false` and `canInstall: false`, so the dialog says updates are unavailable and nothing is offered.
+
+For RecompLauncher, the app builds its own module and passes it in place of the synced one. The launcher starts the app with `RECOMPLAUNCHER=1`.
+
+```ts
+const updater = createUpdaterMain({ offWhenEnv: ['RECOMPLAUNCHER'] });
+```
+
 ## Install size
 
 The module measures the installed app on disk, so the app never computes it: the Velopack install folder on Windows (the one holding `Update.exe` and `current/`), the `.app` bundle on macOS, the AppImage file on Linux. `installSize()` returns it in bytes, measured once per run, and `null` for a dev run or any copy outside those places.

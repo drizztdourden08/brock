@@ -14,13 +14,13 @@ import { resolveFeed } from './resolve-feed';
 import { runCheck } from './run-check';
 import { updaterCapabilities } from './updater-capabilities';
 
-const createUpdater = async (ctx: MainContext, options: UpdaterOptions): Promise<UpdaterMain> => {
+const createUpdater = async (ctx: MainContext, options: UpdaterOptions, off: boolean): Promise<UpdaterMain> => {
   const channel = options.channel ?? ctx.product.updateChannel;
   const feed = resolveFeed(ctx, channel);
   const prefsStore = createPrefsStore(ctx.files);
   const managerFor = createManagerCache(feed, channel);
   const state: UpdaterRuntime['state'] = { prefs: await prefsStore.read(), available: null, versions: [] };
-  const rt: UpdaterRuntime = { ctx, feed, state, manager: () => managerFor(state.prefs.allowPrerelease) };
+  const rt: UpdaterRuntime = { ctx, feed, state, off, manager: () => (off ? null : managerFor(state.prefs.allowPrerelease)) };
   const size = installSizeOf(ctx.product.id);
   let timer: ReturnType<typeof setTimeout> | null = null;
 

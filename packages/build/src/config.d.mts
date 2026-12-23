@@ -124,6 +124,8 @@ interface BrockPackagingOptions {
   fileAssociations?: Record<string, BrockFileAssociationOptions>;
   /** The icon vpk pack takes, relative to the app folder: an .ico on Windows, a .png on Linux. Default: the app icon. */
   velopackIcons?: { windows?: string; linux?: string };
+  /** true attaches <prefix>windows-portable.zip to every Windows release: the unpacked build, the app exe at the top of the zip. Default false. */
+  portableZip?: boolean;
 }
 
 interface BrockFuseOptions {

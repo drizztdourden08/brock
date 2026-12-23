@@ -77,4 +77,13 @@ const velopackIconOf = (icons = {}, platform) => {
   return key && icons[key] !== undefined ? relativePath(icons[key], `velopackIcons.${key}`) : null;
 };
 
-export { appAfterPack, appExtraResources, velopackIconOf, withAssociationOptions };
+/**
+ * @param {BrockPackagingOptions['portableZip']} value
+ * @returns {boolean} whether the app ships the portable Windows zip
+ */
+const portableZipOf = (value = false) => {
+  if (typeof value !== 'boolean') fail('portableZip is true or false.');
+  return value;
+};
+
+export { appAfterPack, appExtraResources, portableZipOf, velopackIconOf, withAssociationOptions };

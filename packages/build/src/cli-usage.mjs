@@ -37,6 +37,8 @@ Usage:
                              Visual Studio C++ tools) and install.json; --full adds the payload it fetches
                              (<prefix>windows-payload.exe, with the app icon, the Setup splash and the accent) and
                              <prefix>windows-directory.zip. macOS stops after electron-builder (dmg, zip).
+                             With packaging.portableZip, every Windows run also writes
+                             <prefix>windows-portable.zip, the unpacked build with the exe at the top.
                              Needs vpk: dotnet tool install -g vpk --version <the app's velopack version>
   brock package --render-installer
                              Windows: build the installer stub and write its screens, the mark and the Setup

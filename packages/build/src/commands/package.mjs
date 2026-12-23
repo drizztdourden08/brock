@@ -10,12 +10,13 @@ import { preparePackageIcons } from '../packaging/package-icons.mjs';
 import {
   BUILDER_CONFIG_FILE, BUILDER_TARGETS, COMMENT_LINE, NOTES_DIR, PACKED_NOTES, RELEASE_DIR, UNPACKED_DIRS, VELOPACK_OUT,
 } from '../packaging/packaging.constants.mjs';
-import { velopackIconOf } from '../packaging/app-packaging.mjs';
+import { portableZipOf, velopackIconOf } from '../packaging/app-packaging.mjs';
 import { builderEnv } from '../packaging/builder-env.mjs';
-import { artifactPrefixOf } from '../packaging/release-names.mjs';
+import { artifactPrefixOf, releaseNames } from '../packaging/release-names.mjs';
 import { runVpk } from '../packaging/run-vpk.mjs';
 import { shipInstaller } from '../packaging/ship-installer.mjs';
 import { vpkPackArgs } from '../packaging/vpk-args.mjs';
+import { writePortableZip } from '../packaging/write-portable-zip.mjs';
 import { appShape } from '../platforms/server/app-shape.mjs';
 import { resolveBin, runInherit } from '../run.mjs';
 import { findWorkspaceRoot } from '../workspace.mjs';
@@ -83,7 +84,8 @@ const packVelopack = async ({ rootDir, platform, product, version, packaging }, 
   const named = namePackOutputs(join(rootDir, VELOPACK_OUT), naming);
   console.log(`brock package: packed ${version}${channel ? ` (${channel})` : ''} into ${VELOPACK_OUT}: the update package${named.length ? `, ${named.join(', ')}` : ''}`);
   if (inputs) await shipInstaller(rootDir, inputs, { outDir: VELOPACK_OUT, version });
-  return 0;
+  if (platform !== 'win32' || !portableZipOf(packaging?.portableZip)) return 0;
+  return writePortableZip(rootDir, { packDir, outputDir: VELOPACK_OUT, name: releaseNames(naming.prefix).portable });
 };
 
 /**

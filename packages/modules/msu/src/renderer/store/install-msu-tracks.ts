@@ -32,9 +32,7 @@ const installMsuTracks = async (env: MsuStoreEnv, pack: string, read: MsuTrackSo
     return await env.runJob({
       kind: 'msu',
       title: msg('msu:job.import'),
-      work: async (report) => {
-        return install(env, pack, await read(report), report);
-      },
+      work: async (report) => install(env, pack, await read(report), report),
       failureOf,
     });
   } catch (err) {

@@ -38,6 +38,22 @@ The core is reached through an `MsuHost`: the audio target, the switch from core
 | `@drizztdourden08/brock-msu/preload` | The preload bridge of the `msu` namespace. |
 | `@drizztdourden08/brock-msu/renderer` | The studio game config, the music debugger widget, file audition and `.msul` open. |
 
+## Memory and streaming
+
+The player keeps loaded tracks in a cache with a byte budget. The least recently used track leaves first, and a track that is playing stays. Music and each sound channel have their own cache. A host counts as touch when `(pointer: coarse)` matches.
+
+| Value | Desktop | Touch |
+|---|---|---|
+| Music cache | 512 MiB | 128 MiB |
+| Sound cache, per channel | 128 MiB | 32 MiB |
+| Stream a file whose decoded size is over | never | 32 MiB |
+
+On a touch host a long file plays through a media element instead of being decoded. A cached streamed file counts the bytes of its blob. A shorter file is still decoded into an audio buffer, and so is a file whose length the media element cannot read. Pass `memory` to the engine or the session to change `touch`, `musicCacheBytes`, `soundCacheBytes` or `streamOverBytes`.
+
+## Unpacking
+
+A `.msul` or zip import walks the archive and holds one unpacked entry at a time. `readMsulPack` returns the manifest and `walkFiles`, which hands each file to a callback and waits for it before the next. A failed `.msul` install removes the half written pack.
+
 ## Studio
 
 The studio is the UI side. A game calls `defineMsuStudio` with its `MsuGameConfig` and the pieces the UI cannot guess: track names, base and extended slot counts, sound tabs, the sound source and an optional preview binding. `defineMsuStudio` throws when a sound tab names a channel the config does not have, and fills the rest with defaults.

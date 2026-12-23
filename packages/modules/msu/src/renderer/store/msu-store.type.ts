@@ -41,10 +41,12 @@ interface MsuStoreEnv {
   text: StoreText;
 }
 
-type MsuTrackSource = (report: ImportReport) => Promise<{ bytes: Uint8Array; name: string }>;
+type PackSource = { bytes: Uint8Array; name: string };
+
+type MsuTrackSource = (report: ImportReport) => Promise<PackSource>;
 
 type MsuStore = ReturnType<typeof createMsuStore>;
 
 export type {
-  FetchBytes, FetchProgress, MsuResult, MsuStore, MsuStoreDeps, MsuStoreEnv, MsuTrackEntry, MsuTrackSource, StoreText,
+  FetchBytes, FetchProgress, MsuResult, MsuStore, MsuStoreDeps, MsuStoreEnv, MsuTrackEntry, MsuTrackSource, PackSource, StoreText,
 };

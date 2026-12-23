@@ -659,7 +659,7 @@ packaging: {
 - `velopackIcons`: the icon `vpk pack` takes, an `.ico` on Windows and a `.png` on Linux, in place of the app icon.
 - `portableZip`: off by default. When `true`, every Windows release also carries
   `<prefix>windows-portable.zip`, the unpacked build with the app exe at the top of the zip. It is for a
-  third party launcher that unzips and starts the exe. A copy from this zip cannot update itself.
+  third party launcher that unzips and starts the exe. A copy from this zip cannot update itself. The release body links it under Downloads.
 
 `helpers` names the standalone Node scripts an outside program runs, such as a stdio MCP helper:
 

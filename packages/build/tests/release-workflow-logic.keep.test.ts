@@ -175,4 +175,10 @@ describe('E2 the release body, run by bash', { tags: ['e2e'] }, () => {
     expect(body).toContain(`- [Windows setup (.exe) of this pre-release, which updates itself](${BASE}/atlas-windows-payload.exe)\n`);
     expect(body).not.toContain(`${LATEST}/atlas-windows-setup.exe`);
   });
+
+  it('links the portable Windows zip when the build made one, and only then', () => {
+    expect(bodyRun(false).body).not.toContain('windows-portable.zip');
+    const { body } = bodyRun(false, { 'artifacts/release-windows/atlas-windows-portable.zip': 'zip' });
+    expect(body).toContain(`- [Windows portable (.zip), unpack and run, no install](${BASE}/atlas-windows-portable.zip)\n`);
+  });
 });

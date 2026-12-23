@@ -22,6 +22,9 @@ const windowsPlatform = definePlatform({
       label: 'Windows installer (.exe), a small download that installs and updates itself',
       latest: true,
       preview: { glob: 'artifacts/release-windows/*-windows-payload.exe', label: 'Windows setup (.exe) of this pre-release, which updates itself' },
+    }, {
+      glob: 'artifacts/release-windows/*-windows-portable.zip',
+      label: 'Windows portable (.zip), unpack and run, no install',
     }],
   }),
 });

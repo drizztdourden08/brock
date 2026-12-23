@@ -1,5 +1,12 @@
 # @drizztdourden08/brock-electron
 
+## 0.124.14
+
+### Patch Changes
+
+- 474d42e: A `--review` run exits with code 1 when a check fails. It set the code too late, in the `quit` event, so the process still exited 0.
+  - @drizztdourden08/brock-core@0.124.14
+
 ## 0.124.13
 
 ### Patch Changes

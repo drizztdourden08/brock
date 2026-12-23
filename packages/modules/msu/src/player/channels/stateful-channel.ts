@@ -19,8 +19,7 @@ const createStatefulChannel = (options: ChannelOptions): SoundChannelApi => {
   let pendingId: number | null = null;
   loader.protect(() => (active ? [active.id] : []));
 
-  const snapshot = (): ChannelResume | null =>
-    active ? { id: active.id, layers: layerPositions(active.layers) } : null;
+  const snapshot = (): ChannelResume | null => (active ? { id: active.id, layers: layerPositions(active.layers) } : null);
 
   const stopActive = (): ChannelResume | null => {
     if (!active) return null;
@@ -66,8 +65,6 @@ const createStatefulChannel = (options: ChannelOptions): SoundChannelApi => {
 
   const stop = (): void => { generation += 1; pendingId = null; stopActive(); };
 
-  const dispose = (): void => { stop(); teardown(); };
-
   return {
     kind: 'stateful',
     fadeNode: fadeGain,
@@ -78,7 +75,7 @@ const createStatefulChannel = (options: ChannelOptions): SoundChannelApi => {
     forget: () => { resumeById.clear(); },
     report: () => statefulReport(name, ctx, active),
     stop,
-    dispose,
+    dispose: () => { stop(); teardown(); },
   };
 };
 

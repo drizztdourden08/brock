@@ -1,5 +1,21 @@
 # @drizztdourden08/brock-msu
 
+## 0.126.0
+
+### Minor Changes
+
+- 5ad1408: Decoded tracks now stay under a byte budget, and long tracks stream on touch hosts. Importing a pack holds one unpacked entry at a time.
+
+  Upgrading: `readMsulPack` now returns `walkFiles`, which hands each file to a callback, in place of the `files` array. `unzip` takes an `onEntry` callback and returns the entry count.
+
+### Patch Changes
+
+- Updated dependencies [5ad1408]
+  - @drizztdourden08/brock-react@0.126.0
+  - @drizztdourden08/brock-tools@0.126.0
+  - @drizztdourden08/brock-core@0.126.0
+  - @drizztdourden08/brock-electron@0.126.0
+
 ## 0.125.0
 
 ### Patch Changes

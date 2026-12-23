@@ -1,5 +1,12 @@
 # @drizztdourden08/brock-react
 
+## 0.126.0
+
+### Patch Changes
+
+- 5ad1408: The Capacitor file store writes large files in parts and reads them back in parts.
+  - @drizztdourden08/brock-core@0.126.0
+
 ## 0.125.0
 
 ### Patch Changes

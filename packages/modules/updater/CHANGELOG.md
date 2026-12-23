@@ -1,5 +1,14 @@
 # @drizztdourden08/brock-updater
 
+## 0.126.0
+
+### Patch Changes
+
+- Updated dependencies [5ad1408]
+  - @drizztdourden08/brock-react@0.126.0
+  - @drizztdourden08/brock-core@0.126.0
+  - @drizztdourden08/brock-electron@0.126.0
+
 ## 0.125.0
 
 ### Minor Changes

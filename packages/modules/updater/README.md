@@ -79,7 +79,13 @@ For RecompLauncher, the app builds its own module and passes it in place of the 
 
 ```ts
 const updater = createUpdaterMain({ offWhenEnv: ['RECOMPLAUNCHER'] });
+
+bootstrapApp(product, {
+  modules: mainModules.map((module) => (module.id === updater.id ? updater : module)),
+});
 ```
+
+The swap goes in the app's own `electron/main.ts`, where `mainModules` comes from `.brock/modules.main`.
 
 ## Install size
 

@@ -4,7 +4,7 @@ import { asRecord, text, textOrKey } from './settings-seeds.mjs';
 
 /**
  * @param {unknown} value the searchEntries export of a custom page, read as a literal
- * @returns {{ label: string | { key: string }, keywords: string[], id?: string, anchor?: string, description?: string | { key: string }, params?: Record<string, unknown> }[] | null} null when it is not a literal list of { label }
+ * @returns {{ label: string | { key: string }, keywords: (string | { key: string })[], id?: string, anchor?: string, description?: string | { key: string }, params?: Record<string, unknown> }[] | null} null when it is not a literal list of { label }
  */
 const entrySeeds = (value) => {
   if (!Array.isArray(value)) return null;

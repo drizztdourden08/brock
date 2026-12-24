@@ -129,6 +129,7 @@
   "tours.menu": "Take the tour",
   "tours.group": "Tours",
   "tours.action": "Take the tour: {title}",
+  "tours.keywords": "tour guide help walkthrough introduction",
   "perf.snapshot": "Performance snapshot",
   "perf.section.renderer": "Renderer",
   "perf.section.processes": "Processes",

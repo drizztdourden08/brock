@@ -74,7 +74,7 @@ const TOUR_ART_ICON_SIZE = 64;
 
 const TOUR_SEARCH_GROUP = msg('brock-app:tours.group');
 
-const TOUR_KEYWORDS: readonly string[] = ['tour', 'guide', 'help', 'walkthrough', 'introduction'];
+const TOUR_KEYWORDS = msg('brock-app:tours.keywords');
 
 const CLOSE_TOUR_KEY = 'Escape';
 

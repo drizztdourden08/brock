@@ -11,7 +11,7 @@ const tourSearchActions = (list: readonly TourDef[], text: (value: Text) => stri
   label: text(msg('brock-app:tours.action', { title: text(tour.title) })),
   icon: TOUR_ICON,
   group: text(TOUR_SEARCH_GROUP),
-  keywords: [...TOUR_KEYWORDS, text(tour.title)],
+  keywords: [text(TOUR_KEYWORDS), text(tour.title)],
   ...(tour.description ? { description: text(tour.description) } : {}),
   run: () => { tours.start(tour.id); },
 }));

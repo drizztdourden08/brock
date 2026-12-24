@@ -29,7 +29,7 @@ const subsectionSeeds = (section, title) => (Array.isArray(section.subsections) 
 
 /**
  * @param {unknown} value the default export of a .settings.ts file, read as a literal
- * @returns {{ id: string, title: string | { key: string }, sub?: string | { key: string }, rows: { key: string, label: string | { key: string }, description?: string | { key: string }, hint?: string | { key: string }, keywords: string[] }[] }[]}
+ * @returns {{ id: string, title: string | { key: string }, sub?: string | { key: string }, rows: { key: string, label: string | { key: string }, description?: string | { key: string }, hint?: string | { key: string }, keywords: (string | { key: string })[] }[] }[]}
  */
 const settingsSeeds = (value) => (Array.isArray(value) ? value : []).map(asRecord).flatMap((section) => {
   const id = text(section.id);

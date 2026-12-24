@@ -4,13 +4,14 @@ import { join } from 'node:path';
 import { UNKNOWN } from '../literal/literal.constants.mjs';
 import { readExport } from '../literal/read-export.mjs';
 import { entrySeeds } from './entry-seeds.mjs';
+import { isMessage } from './normalise-keywords.mjs';
 import { asRecord } from './settings-seeds.mjs';
 
-const KEYWORDS = 'meta.keywords must be a literal list of strings, since the build reads it from the source without loading the page; a reference or a spread leaves the page out of search by keyword';
+const KEYWORDS = 'meta.keywords must be a literal list of strings or msg() calls, since the build reads it from the source without loading the page; a reference or a spread leaves the page out of search by keyword';
 const ROWS = 'meta.searchRows must be a literal list of { label, keywords?, anchor? }, since the build reads it from the source without loading the page';
 
 /** @param {unknown} value */
-const isWords = (value) => Array.isArray(value) && value.every((item) => typeof item === 'string');
+const isWords = (value) => Array.isArray(value) && value.every((item) => typeof item === 'string' || isMessage(item));
 
 /** @param {Record<string, unknown>} meta @returns {string[]} */
 const problemsOf = (meta) => [

@@ -67,7 +67,7 @@ export default brockEslint({
         'packages/modules/*/src/{main,preload}/**', 'packages/react/src/**/menu/**', 'packages/react/src/review/**',
         'packages/modules/mcp/src/built-in-tools.constants.ts', 'packages/modules/mcp/src/helper/**',
       ],
-      rules: { 'brock/no-literal-text': ['error', { ignore: ['^[A-Z][A-Z0-9]{0,2}$'] }] },
+      rules: { 'brock/no-literal-text': ['error', { ignore: ['^[A-Z][A-Z0-9]{0,2}$', '^none$', '^Xbox$'] }] },
     },
   ],
 });

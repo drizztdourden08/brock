@@ -12,7 +12,11 @@ const ArchipelagoFiles = (props: ArchipelagoFilesProps) => {
   return (
     <Stack gap="xs">
       <Button variant="secondary" size="sm" onClick={() => { void save(); }} disabled={saving}>{text(SAVE_LABEL)}</Button>
-      {feedback && <Text tone={feedback.tone === 'error' ? 'danger' : 'muted'}>{feedback.text}</Text>}
+      {feedback && (
+        <Text tone={feedback.tone === 'error' ? 'danger' : 'muted'}>
+          {feedback.notice === undefined ? text(feedback.text) : `${text(feedback.text)}. ${text(feedback.notice)}`}
+        </Text>
+      )}
     </Stack>
   );
 };

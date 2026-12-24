@@ -1,10 +1,11 @@
 /* @layer core @kind types */
+import type { Message } from '@drizztdourden08/brock-core/i18n';
 import type { OnlineHost } from '../client/online-host.type';
 import type { ApClientPacket } from '../protocol/client-packets.type';
 import type { ApBouncedPacket } from '../protocol/server-packets.type';
 
 type DeathLinkNotice =
-  | { kind: 'received' | 'dropped'; source: string; cause: string }
+  | { kind: 'received' | 'dropped'; source: string; sourceText?: Message; cause: string }
   | { kind: 'sent' };
 
 interface DeathLinkDeps {

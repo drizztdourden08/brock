@@ -15,14 +15,14 @@ const ServerSetup = () => {
         <Field label={text(URL_LABEL)}>
           <TextInput value={draft.serverUrl} placeholder={URL_PLACEHOLDER} onChange={(event) => set('serverUrl', event.target.value)} />
         </Field>
-        <Field label={text(SLOT_LABEL)} error={slotError}>
+        <Field label={text(SLOT_LABEL)} error={slotError === null ? null : text(slotError)}>
           <TextInput value={draft.slotName} invalid={slotError !== null} onChange={(event) => set('slotName', event.target.value)} />
         </Field>
         <Field label={text(PASSWORD_LABEL)}>
           <PasswordInput value={draft.password} onChange={(value) => set('password', value)} />
         </Field>
         <Button variant="primary" disabled={!canApply} onClick={apply}>{text(APPLY_LABEL)}</Button>
-        {applyError !== null && <Text variant="caption">{applyError}</Text>}
+        {applyError !== null && <Text variant="caption">{text(applyError)}</Text>}
       </Stack>
     </Card>
   );

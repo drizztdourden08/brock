@@ -1,6 +1,8 @@
 /* @layer core @kind constants */
-const SCOUT_REFUSED = '[Online] Session refused: the server would not say what the locations hold';
-const NO_SLOT_DATA = "[Online] Session refused: the slot data is missing or not this world's shape";
+import { msg } from '@drizztdourden08/brock-core/i18n';
+
+const SCOUT_REFUSED = msg('randomizer:notice.refused.no-scouts');
+const NO_SLOT_DATA = msg('randomizer:notice.refused.slot-data');
 const SLOT_DATA_WARNING = "[Online] Slot data missing or not this world's shape";
 const EARLY_CONNECT_WARNING = '[Online] Connected before the data package arrived';
 const NO_HINT = 0;

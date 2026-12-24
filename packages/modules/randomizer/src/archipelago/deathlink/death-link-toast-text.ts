@@ -1,21 +1,16 @@
 /* @layer core @kind logic */
-import { DOWN_NOTE, SENT_TEXT } from './death-link-toast-text.constants';
+import { englishText } from '../../text/english-text';
+import { deathLinkLine } from './death-link-line';
 import type { DeathLinkToastText } from './death-link-toast-text.type';
 import type { DeathLinkNotice } from './death-link.type';
 import { oneLine } from './one-line';
-import { saysNothing } from './says-nothing';
 
 const deathLinkToastText = (notice: DeathLinkNotice): DeathLinkToastText => {
-  if (notice.kind === 'sent') return { name: '', text: SENT_TEXT };
-  const { kind, source } = notice;
-  const cause = oneLine(notice.cause);
-  const down = kind === 'dropped';
-  if (saysNothing(cause, source)) {
-    return { name: source, text: down ? ` died${DOWN_NOTE}` : ' died, and took you along.' };
-  }
-  const causeOpensWithName = cause.startsWith(`${source} `);
-  const rest = causeOpensWithName ? cause.slice(source.length) : ` died: ${cause}`;
-  return { name: source, text: down ? `${rest}${DOWN_NOTE}` : rest };
+  const name = notice.kind === 'sent' ? '' : notice.source;
+  const line = deathLinkLine(notice);
+  if (line === null) return { name, text: oneLine(notice.kind === 'sent' ? '' : notice.cause).slice(name.length) };
+  const { key, values } = line.message;
+  return { name, text: englishText({ key, values: { ...values, player: '' } }) };
 };
 
 export { deathLinkToastText };

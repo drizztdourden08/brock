@@ -1,5 +1,6 @@
 /* @layer renderer-shell @kind logic */
 import type { LobbyEvent, LobbyFailure, LobbyJoinState } from '../../../archipelago/lobby';
+import { englishText } from '../../../text/english-text';
 import { GONE_CODES } from './membership.constants';
 import type { ArchipeliaMembership, MembershipState, MembershipStep } from './membership.type';
 
@@ -16,7 +17,7 @@ const admissionState = (admission: string | null, reason: string | null): Member
 };
 
 const failureMembership = (m: ArchipeliaMembership, failure: LobbyFailure): ArchipeliaMembership => {
-  if (failure.code === 'refused') return withState(m, { kind: 'refused', reason: failure.message }, true);
+  if (failure.code === 'refused') return withState(m, { kind: 'refused', reason: englishText(failure.message) }, true);
   const gone = GONE_CODES[failure.code];
   return gone === undefined ? m : withState(m, { kind: 'gone', reason: gone }, true);
 };

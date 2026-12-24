@@ -1,6 +1,7 @@
 /* @layer core @kind test */
 import { describe, expect, it } from 'vitest';
 import type { LobbyEvent } from '../src/archipelago/lobby';
+import { englishText } from '../src/text/english-text';
 import { formErrorOf } from '../src/renderer/archipelia/check/form-error-of';
 import { isSameLobby } from '../src/renderer/archipelia/membership/is-same-lobby';
 import { movedRoomUrlsOf } from '../src/renderer/archipelia/membership/moved-room-urls-of';
@@ -79,14 +80,14 @@ describe('room urls', { tags: ['critical'] }, () => {
 
 describe('formErrorOf', { tags: ['critical'] }, () => {
   it('words the common failures', () => {
-    expect(formErrorOf({ code: 'timeout', message: '' }, 'srv', LABELS)).toBe('Could not reach srv.');
-    expect(formErrorOf({ code: 'rate-limited', message: '', retryAfter: 5 }, 'srv', LABELS)).toBe('Too many tries. Wait 5 s.');
-    expect(formErrorOf({ code: 'lobby-not-found', message: '' }, 'srv', LABELS, { joinToken: 't' })).toBe('This lobby is no longer listed.');
-    expect(formErrorOf({ code: 'lobby-not-found', message: '' }, 'srv', LABELS)).toBe('No lobby with this code.');
+    expect(englishText(formErrorOf({ code: 'timeout', message: '' }, 'srv', LABELS))).toBe('Could not reach srv.');
+    expect(englishText(formErrorOf({ code: 'rate-limited', message: '', retryAfter: 5 }, 'srv', LABELS))).toBe('Too many tries. Wait 5 s.');
+    expect(englishText(formErrorOf({ code: 'lobby-not-found', message: '' }, 'srv', LABELS, { joinToken: 't' }))).toBe('This lobby is no longer listed.');
+    expect(englishText(formErrorOf({ code: 'lobby-not-found', message: '' }, 'srv', LABELS))).toBe('No lobby with this code.');
   });
 
   it('names the game and the app from the labels', () => {
-    expect(formErrorOf({ code: 'game-not-allowed', message: '' }, 'srv', LABELS)).toBe('This lobby does not accept Toy Game.');
-    expect(formErrorOf({ code: 'trust-failed', message: '' }, 'srv', LABELS)).toBe('This Toy build could not be verified. Update Toy.');
+    expect(englishText(formErrorOf({ code: 'game-not-allowed', message: '' }, 'srv', LABELS))).toBe('This lobby does not accept Toy Game.');
+    expect(englishText(formErrorOf({ code: 'trust-failed', message: '' }, 'srv', LABELS))).toBe('This Toy build could not be verified. Update Toy.');
   });
 });

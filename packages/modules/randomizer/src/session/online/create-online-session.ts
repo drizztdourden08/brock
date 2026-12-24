@@ -1,5 +1,6 @@
 /* @layer renderer-shell @kind logic */
 import type { ArchipelagoSession } from '../../archipelago';
+import { englishText } from '../../text/english-text';
 import type { SessionStatus } from '../local/randomizer-session.type';
 import { useSessionStore } from '../store/behavior/useSessionStore';
 import { createOnlineClient } from './create-online-client';
@@ -47,7 +48,7 @@ const createOnlineSession = <P, A>(options: OnlineSessionOptions<P, A>): OnlineS
       const { connection } = parts.link;
       if (connection === null) {
         setStatus('error');
-        return Promise.reject(new Error(NO_SERVER));
+        return Promise.reject(new Error(englishText(NO_SERVER)));
       }
       status = 'starting';
       offEvents = client.onEvent(onEvent);

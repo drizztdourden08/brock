@@ -1,4 +1,5 @@
 /* @layer renderer-shell @kind types */
+import type { Text } from '@drizztdourden08/brock-core/i18n';
 import type { HeldSeat, LobbyRef, OpenSeats } from '../../../archipelago/lobby';
 import type { WorldPackageBuild } from '../world-package/world-package.type';
 
@@ -18,6 +19,6 @@ type LobbyCheck =
   | { kind: 'idle' }
   | { kind: 'checking' }
   | LobbyCheckOk
-  | { kind: 'error'; text: string; code?: string };
+  | { kind: 'error'; text: Text; code?: string };
 
 export type { LobbyCheck, LobbyCheckOk };

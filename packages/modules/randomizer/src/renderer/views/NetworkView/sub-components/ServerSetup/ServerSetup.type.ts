@@ -1,4 +1,5 @@
 /* @layer renderer-shell @kind types */
+import type { Text } from '@drizztdourden08/brock-core/i18n';
 interface ServerSetupDraft {
   serverUrl: string;
   slotName: string;
@@ -8,9 +9,9 @@ interface ServerSetupDraft {
 interface ServerSetupForm {
   draft: ServerSetupDraft;
   set(field: keyof ServerSetupDraft, value: string): void;
-  slotError: string | null;
+  slotError: Text | null;
   canApply: boolean;
-  applyError: string | null;
+  applyError: Text | null;
   apply(): void;
 }
 

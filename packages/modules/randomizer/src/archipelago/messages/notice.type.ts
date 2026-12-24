@@ -1,4 +1,6 @@
 /* @layer core @kind types */
+import type { Message } from '@drizztdourden08/brock-core/i18n';
+
 type NoticeKind =
   | 'itemReceived'
   | 'itemSent'
@@ -20,11 +22,18 @@ interface NoticePart {
   tone?: NoticeTone;
 }
 
+interface NoticeText {
+  message: Message;
+  tones?: Readonly<Record<string, NoticeTone>>;
+  nested?: Readonly<Record<string, Message>>;
+}
+
 interface OnlineNotice {
   kind: NoticeKind;
+  lines: readonly NoticeText[];
   text: string;
   parts: readonly NoticePart[];
   counterpart?: string;
 }
 
-export type { NoticeKind, NoticePart, NoticeTone, OnlineNotice };
+export type { NoticeKind, NoticePart, NoticeText, NoticeTone, OnlineNotice };

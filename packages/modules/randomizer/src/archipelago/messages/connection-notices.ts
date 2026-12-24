@@ -1,23 +1,30 @@
 /* @layer core @kind logic */
+import { msg, type Message } from '@drizztdourden08/brock-core/i18n';
 import type { ConnectionState } from '../network/network-status.type';
-import { LOG_PREFIX } from './connection-notices.constants';
+import { englishOfTexts } from '../../text/english-of-texts';
+import { textsOf } from '../../text/texts-of';
 import type { ConnectionUpdate } from './connection-notices.type';
 import { noticeOf } from './notice-of';
+import { noticeOfLine } from './notice-of-line';
+import { PLAYER_TONES } from './notice-tones.constants';
 import type { OnlineNotice } from './notice.type';
-import { playerPart } from './player-part';
+
+const plainNotice = (message: Message): OnlineNotice => noticeOfLine('connection', { message });
 
 const connectedNotice = (slotName: string, everConnected: boolean): OnlineNotice =>
   everConnected
-    ? noticeOf('connection', [{ text: 'Reconnected to the room' }])
-    : noticeOf('connection', [{ text: 'Connected to the room as ' }, playerPart(slotName)]);
+    ? plainNotice(msg('randomizer:notice.connection.reconnected'))
+    : noticeOfLine('connection', { message: msg('randomizer:notice.connection.connected', { player: slotName }), tones: PLAYER_TONES });
 
 const reconnectingNotice = (lost: boolean): OnlineNotice =>
-  lost
-    ? noticeOf('connection', [{ text: 'Connection lost, reconnecting' }])
-    : noticeOf('connection', [{ text: 'Could not reach the server, retrying' }]);
+  plainNotice(lost ? msg('randomizer:notice.connection.lost') : msg('randomizer:notice.connection.retrying'));
 
-const endedNotice = (error: string | undefined): OnlineNotice =>
-  noticeOf('connection', [{ text: error ? error.replace(LOG_PREFIX, '') : 'Connection ended' }]);
+const endedNotice = (error: ConnectionUpdate['error']): OnlineNotice => {
+  if (!error) return plainNotice(msg('randomizer:notice.connection.ended'));
+  const messages = textsOf(error).filter((value) => typeof value !== 'string');
+  const lines = messages.length === textsOf(error).length ? messages.map((message) => ({ message })) : [];
+  return noticeOf('connection', [{ text: englishOfTexts(error) }], undefined, lines);
+};
 
 const noticeOfChange = (from: ConnectionState, update: ConnectionUpdate, everConnected: boolean): OnlineNotice | null => {
   const { state, error, slotName = '' } = update;

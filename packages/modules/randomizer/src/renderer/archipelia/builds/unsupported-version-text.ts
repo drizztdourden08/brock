@@ -1,4 +1,6 @@
 /* @layer renderer-shell @kind logic */
+import { msg, type Message } from '@drizztdourden08/brock-core/i18n';
+import { englishText } from '../../../text/english-text';
 import type { WorldPackageBuild } from '../world-package/world-package.type';
 
 const partsOf = (version: string): number[] => version.split('.').map((part) => Number.parseInt(part, 10) || 0);
@@ -14,13 +16,13 @@ const compareVersions = (left: string, right: string): number => {
 };
 
 const listOf = (items: readonly string[]): string => {
-  if (items.length <= 1) return items[0] ?? 'no version';
+  if (items.length <= 1) return items[0] ?? englishText(msg('randomizer:lobby.error.no-version'));
   return `${items.slice(0, -1).join(', ')} and ${items[items.length - 1] ?? ''}`;
 };
 
-const unsupportedVersionText = (ap: string, builds: readonly WorldPackageBuild[], shortName: string): string => {
+const unsupportedVersionText = (ap: string, builds: readonly WorldPackageBuild[], shortName: string): Message => {
   const versions = builds.map((build) => build.archipelagoVersion).sort(compareVersions);
-  return `This lobby runs Archipelago ${ap}. ${shortName} supports ${listOf(versions)}.`;
+  return msg('randomizer:lobby.error.unsupported-version', { ap, app: shortName, versions: listOf(versions), items: versions });
 };
 
 export { unsupportedVersionText };

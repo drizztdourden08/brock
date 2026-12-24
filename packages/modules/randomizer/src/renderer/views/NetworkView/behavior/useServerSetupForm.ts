@@ -1,5 +1,6 @@
 /* @layer renderer-shell @kind hook */
 import { useCallback, useState } from 'react';
+import type { Text } from '@drizztdourden08/brock-core/i18n';
 import { normalizeServerUrl, slotNameError } from '../../../../archipelago';
 import { useOnlineConnection } from '../../../online/hooks/behavior/useOnlineConnection';
 import type { ServerSetupDraft, ServerSetupForm } from '../sub-components/ServerSetup/ServerSetup.type';
@@ -13,7 +14,7 @@ const useServerSetupForm = (): ServerSetupForm => {
   const dirty = draft.serverUrl !== saved.serverUrl || draft.slotName !== saved.slotName || draft.password !== saved.password;
   const canApply = dirty && slotError === null && draft.serverUrl.trim() !== '';
   const set = useCallback((field: keyof ServerSetupDraft, value: string) => setDraft((prev) => ({ ...prev, [field]: value })), []);
-  const [applyError, setApplyError] = useState<string | null>(null);
+  const [applyError, setApplyError] = useState<Text | null>(null);
   const apply = useCallback(() => {
     const fields = { serverUrl: normalizeServerUrl(draft.serverUrl), slotName: draft.slotName, password: draft.password };
     void patch(fields).then(setApplyError);

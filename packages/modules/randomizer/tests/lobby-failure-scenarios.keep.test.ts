@@ -1,6 +1,7 @@
 /* @layer core @kind test */
 import { describe, expect, it } from 'vitest';
 import type { Scenario } from '@drizztdourden08/archipelia-lobby-protocol/testing';
+import { englishText } from '../src/text/english-text';
 import { createBrowserSocket } from '../src/archipelago/socket/browser-socket';
 import { createLobbyClientInfo, joinLobby } from '../src/archipelago/lobby';
 import { openLobbyLink } from '../src/archipelago/lobby/link/open-lobby-link';
@@ -26,7 +27,7 @@ describe('version and trust', { tags: ['standard'] }, () => {
     expectOk(outcome);
     const state = finalState(outcome);
     expect(failureCode(state)).toBe(code);
-    expect(state.failure?.message.length).toBeGreaterThan(10);
+    expect(englishText(state.failure?.message ?? '').length).toBeGreaterThan(10);
     expect(state.status).toBe('failed');
     if (name === 'version-mismatch') expect(state.failure?.lobbyAp).toBe('0.6.9');
   });

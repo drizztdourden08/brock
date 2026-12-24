@@ -1,5 +1,6 @@
 /* @layer renderer-shell @kind barrel */
 import type { RendererModule } from '@drizztdourden08/brock-react';
+import { AppTextProvider } from './app-text/AppTextProvider';
 import { randomizerBucket } from './bucket/randomizer-bucket';
 import { flushMarksBeforeQuit } from './lifecycle/flush-marks-before-quit';
 import { stopSessionBeforeQuit } from './lifecycle/before-quit';
@@ -18,6 +19,7 @@ import { randomizerStep } from './wizard/randomizer.step';
 const randomizerRenderer: RendererModule = {
   id: 'randomizer',
   messages: [randomizerLayer],
+  Provider: AppTextProvider,
   buckets: [randomizerBucket],
   profileModes: [randomizerMode, randomizerOnlineMode],
   lockCauses: [randomizerLockCause],

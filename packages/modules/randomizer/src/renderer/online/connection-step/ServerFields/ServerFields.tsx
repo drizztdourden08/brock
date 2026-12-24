@@ -27,7 +27,7 @@ const ServerFields = ({ value, onChange }: ServerFieldsProps) => {
         <Button variant="secondary" size="sm" onClick={check} loading={phase === 'checking'} disabled={phase === 'checking'}>
           {text(CONNECTION_TEXT.check)}
         </Button>
-        {message !== null && <Text variant="caption">{message}</Text>}
+        {message !== null && <Text variant="caption">{text(message)}</Text>}
       </Stack>
     </Stack>
   );

@@ -1,7 +1,6 @@
 /* @layer renderer-shell @kind constants */
 import { msg } from '@drizztdourden08/brock-core/i18n';
 import type { PatternSlotConfigs } from '@drizztdourden08/tessera/composites';
-import { hostNameMessage } from '../../../lobby-setup';
 
 const HOST_CHARS = 'abcdefghijklmnopqrstuvwxyz0123456789.-';
 const PORT_SLOT = '{port:number 1..65535}';
@@ -22,7 +21,7 @@ const SLOT_LABELS = {
 const HOST_PLACEHOLDER = msg('randomizer:lobby.address.hostPlaceholder');
 const PORT_PLACEHOLDER = msg('randomizer:lobby.address.portPlaceholder');
 const SLOT_RULES: PatternSlotConfigs = {
-  host: { chars: HOST_CHARS, validate: hostNameMessage },
+  host: { chars: HOST_CHARS },
   a: { placeholder: '0' },
   b: { placeholder: '0' },
   c: { placeholder: '0' },

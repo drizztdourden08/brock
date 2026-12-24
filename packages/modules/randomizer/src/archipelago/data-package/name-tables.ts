@@ -1,5 +1,5 @@
 /* @layer core @kind logic */
-import { SERVER_NAME, SERVER_SLOT } from './name-tables.constants';
+import { createNameLookup } from './name-lookup';
 import type { GameNames, NameTables, PlayerEntry } from './name-tables.type';
 
 const invert = (table: Record<string, number>): Map<number, string> =>
@@ -9,12 +9,8 @@ const createNameTables = (): NameTables => {
   const games = new Map<string, GameNames>();
   const players = new Map<number, PlayerEntry>();
 
-  const namesOfSlot = (slot: number): GameNames | undefined => {
-    const game = players.get(slot)?.game;
-    return game === undefined ? undefined : games.get(game);
-  };
-
   return {
+    ...createNameLookup(games, players),
     addGames(next) {
       for (const [game, data] of Object.entries(next)) {
         games.set(game, { items: invert(data.item_name_to_id), locations: invert(data.location_name_to_id) });
@@ -33,23 +29,6 @@ const createNameTables = (): NameTables => {
         const previous = players.get(slot);
         players.set(slot, { name: previous?.name ?? info.name, alias: previous?.alias ?? info.name, game: info.game });
       }
-    },
-    playerName(slot) {
-      if (slot === SERVER_SLOT) return SERVER_NAME;
-      const entry = players.get(slot);
-      return entry ? entry.alias || entry.name : `Player ${slot}`;
-    },
-    gameOf(slot) {
-      return players.get(slot)?.game;
-    },
-    itemName(itemId, ownerSlot) {
-      return namesOfSlot(ownerSlot)?.items.get(itemId) ?? `Item ${itemId}`;
-    },
-    locationName(locationId, finderSlot) {
-      return namesOfSlot(finderSlot)?.locations.get(locationId) ?? `Location ${locationId}`;
-    },
-    itemNameInGame(game, itemId) {
-      return games.get(game)?.items.get(itemId);
     },
   };
 };

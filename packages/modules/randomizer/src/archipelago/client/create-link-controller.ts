@@ -1,4 +1,5 @@
 /* @layer core @kind logic */
+import { englishOfTexts } from '../../text/english-of-texts';
 import { createReconnector } from '../reconnect/reconnector';
 import type { ClientKit } from './client-kit.type';
 import type { LinkController } from './link-controller.type';
@@ -36,16 +37,17 @@ const createLinkController = (kit: ClientKit, getContext: () => OnlineContext): 
       kit.notifyConnection({ state: 'connected', slotName });
       kit.emit({ type: 'connected', slotName, url: state.workingUrl ?? '' });
     },
-    fail(message, logLine = message) {
+    fail(message, logLine) {
       if (state.failed || state.stopped) return;
       state.failed = true;
-      kit.log(logLine, 'error');
+      const refusal = `[Online] ${englishOfTexts(message)}`;
+      kit.log(logLine ?? refusal, 'error');
       reconnector.stop();
       kit.deps.host.pausePolling();
       kit.deps.host.disarm();
       kit.network.refused();
       kit.notifyConnection({ state: 'refused', error: message });
-      kit.emit({ type: 'disconnected', reason: message });
+      kit.emit({ type: 'disconnected', reason: refusal });
       state.link?.close();
     },
     close: cleanup,

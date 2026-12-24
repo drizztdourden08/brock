@@ -1,4 +1,5 @@
 /* @layer core @kind logic */
+import { englishText } from '../../text/english-text';
 import { createArchipelagoClient, createLocalStorageCache } from '../../archipelago';
 import type { OnlineConnection } from '../../archipelago';
 import { createReceivedQueue } from '../../session';
@@ -39,7 +40,7 @@ const createOnlineClient = (config: HarnessConfig, deps: HarnessDeps): HarnessSe
   core.report = (id) => client.reportCheck(id);
   const lastReason = { text: '' };
   client.onEvent((event) => {
-    if (event.type === 'disconnected') lastReason.text = event.reason;
+    if (event.type === 'disconnected') lastReason.text = englishText(event.reason);
     if (event.type === 'connected') lastReason.text = '';
   });
   return {

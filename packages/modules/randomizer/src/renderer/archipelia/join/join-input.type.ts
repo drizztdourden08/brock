@@ -1,4 +1,5 @@
 /* @layer renderer-shell @kind types */
+import type { Text } from '@drizztdourden08/brock-core/i18n';
 import type { LobbyClientInfo, LobbyRef, LobbySession } from '../../../archipelago/lobby';
 import type { RandomizerProfileConfig } from '../../../augment';
 import type { ArchipeliaMembership } from '../membership/membership.type';
@@ -34,8 +35,8 @@ type JoinFormOptions = {
 
 type JoinOutcome =
   | { ok: true; session: LobbySession; membership: ArchipeliaMembership }
-  | { ok: false; error: string; code?: string };
+  | { ok: false; error: Text; code?: string };
 
-type StartJoinResult = { session: LobbySession } | { error: string };
+type StartJoinResult = { session: LobbySession } | { error: Text };
 
 export type { JoinFormOptions, JoinInput, JoinOutcome, StartJoinInput, StartJoinResult };

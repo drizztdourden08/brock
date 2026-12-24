@@ -16,7 +16,7 @@ const SpoilerView = () => {
   const Spoiler = game.views?.Spoiler;
   if (Spoiler) return <Spoiler />;
   if (game.tracker) return <ChecksView initial={SPOILER_CHECKS_PREFS} />;
-  if (!summary) return <EmptyState message={NO_PLACEMENT_MESSAGE} />;
+  if (!summary) return <EmptyState message={text(NO_PLACEMENT_MESSAGE)} />;
 
   return (
     <Card title={text(labels.spoiler)}>

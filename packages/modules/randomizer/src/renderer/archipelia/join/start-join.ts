@@ -1,4 +1,5 @@
 /* @layer renderer-shell @kind logic */
+import { msg } from '@drizztdourden08/brock-core/i18n';
 import { isKitError } from '@drizztdourden08/archipelia-client-kit';
 import { joinLobby } from '../../../archipelago/lobby';
 import { pickBuild } from '../builds/pick-build';
@@ -15,7 +16,7 @@ const startJoin = async (input: StartJoinInput): Promise<StartJoinResult> => {
   const { server, lobby, ap, config, seat, token } = input;
   const build = pickBuild((await loadBuildsIndex())?.builds ?? [], ap);
   const bytes = await worldPackageFor(ap);
-  if (build === null || bytes === null) return { error: `The bundled build for Archipelago ${ap} is missing.` };
+  if (build === null || bytes === null) return { error: msg('randomizer:lobby.error.no-bundled-build', { ap }) };
   const bundle = await worldBundleFor(ap);
   const client = await clientInfoOf(bundle !== null);
   try {

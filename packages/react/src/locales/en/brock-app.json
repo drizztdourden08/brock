@@ -72,6 +72,7 @@
   "bugReport.attach.unreadable": "A file could not be read.",
   "bugReport.contact.hint": "Optional. Only used to ask you about this report.",
   "bugReport.contact.label": "Contact email",
+  "bugReport.contact.placeholder": "you@example.com",
   "bugReport.contact.identity": "Reporting as {identity}",
   "bugReport.fallback": "Open a GitHub issue instead",
   "bugReport.title": "Report a bug",

@@ -1,4 +1,5 @@
 /* @layer renderer-shell @kind component */
+import { msg } from '@drizztdourden08/brock-core/i18n';
 import { useText } from '@drizztdourden08/brock-react';
 import { Box, Button, Text } from '@drizztdourden08/tessera/primitives';
 import { installLabel } from './behavior/install-label';
@@ -7,7 +8,7 @@ import './FfmpegInstallStep.css';
 
 const FfmpegInstallStep = ({ state, installing, error, onInstall }: FfmpegInstallStepProps) => {
   const text = useText();
-  if (state === null) return <Text className="ffmpeg-install-step__note">Checking for the tool...</Text>;
+  if (state === null) return <Text className="ffmpeg-install-step__note">{text(msg('tools:install.looking'))}</Text>;
 
   if (state.status === 'unavailable') {
     return (
@@ -19,13 +20,13 @@ const FfmpegInstallStep = ({ state, installing, error, onInstall }: FfmpegInstal
 
   return (
     <Box className="ffmpeg-install-step">
-      <Text className="ffmpeg-install-step__note">This needs ffmpeg, which is not shipped with the app.</Text>
+      <Text className="ffmpeg-install-step__note">{text(msg('tools:install.needsFfmpeg'))}</Text>
       <Text className="ffmpeg-install-step__note ffmpeg-install-step__note--faint">
-        A one-time download, checked against its published checksum and kept in the app&apos;s data folder.
+        {text(msg('tools:install.oneTime'))}
       </Text>
       {error !== null && <Text className="ffmpeg-install-step__note ffmpeg-install-step__note--bad">{error}</Text>}
       <Button variant="primary" disabled={installing} onClick={onInstall}>
-        {installLabel(installing, error)}
+        {text(installLabel(installing, error))}
       </Button>
     </Box>
   );

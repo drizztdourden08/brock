@@ -7,5 +7,11 @@
   "install.step.extract": "Unpack",
   "install.downloading": "Downloading {label}",
   "install.checking": "Checking the checksum",
-  "install.unpacking": "Unpacking {label}"
+  "install.unpacking": "Unpacking {label}",
+  "install.looking": "Checking for the tool...",
+  "install.needsFfmpeg": "This needs ffmpeg, which is not shipped with the app.",
+  "install.oneTime": "A one-time download, checked against its published checksum and kept in the app's data folder.",
+  "install.fetching": "Fetching...",
+  "install.get": "Get the tool",
+  "install.retry": "Try the download again"
 }

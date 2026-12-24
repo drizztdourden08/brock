@@ -10,7 +10,6 @@ const FALLBACK_SLOT_NAME = 'Player';
 const CANCELLED_REASON = 'cancelled';
 
 const FOLDER_DIALOG: OpenDialogOptions = {
-  title: 'Save Archipelago files',
   properties: ['openDirectory', 'createDirectory'],
 };
 

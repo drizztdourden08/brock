@@ -1,7 +1,10 @@
 /* @layer renderer-shell @kind logic */
-const installLabel = (installing: boolean, error: string | null): string => {
-  if (installing) return 'Fetching...';
-  return error === null ? 'Get the tool' : 'Try the download again';
+import { msg } from '@drizztdourden08/brock-core/i18n';
+import type { Text } from '@drizztdourden08/brock-core/i18n';
+
+const installLabel = (installing: boolean, error: string | null): Text => {
+  if (installing) return msg('tools:install.fetching');
+  return error === null ? msg('tools:install.get') : msg('tools:install.retry');
 };
 
 export { installLabel };

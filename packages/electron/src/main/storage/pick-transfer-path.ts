@@ -3,6 +3,7 @@ import { dialog } from 'electron';
 import type { BrowserWindow, OpenDialogOptions } from 'electron';
 import { join } from 'path';
 import type { DataExportFormat } from '@drizztdourden08/brock-core/platform';
+import { mainI18n } from '../i18n/main-i18n';
 import { ZIP_FILTERS } from './storage.constants';
 
 const exportName = (appId: string): string => `${appId}-data-${new Date().toISOString().slice(0, 10)}`;
@@ -17,7 +18,7 @@ const pickTransferPath = async (win: BrowserWindow | null, appId: string, format
     return openPath(win, format === 'zip' ? { filters: ZIP_FILTERS, properties: ['openFile'] } : { properties: ['openDirectory'] });
   }
   if (format === 'folder') {
-    const parent = await openPath(win, { title: 'Choose where the export folder goes', properties: ['openDirectory', 'createDirectory'] });
+    const parent = await openPath(win, { title: mainI18n().t('brock-main:storage.export.pickFolder'), properties: ['openDirectory', 'createDirectory'] });
     return parent === null ? null : join(parent, exportName(appId));
   }
   const options = { defaultPath: `${exportName(appId)}.zip`, filters: ZIP_FILTERS };

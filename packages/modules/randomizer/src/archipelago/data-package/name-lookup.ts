@@ -19,7 +19,7 @@ const createNameLookup = (games: ReadonlyMap<string, GameNames>, players: Readon
       const fallback = lookup.playerText(slot);
       if (fallback !== undefined) return englishText(fallback);
       const entry = players.get(slot);
-      return entry?.alias || entry?.name || '';
+      return entry ? entry.alias || entry.name : '';
     },
     gameOf(slot) {
       return players.get(slot)?.game;

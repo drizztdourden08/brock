@@ -1,5 +1,6 @@
 /* @layer core @kind test */
 import { describe, expect, it, vi } from 'vitest';
+import { callLimitOf } from '../src/call-limit-of';
 import { createSerialQueue } from '../src/serial-queue';
 import { createToolRegistry } from '../src/create-tool-registry';
 import { defineMcpTool } from '../src/define-mcp-tool';
@@ -18,6 +19,13 @@ describe('K3 the tool registry', { tags: ['critical'] }, () => {
     off();
     expect(registry.list()).toEqual([]);
     expect(changed).toHaveBeenCalledTimes(2);
+  });
+
+  it('keeps a declared time limit inside the allowed range', () => {
+    expect(callLimitOf(undefined, 30_000)).toBe(30_000);
+    expect(callLimitOf(5, 30_000)).toBe(1_000);
+    expect(callLimitOf(120_000, 30_000)).toBe(120_000);
+    expect(callLimitOf(3_600_000, 30_000)).toBe(600_000);
   });
 
   it('throws on a clash, a reserved name and a bad name', () => {

@@ -18,7 +18,7 @@ interface McpMain {
 
 interface RendererTools {
   list: () => Promise<McpToolInfo[]>;
-  call: (name: string, args: McpArgs) => Promise<McpToolResult>;
+  call: (name: string, args: McpArgs, timeoutMs?: number) => Promise<McpToolResult>;
 }
 
 interface McpRuntime {

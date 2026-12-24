@@ -9,6 +9,7 @@ const toolInfoOf = (tool: McpToolDescriptor): McpToolInfo => ({
   inputSchema: argJsonSchema(tool.args ?? {}),
   readOnly: tool.readOnly === true,
   destructive: tool.destructive === true,
+  ...(tool.timeoutMs === undefined ? {} : { timeoutMs: tool.timeoutMs }),
 });
 
 export { toolInfoOf };

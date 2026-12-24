@@ -76,6 +76,8 @@ A failure is a tool error with a code: `unknown-tool`, `invalid-arguments`, `no-
 
 A tool is a name, a description, a flat argument schema and a `run` function. The name matches `^[a-z][a-z0-9_]{1,47}$`; a clash with a built-in or another tool throws. `run` returns a string, JSON or `{ text?, data?, images?, isError? }`. A field in `args` is required unless it sets `optional: true`. Arguments are checked with `validateArgs` before `run`, and the agent sees a JSON Schema built from the same `args`. Mark a tool `readOnly` or `destructive` so the agent client can ask first.
 
+A call is cut after 30 s in main and 15 s in the window. A tool that needs longer sets `timeoutMs`, from 1 s to 10 minutes, and `call.signal` aborts at that limit.
+
 In main, from a main module or a handler group:
 
 ```ts

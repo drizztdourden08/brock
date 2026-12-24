@@ -1,4 +1,4 @@
-/* @layer renderer-shell @kind logic */
+/* @layer core @kind logic */
 const abortOf = (signal: AbortSignal): Promise<never> =>
   new Promise<never>((_resolve, reject) => {
     if (signal.aborted) reject(signal.reason);

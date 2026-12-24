@@ -29,6 +29,9 @@ const MCP_TIMEOUT_MS = {
   rendererAsk: 15_000,
   captureHolds: 5_000,
   call: 30_000,
+  minCall: 1_000,
+  maxCall: 10 * 60_000,
+  margin: 2_000,
 } as const;
 
 const MCP_BRIDGE_LIMITS = {

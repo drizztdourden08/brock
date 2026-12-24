@@ -47,6 +47,7 @@ interface McpToolDescriptor {
   args?: ArgSchema;
   readOnly?: boolean;
   destructive?: boolean;
+  timeoutMs?: number;
 }
 
 interface McpToolDef extends McpToolDescriptor {
@@ -85,6 +86,7 @@ interface McpToolInfo {
   inputSchema: McpJsonSchema;
   readOnly: boolean;
   destructive: boolean;
+  timeoutMs?: number;
 }
 
 interface McpApi {

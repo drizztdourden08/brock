@@ -12,12 +12,27 @@ brock add i18n
 `brock sync` imports the module on all three sides. The preload adds `window.api.i18n`:
 
 ```ts
-window.api.i18n.get()                // { locale, preference, system, offered }
-window.api.i18n.set(preference)      // a tag, or null to follow the system
+window.api.i18n.get()                // { locale, preference, selection, system, offered }
+window.api.i18n.set(preference)      // a tag, 'system' to follow the system, or null to clear the choice
 window.api.i18n.onChanged((state) => ...)
 ```
 
-`offered` lists the tags the app ships. `locale` is the language in use, `system` the offered tag the system languages resolve to, and `preference` what the user picked (`null` follows the system).
+`offered` lists the tags the app ships. `locale` is the language in use, `system` the offered tag the system languages resolve to, `preference` what the user picked (`'system'`, a tag, or `null` when nothing is chosen), and `selection` the value the app row shows.
+
+## Fallback when nothing is chosen
+
+`moduleOptions.i18n.fallback` says which language an app starts in before the user chooses one.
+
+```ts
+moduleOptions: { i18n: { fallback: 'base' } }
+```
+
+| Value | With no stored choice | App row shows |
+|---|---|---|
+| `'system'` (default) | The offered tag the system languages resolve to | "Match the system" |
+| `'base'` | The base language, whatever the system language is | The base language |
+
+"Match the system" stays an explicit choice with both values and is stored as `'system'`, in `app.json` on desktop and in `localStorage` on the web. A `null` in `app.json` or a missing web entry means nothing is chosen. Earlier versions wrote `null` on desktop for "Match the system" too, so an app that switches to `'base'` starts those installs in the base language.
 
 ## How the choice is made
 

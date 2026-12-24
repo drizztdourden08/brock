@@ -9,9 +9,9 @@ import type { BrockAppProps } from './BrockApp.type';
 import './BrockApp.css';
 
 const BrockApp = <S extends object>(props: BrockAppProps<S>) => {
-  const { modules = NO_MODULES, locales } = props;
+  const { modules = NO_MODULES, locales, product } = props;
   const merged = useMemo(() => mergeModules(modules), [modules]);
-  const i18n = useAppI18n(locales, merged.messages, merged.i18n);
+  const i18n = useAppI18n(locales, merged.messages, merged.i18n, product);
   if (!i18n) return null;
   return (
     <I18nProvider i18n={i18n}>

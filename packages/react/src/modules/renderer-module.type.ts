@@ -18,6 +18,7 @@ import type { ToolbarDef } from '../toolbars/toolbar.type';
 import type { VolumeSource } from '../volume/volume.type';
 import type { CommandInput } from '../commands/command.type';
 import type { ProfileStoreHooks } from '@drizztdourden08/brock-core';
+import type { ProductConfig } from '@drizztdourden08/brock-core/product';
 import type { Layer } from '@drizztdourden08/brock-core/i18n';
 import type { ProfileModeDef } from '../profiles/modes/profile-mode.type';
 import type { ProfileWizardStepDef } from '../profiles/wizard/profile-wizard-step.type';
@@ -28,7 +29,7 @@ type TitleBarActionHook = () => TitleBarActionDef | null;
 type TitleBarActionSource = TitleBarActionDef | TitleBarActionHook;
 
 type LocaleSource = {
-  initial: () => Promise<string>;
+  initial: (product: ProductConfig) => Promise<string>;
   set: (pref: string) => Promise<void>;
   subscribe: (listener: (tag: string) => void) => () => void;
 };

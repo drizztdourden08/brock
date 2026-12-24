@@ -1,7 +1,7 @@
 /* @layer renderer-shell @kind component */
 import { useLayoutEffect } from 'react';
 import { useText } from '@drizztdourden08/brock-react';
-import { APP_TEXT } from '../app-text.constants';
+import { APP_TEXT } from '../../../text/app-text.constants';
 import type { AppTextProviderProps } from './AppTextProvider.type';
 
 const AppTextProvider = ({ children }: AppTextProviderProps) => {

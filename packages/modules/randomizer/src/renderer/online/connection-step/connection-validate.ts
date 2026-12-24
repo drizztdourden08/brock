@@ -1,6 +1,6 @@
 /* @layer renderer-shell @kind logic */
 import type { ProfileWizardValues } from '@drizztdourden08/brock-react';
-import { APP_TEXT } from '../../app-text/app-text.constants';
+import { APP_TEXT } from '../../../text/app-text.constants';
 import { useRandomizerGameStore } from '../../game-registry/behavior/useRandomizerGameStore';
 import { formOf } from '../../wizard/form-of';
 import { ONLINE_MODE } from '../online-mode.constants';

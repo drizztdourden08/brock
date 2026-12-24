@@ -33,6 +33,7 @@ export type {
   RandomizerFrozenSettings,
   RandomizerProfileConfig,
 } from './augment';
+export { englishText } from './text/english-text';
 export { randomSeed } from './profile/random-seed';
 export { frozenKeysOf } from './profile/frozen-keys-of';
 export type { OptionCatalog } from './world/options/option-catalog.type';

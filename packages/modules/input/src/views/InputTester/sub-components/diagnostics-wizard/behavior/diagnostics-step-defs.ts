@@ -1,7 +1,7 @@
 /* @layer renderer-shell @kind logic */
 import type { WizardStepDef } from '@drizztdourden08/tessera/composites';
 import { BUSY_HINTS } from '../diagnostics-wizard.constants';
-import type { DiagnosticsStepDefsInput, DiagnosticsValues } from '../diagnostics-wizard.type';
+import type { DiagnosticsStepDefsInput, DiagnosticsValues, WizardStep } from '../diagnostics-wizard.type';
 import type { Text } from '@drizztdourden08/brock-core/i18n';
 
 const busyHintOf = (step: WizardStep, text: (value: Text) => string): string | undefined => {

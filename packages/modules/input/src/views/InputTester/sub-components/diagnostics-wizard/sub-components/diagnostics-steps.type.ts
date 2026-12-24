@@ -80,7 +80,7 @@ interface IntroStepProps {
 
 interface LayoutCaptureOverlayProps {
   stage: LayoutStage;
-  deviceName: string;
+  deviceName: string | undefined;
 }
 
 interface MatchedEntryPanelProps {

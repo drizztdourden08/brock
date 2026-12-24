@@ -1,5 +1,16 @@
 # @drizztdourden08/brock-react
 
+## 0.127.0
+
+### Patch Changes
+
+- 5e95406: The i18n module has a new option, `moduleOptions.i18n.fallback`. The default, `'system'`, keeps the current behaviour. With `'base'` an app starts in its base language until the user chooses one, and "Match the system" is stored as `'system'` so it stays apart from no choice. `LocaleSource.initial` now receives the product config.
+- 6ec1295: The English strings brock-react handed to apps now come from the message catalogs, with the same English text. New keys in `brock-shell`: toolbar.group, toolbar.side.top, toolbar.side.bottom, toolbar.side.left, toolbar.side.right, toolbar.name, toolbar.labels, toolbar.hide, toolbar.move-to, toolbar.no-room, toolbar.focus-mode, toolbar.items, toolbar.columns, toolbar.show-item, toolbar.hide-item, toolbar.columns.count, toolbar.columns.auto, toolbar.named, toolbar.move-to-side, profiles.list, profiles.new, profiles.name.placeholder, profiles.empty, profiles.delete.title, profiles.delete.message, releaseNotes.title, number.down, number.up, menuBar.label, search.button, navigation.discard.message, navigation.unsaved-quit, drop.folder-unreadable, drop.refused, drop.not-supported, drop.not-checked, host.not-available, host.no-filesystem, host.app-storage and documents.no-profile. New keys in `brock-app`: boot.profiles.none, boot.profiles.initial, boot.profiles.not-found, boot.profiles.instance, boot.profiles.only, boot.profiles.choose, boot.profiles.resuming and boot.profiles.single.
+- 5a07531: The remaining literal interface texts now come from the message catalogs, with the same English text. New keys in `display`: ratio.detected, ratio.calculated, ratio.calculatedCapped, ratio.width and ratio.height. New keys in `brock-shell`: number.min, number.max and number.range. New key in `brock-app`: bugReport.contact.placeholder. New keys in `brock-main`: boot.interface, boot.stuck, boot.processGone, boot.notLoaded, boot.interfaceFailed, folder.title, folder.question, folder.allow, folder.deny and storage.export.pickFolder. New keys in `tools`: install.looking, install.needsFfmpeg, install.oneTime, install.fetching, install.get and install.retry. The randomizer save dialog falls back to the existing files.dialog-title key.
+- fd5cb78: The widgets, performance, kits and widget-windows review steps now run with Developer Tools on and read the menu as it is at that moment, so they pass on a fresh profile. The site Vite config now adds the node polyfill shim aliases, like the app and web configs.
+- 8b852fe: Screens may now list `{ key }` keywords, written as `msg('ns:key')`, in `meta.keywords`, `searchRows`, `searchEntries` and settings rows, and search matches them in the current language. Brock's own search keywords for storage, tours and the bug report are now translated messages.
+  - @drizztdourden08/brock-core@0.127.0
+
 ## 0.126.0
 
 ### Patch Changes

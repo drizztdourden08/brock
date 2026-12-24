@@ -1,5 +1,22 @@
 # @drizztdourden08/brock-i18n
 
+## 0.127.0
+
+### Minor Changes
+
+- 5e95406: The i18n module has a new option, `moduleOptions.i18n.fallback`. The default, `'system'`, keeps the current behaviour. With `'base'` an app starts in its base language until the user chooses one, and "Match the system" is stored as `'system'` so it stays apart from no choice. `LocaleSource.initial` now receives the product config.
+
+### Patch Changes
+
+- Updated dependencies [5e95406]
+- Updated dependencies [6ec1295]
+- Updated dependencies [5a07531]
+- Updated dependencies [fd5cb78]
+- Updated dependencies [8b852fe]
+  - @drizztdourden08/brock-react@0.127.0
+  - @drizztdourden08/brock-electron@0.127.0
+  - @drizztdourden08/brock-core@0.127.0
+
 ## 0.126.0
 
 ### Patch Changes

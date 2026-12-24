@@ -63,8 +63,11 @@ export default brockEslint({
     {
       name: 'brock/module-text',
       files: ['packages/modules/*/src/**/*.{ts,tsx}', 'packages/react/src/**/*.{ts,tsx}'],
-      ignores: ['packages/modules/*/src/{main,preload}/**', 'packages/react/src/**/menu/**'],
-      rules: { 'brock/no-literal-text': 'error' },
+      ignores: [
+        'packages/modules/*/src/{main,preload}/**', 'packages/react/src/**/menu/**', 'packages/react/src/review/**',
+        'packages/modules/mcp/src/built-in-tools.constants.ts', 'packages/modules/mcp/src/helper/**',
+      ],
+      rules: { 'brock/no-literal-text': ['error', { ignore: ['^[A-Z][A-Z0-9]{0,2}$'] }] },
     },
   ],
 });

@@ -52,5 +52,10 @@
   "dialog.cancel": "Cancel",
   "dialog.note.stays": "The rate stays until something changes it back. Pick another rate here, or use the display settings of your operating system.",
   "dialog.note.synced": "To leave your desktop alone, cancel and turn on the synced rate in fullscreen. {name} then borrows the rate only while in fullscreen and hands it back when fullscreen ends.",
-  "dialog.note.others": "Other windows can move or resize when the rate changes, and some displays take a moment to settle."
+  "dialog.note.others": "Other windows can move or resize when the rate changes, and some displays take a moment to settle.",
+  "ratio.detected": "Detected: {w}:{h}",
+  "ratio.calculated": "Calculated: {w}:{h}",
+  "ratio.calculatedCapped": "Calculated: {w}:{h} (capped by the app limit)",
+  "ratio.width": "Ratio width",
+  "ratio.height": "Ratio height"
 }

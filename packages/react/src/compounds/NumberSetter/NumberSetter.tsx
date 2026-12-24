@@ -1,6 +1,7 @@
 /* @layer renderer-shell @kind component */
 import { useCallback, useState } from 'react';
 import type { KeyboardEvent } from 'react';
+import { msg } from '@drizztdourden08/brock-core/i18n';
 import { Box, Button, Pressable, TextInput } from '@drizztdourden08/tessera/primitives';
 import { useAnchorRef } from '../../hooks/useAnchorRef';
 import { useText } from '../../i18n';
@@ -41,7 +42,7 @@ const NumberSetter = (props: NumberSetterProps) => {
           className="number-setter__input"
           value={draft}
           inputMode="numeric"
-          aria-label={`${title}, ${min} to ${max}`}
+          aria-label={text(msg('brock-shell:number.range', { title, min: String(min), max: String(max) }))}
           onChange={(e) => setDraft(e.target.value)}
           onKeyDown={onKeyDown}
           onBlur={commitDraft}
@@ -66,8 +67,8 @@ const NumberSetter = (props: NumberSetterProps) => {
         </Box>
       )}
       <Box className="number-setter__ends">
-        <Pressable className="number-setter__end" onClick={() => commit(min)}>Min {format(min)}</Pressable>
-        <Pressable className="number-setter__end" onClick={() => commit(max)}>Max {format(max)}</Pressable>
+        <Pressable className="number-setter__end" onClick={() => commit(min)}>{text(msg('brock-shell:number.min', { value: format(min) }))}</Pressable>
+        <Pressable className="number-setter__end" onClick={() => commit(max)}>{text(msg('brock-shell:number.max', { value: format(max) }))}</Pressable>
       </Box>
     </AnchoredCard>
   );

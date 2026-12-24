@@ -12,7 +12,7 @@ const ContactField = (props: ContactFieldProps) => {
   if (!shown) return null;
   return (
     <Field label={t('brock-app:bugReport.contact.label')} hint={text(CONTACT_HINT)} width="full">
-      <TextInput type="email" autoComplete="email" value={value} placeholder="you@example.com" onChange={(e) => onChange(e.target.value)} />
+      <TextInput type="email" autoComplete="email" value={value} placeholder={t('brock-app:bugReport.contact.placeholder')} onChange={(e) => onChange(e.target.value)} />
     </Field>
   );
 };

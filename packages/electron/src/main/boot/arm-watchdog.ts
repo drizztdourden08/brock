@@ -1,7 +1,8 @@
 /* @layer electron-main @kind logic */
 import { logBoot } from '../bootstrap/boot-timing';
+import { mainI18n } from '../i18n/main-i18n';
 import { bootState } from './boot-state';
-import { INTERFACE_TASK } from './reveal.constants';
+import { interfaceTask } from './interface-task';
 import { reportBootFailure } from './report-boot-failure';
 
 const armWatchdog = (): void => {
@@ -16,7 +17,7 @@ const armWatchdog = (): void => {
   const seconds = Math.round(bootState.watchdogMs / 1000);
   bootState.watchdog = setTimeout(() => {
     logBoot('watchdog fired');
-    reportBootFailure({ ...INTERFACE_TASK, side: 'renderer', message: `The interface sent nothing for ${seconds} s and looks stuck`, timedOut: true, watchdog: true });
+    reportBootFailure({ ...interfaceTask(), side: 'renderer', message: mainI18n().t('brock-main:boot.stuck', { seconds: String(seconds) }), timedOut: true, watchdog: true });
   }, bootState.watchdogMs);
 };
 

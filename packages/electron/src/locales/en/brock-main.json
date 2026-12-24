@@ -12,6 +12,11 @@
   "dialog.cancel": "Cancel",
   "boot.modules": "Starting modules",
   "boot.window": "Restoring the window",
+  "boot.interface": "Loading the interface",
+  "boot.stuck": "The interface sent nothing for {seconds} s and looks stuck",
+  "boot.processGone": "The interface process stopped ({reason})",
+  "boot.notLoaded": "{url} did not load: {description} ({code})",
+  "boot.interfaceFailed": "The interface failed to load: {error}",
   "splash.starting": "Starting",
   "splash.loading": "Loading",
   "splash.retry": "Retry",
@@ -21,5 +26,10 @@
   "splash.failed": "{label} failed",
   "storage.os.win32": "Windows (AppData)",
   "storage.os.darwin": "macOS (Application Support)",
-  "storage.os.linux": "Linux (~/.config)"
+  "storage.os.linux": "Linux (~/.config)",
+  "folder.title": "Allow folder access",
+  "folder.question": "Allow {name} to read and write the folder {folder}?",
+  "folder.allow": "Allow",
+  "folder.deny": "Not now",
+  "storage.export.pickFolder": "Choose where the export folder goes"
 }

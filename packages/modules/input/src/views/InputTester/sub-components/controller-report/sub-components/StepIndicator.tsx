@@ -2,9 +2,11 @@
 import { Box, Icon, Text } from '@drizztdourden08/tessera/primitives';
 import { stepState } from '../behavior/step-state';
 import type { StepIndicatorProps } from '../controller-report.type';
+import { useText } from '@drizztdourden08/brock-react';
 import './StepIndicator.css';
 
 const StepIndicator = (props: StepIndicatorProps) => {
+  const text = useText();
   const { labels, current } = props;
 
   return (
@@ -12,9 +14,9 @@ const StepIndicator = (props: StepIndicatorProps) => {
       {labels.map((label, i) => {
         const state = stepState(i, current);
         return (
-          <Box key={label} className={`controller-report__step controller-report__step--${state}`}>
+          <Box key={text(label)} className={`controller-report__step controller-report__step--${state}`}>
             <Text className="controller-report__step-num">{i < current ? <Icon name="check" /> : i + 1}</Text>
-            <Text className="controller-report__step-label">{label}</Text>
+            <Text className="controller-report__step-label">{text(label)}</Text>
           </Box>
         );
       })}

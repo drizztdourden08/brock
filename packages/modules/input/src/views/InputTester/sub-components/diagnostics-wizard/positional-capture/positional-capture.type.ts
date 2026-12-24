@@ -5,6 +5,7 @@ import type { ResolvedDevice } from '../../../../../family';
 import type { InputItem } from '../../hid-calibration/hid-calibration.type';
 import type { usePositionalActions } from './usePositionalActions';
 import type { usePositionalSession } from './usePositionalSession';
+import type { Text } from '@drizztdourden08/brock-core/i18n';
 
 interface PositionalTarget {
   id: string;
@@ -31,7 +32,7 @@ type CallMode = 'act' | 'done' | 'idle';
 
 interface CallInput {
   current: InputItem | null;
-  instruction: string;
+  instruction: Text;
   answered: number;
   total: number;
   paused: boolean;
@@ -39,7 +40,7 @@ interface CallInput {
 
 interface RecordOutcome {
   kind: 'match' | 'mismatch' | 'skipped';
-  text: string;
+  text: Text;
 }
 
 type AxisRanges = { min: number; max: number }[];

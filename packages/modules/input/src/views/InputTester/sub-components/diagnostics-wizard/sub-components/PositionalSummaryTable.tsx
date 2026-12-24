@@ -3,18 +3,21 @@ import { Icon, Table, TableCell, TableRow, TableSection } from '@drizztdourden08
 import { recordOutcomeOf } from '../positional-capture/record-outcome-of';
 import { OUTCOME_ICONS } from '../positional-capture/positional-capture.constants';
 import type { PositionalSummaryTableProps } from './diagnostics-steps.type';
+import { msg } from '@drizztdourden08/brock-core/i18n';
+import { useText } from '@drizztdourden08/brock-react';
 import './PositionalSummaryTable.css';
 
 const PositionalSummaryTable = (props: PositionalSummaryTableProps) => {
+  const text = useText();
   const { records } = props;
 
   return (
-    <Table striped aria-label="Positional capture" className="pos-summary">
+    <Table striped aria-label={text(msg('input:tester.positional.table'))} className="pos-summary">
       <TableSection head>
         <TableRow>
-          <TableCell header>Input</TableCell>
-          <TableCell header>Fired</TableCell>
-          <TableCell header>Result</TableCell>
+          <TableCell header>{text(msg('input:tester.positional.input'))}</TableCell>
+          <TableCell header>{text(msg('input:tester.positional.fired'))}</TableCell>
+          <TableCell header>{text(msg('input:tester.positional.result'))}</TableCell>
         </TableRow>
       </TableSection>
       <TableSection>
@@ -25,7 +28,7 @@ const PositionalSummaryTable = (props: PositionalSummaryTableProps) => {
               <TableCell>{record.askedLabel}</TableCell>
               <TableCell className="pos-summary__fired">{record.firedPositionalName ?? '-'}</TableCell>
               <TableCell className="pos-summary__outcome">
-                <Icon name={OUTCOME_ICONS[outcome.kind]} /> {outcome.text}
+                <Icon name={OUTCOME_ICONS[outcome.kind]} /> {text(outcome.text)}
               </TableCell>
             </TableRow>
           );

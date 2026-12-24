@@ -5,8 +5,11 @@ import { DeadzoneSlider, ReviewActions } from '../../calibration-parts';
 import type { StickReviewStepProps } from '../stick-calibration.type';
 import { applyCalibration } from '../apply-calibration';
 import { StickCircle } from './StickCircle';
+import { msg } from '@drizztdourden08/brock-core/i18n';
+import { useText } from '@drizztdourden08/brock-react';
 
 const StickReviewStep = ({ cal, onComplete }: StickReviewStepProps) => {
+  const text = useText();
   const { buildCalibration, setStep, restart, calibrateLeft, calibrateRight } = cal;
   const { rawLX, rawLY, rawRX, rawRY, innerDz, setInnerDz, outerDz, setOuterDz } = cal;
   const previewCal = buildCalibration();
@@ -18,15 +21,15 @@ const StickReviewStep = ({ cal, onComplete }: StickReviewStepProps) => {
   return (
     <Box>
       <Text as="p" className="cal-wizard__para">
-        <Text as="strong">Check the sticks, then adjust the deadzones.</Text>
+        <Text as="strong">{text(msg('input:tester.stick.check'))}</Text>
       </Text>
       <Box className="stick-cal__dz-grid">
-        <DeadzoneSlider title="Inner Deadzone" value={innerDz} min={0} max={30} note="Eliminates stick drift near center" onChange={setInnerDz} />
-        <DeadzoneSlider title="Outer Deadzone" value={outerDz} min={70} max={100} note="Reach full tilt before physical edge" onChange={setOuterDz} />
+        <DeadzoneSlider title={text(msg('input:tester.stick.inner'))} value={innerDz} min={0} max={30} note={text(msg('input:tester.stick.innerNote'))} onChange={setInnerDz} />
+        <DeadzoneSlider title={text(msg('input:tester.stick.outer'))} value={outerDz} min={70} max={100} note={text(msg('input:tester.stick.outerNote'))} onChange={setOuterDz} />
       </Box>
       <Box className="stick-cal__circles">
-        {calibrateLeft && <StickCircle x={previewL.x} y={previewL.y} label="L Stick (calibrated)" large showDeadzones innerDeadzone={innerDz} outerDeadzone={outerDz} />}
-        {calibrateRight && <StickCircle x={previewR.x} y={previewR.y} label="R Stick (calibrated)" large showDeadzones innerDeadzone={innerDz} outerDeadzone={outerDz} />}
+        {calibrateLeft && <StickCircle x={previewL.x} y={previewL.y} label={text(msg('input:tester.stick.lCal'))} large showDeadzones innerDeadzone={innerDz} outerDeadzone={outerDz} />}
+        {calibrateRight && <StickCircle x={previewR.x} y={previewR.y} label={text(msg('input:tester.stick.rCal'))} large showDeadzones innerDeadzone={innerDz} outerDeadzone={outerDz} />}
       </Box>
       <ReviewActions onSave={handleSave} onBack={goRange} onStartOver={restart} />
     </Box>

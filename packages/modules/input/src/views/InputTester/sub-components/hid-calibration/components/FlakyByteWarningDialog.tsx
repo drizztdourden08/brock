@@ -3,9 +3,12 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import { DialogShell } from '@drizztdourden08/tessera/composites';
 import { Box, Button, Checkbox, Text } from '@drizztdourden08/tessera/primitives';
 import type { FlakyByteWarningDialogProps } from './FlakyByteWarningDialog.type';
+import { msg } from '@drizztdourden08/brock-core/i18n';
+import { useText } from '@drizztdourden08/brock-react';
 import './FlakyByteWarningDialog.css';
 
 const FlakyByteWarningDialog = (props: FlakyByteWarningDialogProps) => {
+  const text = useText();
   const { open, flakyBytes, liveRanges, onExcludeAndContinue, onContinueAnyway, onCancel } = props;
   const [selected, setSelected] = useState<Set<number>>(new Set());
 
@@ -25,28 +28,26 @@ const FlakyByteWarningDialog = (props: FlakyByteWarningDialogProps) => {
   const excludeSelected = useCallback(() => onExcludeAndContinue(Array.from(selected)), [onExcludeAndContinue, selected]);
   const actions = useMemo(() => (
     <>
-      <Button variant="tertiary" size="sm" onClick={onContinueAnyway}>Start Anyway</Button>
+      <Button variant="tertiary" size="sm" onClick={onContinueAnyway}>{text(msg('input:tester.hid.startAnyway'))}</Button>
       <Button variant="primary" size="sm" onClick={excludeSelected} disabled={selected.size === 0}>
-        Exclude Selected &amp; Start
+        {text(msg('input:tester.hid.excludeStart'))}
       </Button>
     </>
-  ), [onContinueAnyway, excludeSelected, selected.size]);
+  ), [onContinueAnyway, excludeSelected, selected.size, text]);
 
   return (
     <DialogShell
       open={open}
       onClose={onCancel}
-      title="Flaky bytes detected"
+      title={text(msg('input:tester.hid.flakyTitle'))}
       actions={actions}
     >
       <Box className="flaky-byte-dialog__desc">
-        These bytes are still changing with nothing pressed. Excluding them before
-        button capture starts is what avoids a bad reading, the single most common
-        cause of one.
+        {text(msg('input:tester.hid.flakyText'))}
       </Box>
       <Box className="flaky-byte-dialog__header-row">
-        <Text className="flaky-byte-dialog__count">{flakyBytes.length} flagged</Text>
-        <Button variant="tertiary" size="sm" onClick={selectAll}>Select All</Button>
+        <Text className="flaky-byte-dialog__count">{text(msg('input:tester.hid.flagged', { count: flakyBytes.length }))}</Text>
+        <Button variant="tertiary" size="sm" onClick={selectAll}>{text(msg('input:tester.hid.selectAll'))}</Button>
       </Box>
       <Box className="flaky-byte-dialog__list">
         {flakyBytes.map(({ byteIndex, range }) => (
@@ -54,9 +55,9 @@ const FlakyByteWarningDialog = (props: FlakyByteWarningDialogProps) => {
             <Checkbox
               checked={selected.has(byteIndex)}
               onChange={(checked) => toggle(byteIndex, checked)}
-              label={`byte[${byteIndex}]`}
+              label={text(msg('input:tester.hid.byte', { index: byteIndex }))}
             />
-            <Text className="flaky-byte-dialog__range">moving ±{liveRanges[byteIndex] ?? range}</Text>
+            <Text className="flaky-byte-dialog__range">{text(msg('input:tester.hid.moving', { range: liveRanges[byteIndex] ?? range }))}</Text>
           </Box>
         ))}
       </Box>

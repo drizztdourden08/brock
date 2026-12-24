@@ -4,17 +4,20 @@ import { HidCalibrationWizard } from '../../HidCalibrationWizard';
 import type { HidWizardHandle } from '../../HidCalibrationWizard';
 import type { ByteCaptureStepProps } from './diagnostics-steps.type';
 import { HoldStatusLine } from './HoldStatusLine';
+import { msg } from '@drizztdourden08/brock-core/i18n';
+import { useText } from '@drizztdourden08/brock-react';
 
 const ByteCaptureStep = forwardRef<HidWizardHandle, ByteCaptureStepProps>((props, ref) => {
+  const text = useText();
   const { releaseStatus, deviceKey, initialProfile, capturedEntry, initialProfileId, initialHasGyro, onCapturedCountChange, onComplete, onCancel } = props;
 
   return (
     <>
       <HoldStatusLine
         status={releaseStatus}
-        pendingText="Releasing the hold on every controller..."
-        doneText="The hold on this controller is dropped for the capture below."
-        errorText="Couldn't release the hold. The capture below may stay empty."
+        pendingText={text(msg('input:tester.wizard.releasingHold'))}
+        doneText={text(msg('input:tester.wizard.holdDroppedHere'))}
+        errorText={text(msg('input:tester.wizard.releaseErrorBelow'))}
       />
       {releaseStatus === 'done' && (
         <HidCalibrationWizard

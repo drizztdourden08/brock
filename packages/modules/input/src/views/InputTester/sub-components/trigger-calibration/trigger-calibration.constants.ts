@@ -1,6 +1,7 @@
 /* @layer renderer-shell @kind constants */
 import type { CalibrationStepDef } from '../calibration-parts';
 import type { Step } from './trigger-calibration.type';
+import { msg } from '@drizztdourden08/brock-core/i18n';
 
 const REST_SAMPLE_FRAMES = 60;
 const DEFAULT_DEADZONE = 0.05;
@@ -12,9 +13,9 @@ const LEFT_TRIGGER_BYTE = 61;
 const RIGHT_TRIGGER_BYTE = 62;
 
 const TRIGGER_STEPS: readonly CalibrationStepDef<Step>[] = [
-  { key: 'rest', label: 'Rest' },
-  { key: 'max', label: 'Max' },
-  { key: 'review', label: 'Review' },
+  { key: 'rest', label: msg('input:tester.trigger.stepRest') },
+  { key: 'max', label: msg('input:tester.trigger.stepMax') },
+  { key: 'review', label: msg('input:tester.common.review') },
 ];
 
 export {

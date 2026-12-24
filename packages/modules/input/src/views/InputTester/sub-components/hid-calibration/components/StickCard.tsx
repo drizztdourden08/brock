@@ -5,11 +5,13 @@ import { StickCardActions } from './StickCardActions';
 import { StickCardStatus } from './StickCardStatus';
 import { deriveStickCardState } from './stick-card-state';
 import type { StickCardProps } from './StickCards.type';
+import { useText } from '@drizztdourden08/brock-react';
 import './StickCard.css';
 
 const firstWord = (text: string | undefined): string => (text ? text.split(' ')[0] ?? '' : '');
 
 const StickCard = (props: StickCardProps) => {
+  const text = useText();
   const { side, stickLiveInfo, stickPickedBytes, onStartCircle, onStopCircle, onSkipStick, onStickRedo, onStickIdle, onStickPickMode, onConfirmPick, onCancelPick } = props;
   const readIdle = useCallback(() => onStickIdle(side), [onStickIdle, side]);
   const redo = useCallback(() => onStickRedo(side), [onStickRedo, side]);
@@ -22,7 +24,7 @@ const StickCard = (props: StickCardProps) => {
   return (
     <Box className={`hid-cal__prereq-card${isDone ? ' hid-cal__prereq-card--done' : ''}`}>
       <Box className="hid-cal__prereq-title">
-        <Text>{isDone ? <Icon name="check" /> : '3.'} {label} Stick</Text>
+        <Text>{isDone ? <Icon name="check" /> : '3.'} {text(label)}</Text>
         {isDone && <Text className="hid-cal__prereq-badge">
           {firstWord(xItem?.result)} {firstWord(yItem?.result)}
         </Text>}

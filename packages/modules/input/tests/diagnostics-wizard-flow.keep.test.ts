@@ -31,7 +31,7 @@ describe('K1 the steps of the diagnostics wizard', { tags: ['critical'] }, () =>
 
   it('gives Tessera one step per visible step, with no Back on the first and the finish look on the last', () => {
     const finishLook = { label: 'Report', icon: 'bug' } as const;
-    const defs = diagnosticsStepDefs({ steps: visibleSteps(true, false), summaryActions: null, finishLook });
+    const defs = diagnosticsStepDefs({ steps: visibleSteps(true, false), summaryActions: null, finishLook, text: String });
     expect(defs.map((def) => def.id)).toEqual(['intro', 'byte-capture', 'positional-capture', 'summary']);
     expect(defs[0]?.buttons?.back).toBe(false);
     expect(defs[3]?.buttons?.next).toEqual(finishLook);

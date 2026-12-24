@@ -5,14 +5,17 @@ import { ButtonMappingInstruction } from './ButtonMappingInstruction';
 import { ButtonMappingList } from './ButtonMappingList';
 import './ButtonMapping.css';
 import type { ButtonMappingProps } from './ButtonMapping.type';
+import { msg } from '@drizztdourden08/brock-core/i18n';
+import { useText } from '@drizztdourden08/brock-react';
 
 const ButtonMapping = (props: ButtonMappingProps) => {
+  const text = useText();
   const {
     items, buttonItems, buttonCapturedCount, activeIndex, inputPhaseActive, autoAdvance,
     captureState, axisSubStep, instruction, prereqsDone,
     onStartButtons, onSkip, onGoBack, onClickItem, onClearItem,
     setAutoAdvanceWrapped, setInputPhaseActiveWrapped,
-    stepTitle = `4. Button & Axis Mapping (${buttonCapturedCount}/${buttonItems.length})`,
+    stepTitle = text(msg('input:tester.hid.mappingTitle', { captured: buttonCapturedCount, total: buttonItems.length })),
     includeStickTriggerIds = false, showAxisSubStep = true,
   } = props;
 

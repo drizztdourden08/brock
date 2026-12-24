@@ -7,18 +7,21 @@ import { advanceOf } from './advance-of';
 import { diagnosticsStepDefs } from './diagnostics-step-defs';
 import { isWizardBusy } from './is-wizard-busy';
 import { stepProblemOf } from './step-problem-of';
+import { useText } from '@drizztdourden08/brock-react';
 
 const useDiagnosticsWizardApi = (input: DiagnosticsApiInput): WizardApi<DiagnosticsValues> => {
   const { wizard, capturedCount, summaryActions, finishLook, onByteCaptureNext, onFinish } = input;
   const { step, steps, deviceKey, setDeviceKey, goBack } = wizard;
 
+  const text = useText();
   const defs = useMemo(
-    () => diagnosticsStepDefs({ steps, summaryActions, finishLook }),
-    [steps, summaryActions, finishLook],
+    () => diagnosticsStepDefs({ steps, summaryActions, finishLook, text }),
+    [steps, summaryActions, finishLook, text],
   );
   const index = Math.max(0, defs.findIndex((def) => def.id === step));
   const current: WizardStepDef<DiagnosticsValues> | undefined = defs[index];
-  const invalid = stepProblemOf(wizard, capturedCount);
+  const problem = stepProblemOf(wizard, capturedCount);
+  const invalid = problem ? text(problem) : null;
   const busy = isWizardBusy(wizard);
   const goNext = useMemo(() => advanceOf(wizard, onByteCaptureNext), [wizard, onByteCaptureNext]);
   const values = useMemo<DiagnosticsValues>(() => ({ deviceKey }), [deviceKey]);

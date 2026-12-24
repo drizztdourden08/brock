@@ -1,11 +1,13 @@
 /* @layer renderer-shell @kind logic */
 import type { PositionalTarget } from './positional-capture.type';
 import { isTriggerTarget } from './is-trigger-target';
+import { msg } from '@drizztdourden08/brock-core/i18n';
+import type { Text } from '@drizztdourden08/brock-core/i18n';
 
-const instructionFor = (target: PositionalTarget): string => {
-  if (target.kind === 'button') return `Press "${target.label}", then let go.`;
-  if (isTriggerTarget(target)) return `Press "${target.label}" all the way down, then release it.`;
-  return `Rotate "${target.label}" once all the way around, then let it centre.`;
+const instructionFor = (target: PositionalTarget): Text => {
+  if (target.kind === 'button') return msg('input:tester.positional.press', { label: target.label });
+  if (isTriggerTarget(target)) return msg('input:tester.positional.pressTrigger', { label: target.label });
+  return msg('input:tester.positional.rotate', { label: target.label });
 };
 
 export { instructionFor };

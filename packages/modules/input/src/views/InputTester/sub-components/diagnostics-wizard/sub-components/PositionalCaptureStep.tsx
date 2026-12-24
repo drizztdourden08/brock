@@ -7,8 +7,11 @@ import type { PositionalCaptureStepProps } from './diagnostics-steps.type';
 import { HoldStatusLine } from './HoldStatusLine';
 import { PositionalCaptureCall } from './PositionalCaptureCall';
 import { PositionalCaptureGrid } from './PositionalCaptureGrid';
+import { msg } from '@drizztdourden08/brock-core/i18n';
+import { useText } from '@drizztdourden08/brock-react';
 
 const PositionalCaptureStep = (props: PositionalCaptureStepProps) => {
+  const text = useText();
   const { restoreStatus, deviceKey, resolvedDevice, autoCapture, onAutoCaptureChange, onRecordsChange } = props;
   const active = restoreStatus === 'done';
   const capture = usePositionalOneByOne({ deviceKey, active, resolvedDevice, autoCapture, onAutoCaptureChange });
@@ -20,25 +23,19 @@ const PositionalCaptureStep = (props: PositionalCaptureStepProps) => {
     <>
       <HoldStatusLine
         status={restoreStatus}
-        pendingText="Restoring the hold on every controller..."
-        doneText="The hold is back. This controller reads normally again."
-        errorText="Couldn't restore the hold. The capture below may not receive anything."
+        pendingText={text(msg('input:tester.wizard.restoringHold'))}
+        doneText={text(msg('input:tester.wizard.holdBack'))}
+        errorText={text(msg('input:tester.wizard.restoreError'))}
       />
 
       {active && deviceKey === null && (
-        <Text as="p" className="diagnostics-wizard__pos-warning">
-          No device selected for this capture. Go back and pick one.
-        </Text>
+        <Text as="p" className="diagnostics-wizard__pos-warning">{text(msg('input:tester.wizard.noDevice'))}</Text>
       )}
 
       {active && deviceKey !== null && (
         <Box className="pos-step">
-          <Text as="p">
-            Each input below is asked for by name, one at a time, using the controller's own
-            labels. Provide it on the controller and this records which physical position
-            fired.
-          </Text>
-          <Checkbox label="Auto-capture" checked={capture.autoCapture} onChange={capture.onAutoCaptureToggle} />
+          <Text as="p">{text(msg('input:tester.wizard.eachInput'))}</Text>
+          <Checkbox label={text(msg('input:tester.wizard.autoCapture'))} checked={capture.autoCapture} onChange={capture.onAutoCaptureToggle} />
           <PositionalCaptureCall
             call={{
               current,

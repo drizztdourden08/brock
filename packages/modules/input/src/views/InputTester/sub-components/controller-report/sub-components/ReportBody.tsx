@@ -5,15 +5,18 @@ import type { ReportDialogPartProps } from '../report-dialog-controls.type';
 import { ConfirmStep } from './ConfirmStep';
 import { IntroStep } from './IntroStep';
 import { UserInfoStep } from './UserInfoStep';
+import { msg } from '@drizztdourden08/brock-core/i18n';
+import { useText } from '@drizztdourden08/brock-react';
 
 const ReportBody = (props: ReportDialogPartProps) => {
+  const text = useText();
   const { form, controls } = props;
   const { filed, wizardRef, setCapturedCount } = controls;
 
   if (filed) {
     return (
       <>
-        <Text as="p">Thanks, your report was filed.</Text>
+        <Text as="p">{text(msg('input:tester.report.thanks'))}</Text>
         {filed.issueUrl !== '' && <Text as="p" className="controller-report__result-url">{filed.issueUrl}</Text>}
       </>
     );

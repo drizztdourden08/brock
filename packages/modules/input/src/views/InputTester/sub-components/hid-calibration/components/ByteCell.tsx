@@ -4,8 +4,10 @@ import { hex } from '../hid-analysis';
 import { ByteChangeDot } from './ByteChangeDot';
 import { deriveByteCellState } from './byte-cell-state';
 import type { ByteCellProps } from './ByteGrid.type';
+import { useText } from '@drizztdourden08/brock-react';
 
 const ByteCell = (props: ByteCellProps) => {
+  const text = useText();
   const { index, value, grid } = props;
   const { delta, signed, isPicked, dimmed, title } = deriveByteCellState(props);
   const colorKey = isPicked ? 'picked' : grid.getByteColorKey(index);
@@ -13,7 +15,7 @@ const ByteCell = (props: ByteCellProps) => {
   const handleClick = () => grid.onByteClick(index);
 
   return (
-    <Box className={className} title={title} onClick={handleClick}>
+    <Box className={className} title={text(title)} onClick={handleClick}>
       <ByteChangeDot delta={delta} signed={signed} />
       <Text className="hid-cal__byte-idx">{index}</Text>
       <Text className="hid-cal__byte-val">{hex(value)}</Text>

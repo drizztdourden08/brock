@@ -1,6 +1,7 @@
 /* @layer renderer-shell @kind types */
 import type React from 'react';
 import type { ByteColorKey, ByteStatus, GyroState } from '../hid-calibration.type';
+import type { Text } from '@drizztdourden08/brock-core/i18n';
 
 type ByteGridItem = { id: string; label: string; status: string };
 
@@ -39,7 +40,7 @@ interface ByteCellState {
   signed: boolean;
   isPicked: boolean;
   dimmed: boolean;
-  title: string;
+  title: Text;
 }
 
 interface ByteCellProps {

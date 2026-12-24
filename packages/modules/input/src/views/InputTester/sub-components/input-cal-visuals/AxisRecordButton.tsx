@@ -3,8 +3,11 @@ import { useState, useRef, useCallback } from 'react';
 import { Icon, IconButton } from '@drizztdourden08/tessera/primitives';
 import { RECORD_DONE_FLASH_MS } from './input-cal-visuals.constants';
 import type { AxisRecordButtonProps, AxisSample } from './input-cal-visuals.type';
+import { msg } from '@drizztdourden08/brock-core/i18n';
+import { useText } from '@drizztdourden08/brock-react';
 
 const AxisRecordButton = ({ getValues, label }: AxisRecordButtonProps) => {
+  const text = useText();
   const [recording, setRecording] = useState(false);
   const [done, setDone] = useState(false);
   const bufRef = useRef<AxisSample[]>([]);
@@ -42,7 +45,7 @@ const AxisRecordButton = ({ getValues, label }: AxisRecordButtonProps) => {
       tone={recording ? 'danger' : undefined}
       active={recording}
       onClick={recording ? stopRecording : startRecording}
-      label={recording ? 'Stop recording & copy to clipboard' : `Record ${label} axis data`}
+      label={recording ? text(msg('input:tester.hid.stopCopy')) : text(msg('input:tester.hid.recordAxis', { label }))}
     >
       <Icon name={done ? 'check' : 'circle-dot'} />
     </IconButton>

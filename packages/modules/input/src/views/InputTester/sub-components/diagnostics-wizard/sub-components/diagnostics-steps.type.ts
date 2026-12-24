@@ -10,6 +10,7 @@ import type { CallInput, PositionalCaptureRecord } from '../positional-capture/p
 import type {
   ChooserDevice, DiagnosticsWizardState, HoldTransitionStatus, LayoutStage, NameLookupParams,
 } from '../diagnostics-wizard.type';
+import type { Text } from '@drizztdourden08/brock-core/i18n';
 
 interface ByteCaptureStepProps {
   releaseStatus: HoldTransitionStatus;
@@ -63,7 +64,7 @@ interface SummaryActionsProps {
 interface FlashButtonProps {
   status: FlashStatus;
   onClick: () => void;
-  labels: { idle: string; ok: string; error: string };
+  labels: { idle: Text; ok: Text; error: Text };
 }
 
 interface HoldStatusLineProps {

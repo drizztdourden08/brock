@@ -6,12 +6,13 @@ import type { ResolvedDevice } from '../../../../family';
 import type { HidControllerMap, HidWizardHandle } from '../HidCalibrationWizard';
 import type { PositionalCaptureRecord } from './positional-capture/positional-capture.type';
 import type { useDiagnosticsWizardState } from './behavior/useDiagnosticsWizardState';
+import type { Text } from '@drizztdourden08/brock-core/i18n';
 
 type WizardStep = 'intro' | 'choose-controller' | 'byte-capture' | 'positional-capture' | 'summary';
 
 interface WizardStepInfo {
   step: WizardStep;
-  label: string;
+  label: Text;
 }
 
 type HoldTransitionStatus = 'pending' | 'done' | 'error';
@@ -111,6 +112,7 @@ interface DiagnosticsStepDefsInput {
   steps: readonly WizardStepInfo[];
   summaryActions: ReactNode;
   finishLook: FinishLook;
+  text: (value: Text) => string;
 }
 
 interface DiagnosticsFlowBodyProps {

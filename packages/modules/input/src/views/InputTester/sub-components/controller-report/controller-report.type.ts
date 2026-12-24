@@ -1,4 +1,6 @@
 /* @layer renderer-shell @kind types */
+import type { Text } from '@drizztdourden08/brock-core/i18n';
+
 type ReportStep = 'about' | 'user-info' | 'diagnostics' | 'confirm';
 
 type SubmitStatus = 'idle' | 'submitting' | 'done' | 'error';
@@ -49,7 +51,7 @@ interface ReportSectionProps {
 }
 
 interface StepIndicatorProps {
-  labels: readonly string[];
+  labels: readonly Text[];
   current: number;
 }
 

@@ -11,7 +11,7 @@ const useStandardActions = (): SearchAction[] => {
     {
       id: 'report-bug',
       label: text(msg('brock-shell:menu.reportBug')),
-      keywords: 'bug issue problem feedback github',
+      keywords: text(msg('brock-shell:menu.reportBug.keywords')),
       run: () => bugReport.open(),
     },
   ], [text]);

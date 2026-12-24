@@ -25,13 +25,13 @@ const createDeathLink = (deps: DeathLinkDeps): DeathLink => {
   return {
     handleBounced(packet) {
       if (!Array.isArray(packet.tags) || !packet.tags.includes(DEATH_LINK_TAG)) return;
-      const { source, name, why } = describeBounce(packet.data);
+      const { source, name, nameText, why } = describeBounce(packet.data);
       if (source === slotName() || guard.sentRecently()) return;
       guard.markKilled();
       const outcome = host.killLink();
       log(`[Online] DeathLink: ${why || `${name} died`}${KILL_LOG_NOTE[outcome]}`);
       if (outcome === 'unsupported') return;
-      notify({ kind: outcome === 'armed' ? 'received' : 'dropped', source: name, cause: why });
+      notify({ kind: outcome === 'armed' ? 'received' : 'dropped', source: name, cause: why, ...(nameText === undefined ? {} : { sourceText: nameText }) });
     },
     dispose: unsubscribe,
   };

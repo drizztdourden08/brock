@@ -3,6 +3,7 @@ import { msg, type Message } from '@drizztdourden08/brock-core/i18n';
 import type { ApJsonMessagePart } from '../protocol/protocol.type';
 import type { ApPrintJsonPacket } from '../protocol/server-packets.type';
 import { BRACKETS, HINT_STATUS, STATUS_BY_CODE } from './hint-line.constants';
+import { knownMessages } from './known-messages';
 import type { PrintSide } from './notice-of-print.type';
 import { ITEM_PLAYERS_TONES } from './notice-tones.constants';
 import type { NoticeText } from './notice.type';
@@ -29,7 +30,13 @@ const hintLine = (packet: ApPrintJsonPacket, side: PrintSide): NoticeText | null
   const message = entrance
     ? msg('randomizer:notice.hint-entrance', { ...values, entrance })
     : msg('randomizer:notice.hint', values);
-  return { message, tones: ITEM_PLAYERS_TONES, nested: { status } };
+  const fallbacks = knownMessages({
+    player: names.playerText(receiving),
+    item: names.itemText(item.item, receiving),
+    location: names.locationText(item.location, item.player),
+    other: names.playerText(item.player),
+  });
+  return { message, tones: ITEM_PLAYERS_TONES, nested: { status, ...fallbacks } };
 };
 
 export { hintLine };

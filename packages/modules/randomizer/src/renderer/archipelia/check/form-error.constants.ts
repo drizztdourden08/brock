@@ -1,28 +1,29 @@
 /* @layer renderer-shell @kind constants */
+import { msg, type Message } from '@drizztdourden08/brock-core/i18n';
 import type { FormLabels } from './form-labels.type';
 
-const unverifiedText = (shortName: string): string => `This ${shortName} build could not be verified. Update ${shortName}.`;
+const unverifiedText = (shortName: string): Message => msg('randomizer:lobby.error.untrusted-app', { app: shortName });
 
-const FORM_ERRORS: Readonly<Record<string, string>> = {
-  'lobby-not-found': 'No lobby with this code.',
-  'lobby-closed': 'This lobby has ended.',
-  'lobby-locked': 'This lobby has started. New players cannot join.',
-  'lobby-full': 'This lobby is full.',
-  'refused': 'The host refused this player.',
-  'slot-name-taken': 'Another player has this slot name.',
-  'seat-unavailable': 'That seat is not available. Pick another or join an open seat.',
+const FORM_ERRORS: Readonly<Record<string, Message>> = {
+  'lobby-not-found': msg('randomizer:lobby.error.not-found'),
+  'lobby-closed': msg('randomizer:lobby.error.closed'),
+  'lobby-locked': msg('randomizer:lobby.error.locked'),
+  'lobby-full': msg('randomizer:lobby.error.full'),
+  'refused': msg('randomizer:lobby.error.refused'),
+  'slot-name-taken': msg('randomizer:lobby.error.name-taken'),
+  'seat-unavailable': msg('randomizer:lobby.error.seat-taken'),
 };
 
-const labelledErrorsOf = ({ game, shortName }: FormLabels): Readonly<Record<string, string>> => ({
-  'game-not-allowed': `This lobby does not accept ${game}.`,
+const labelledErrorsOf = ({ game, shortName }: FormLabels): Readonly<Record<string, Message>> => ({
+  'game-not-allowed': msg('randomizer:lobby.error.game-not-allowed', { game }),
   'trust-failed': unverifiedText(shortName),
   'client-revoked': unverifiedText(shortName),
   'unlisted-not-allowed': unverifiedText(shortName),
 });
 
-const NOT_LISTED = 'This lobby is no longer listed.';
+const NOT_LISTED = msg('randomizer:lobby.error.not-listed');
 
-const noBuildsIndexText = (shortName: string): string => `${shortName} could not read its list of Archipelago builds. Try again.`;
+const noBuildsIndexText = (shortName: string): Message => msg('randomizer:lobby.error.no-builds-index', { app: shortName });
 
 const UNREACHABLE_CODES: readonly string[] = ['connection-failed', 'connection-lost', 'timeout', 'closed'];
 

@@ -1,11 +1,12 @@
 /* @layer core @kind logic */
-import type { Failure } from '@drizztdourden08/archipelia-lobby-protocol';
+import { msg } from '@drizztdourden08/brock-core/i18n';
+import type { LobbyProblem } from '../failure';
 
-const gameProblem = (allowedGames: readonly string[] | undefined, game: string): Failure | null => {
+const gameProblem = (allowedGames: readonly string[] | undefined, game: string): LobbyProblem | null => {
   if (allowedGames === undefined || allowedGames.length === 0) return null;
   const wanted = game.toLowerCase();
   if (allowedGames.some((allowed) => allowed.toLowerCase() === wanted)) return null;
-  return { code: 'game-not-allowed', message: `This lobby does not accept ${game}.`, field: 'slots[0].game' };
+  return { code: 'game-not-allowed', message: msg('randomizer:lobby.failure.game-not-allowed', { game }), field: 'slots[0].game' };
 };
 
 export { gameProblem };

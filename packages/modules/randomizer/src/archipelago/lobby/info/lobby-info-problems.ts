@@ -1,14 +1,14 @@
 /* @layer core @kind logic */
 import { checkClientVersion, checkWorldVersion } from '@drizztdourden08/archipelia-lobby-protocol';
-import type { Failure } from '@drizztdourden08/archipelia-lobby-protocol';
+import type { LobbyProblem } from '../failure';
 import type { LobbyInfo } from './lobby-info.type';
 import type { InfoCheckInput } from './lobby-info-problems.type';
 import { gameProblem } from './game-problem';
 import { sizeProblems } from './size-problems';
 
-const lobbyInfoProblems = (info: LobbyInfo, input: InfoCheckInput): Failure[] => {
+const lobbyInfoProblems = (info: LobbyInfo, input: InfoCheckInput): LobbyProblem[] => {
   const { game } = input;
-  const found: Failure[] = [];
+  const found: LobbyProblem[] = [];
   const version = checkClientVersion(info.lobby.engine.ap, {
     client: input.client,
     archipelago: { version: input.archipelagoVersion },

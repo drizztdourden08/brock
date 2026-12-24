@@ -1,5 +1,7 @@
 /* @layer core @kind test */
 import { describe, expect, it } from 'vitest';
+import type { Text } from '@drizztdourden08/brock-core/i18n';
+import { englishText } from '../src/text/english-text';
 import { joinLobby } from '../src/archipelago/lobby';
 import type { LobbyEvent, LobbySession } from '../src/archipelago/lobby';
 import { failureCode, play, watch } from './lobby-harness.keep.test';
@@ -22,10 +24,10 @@ describe('lobby.info scenarios', { tags: ['standard'] }, () => {
   ])('%s', async (name, code) => {
     const outcome = await play(name, infoDriver());
     expectOk(outcome);
-    const result = outcome.drive.extra as { ok: boolean; failure: { code: string; message: string } };
+    const result = outcome.drive.extra as { ok: boolean; failure: { code: string; message: Text } };
     expect(result.ok).toBe(false);
     expect(result.failure.code).toBe(code);
-    expect(result.failure.message.length).toBeGreaterThan(5);
+    expect(englishText(result.failure.message).length).toBeGreaterThan(5);
   });
   it('lobby-info-locked', async () => {
     const outcome = await play('lobby-info-locked', infoDriver());

@@ -1,4 +1,5 @@
 /* @layer core @kind logic */
+import { msg } from '@drizztdourden08/brock-core/i18n';
 import { parseServerPackets } from '../handshake/parse-server-packets';
 import type { ArchipelagoSocket } from '../protocol/socket.type';
 import { createBrowserSocket } from '../socket/browser-socket';
@@ -35,11 +36,11 @@ const probeOnce = (url: string, config: ProbeConfig): Promise<AttemptResult> =>
       socket = createSocket(url);
     } catch (error) {
       const detail = error instanceof Error ? error.message : String(error);
-      resolve({ result: { ok: false, reason: `invalid server URL: ${detail}` }, opened });
+      resolve({ result: { ok: false, reason: msg('randomizer:probe.invalid-url', { detail }) }, opened });
       return;
     }
     timer = setTimeout(
-      () => finish({ ok: false, reason: `no room info within ${PROBE_TIMEOUT_MS / 1000}s` }),
+      () => finish({ ok: false, reason: msg('randomizer:probe.timed-out', { seconds: String(PROBE_TIMEOUT_MS / 1000) }) }),
       PROBE_TIMEOUT_MS,
     );
 
@@ -52,7 +53,7 @@ const probeOnce = (url: string, config: ProbeConfig): Promise<AttemptResult> =>
         if (packet.cmd === 'RoomInfo') finish(roomInfoResult(packet, url, game));
       }
     });
-    socket.onClose(() => finish({ ok: false, reason: 'connection closed before the room info arrived' }));
+    socket.onClose(() => finish({ ok: false, reason: msg('randomizer:probe.closed') }));
   });
 
 export { probeOnce };

@@ -4,6 +4,7 @@ type SaveArchipelagoFilesRequest = {
   yaml: string;
   apworld: ArrayBuffer;
   moduleName: string;
+  title?: string;
 };
 
 type SaveArchipelagoFilesResult =

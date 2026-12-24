@@ -1,4 +1,5 @@
 /* @layer core @kind types */
+import type { Text } from '@drizztdourden08/brock-core/i18n';
 import type { ErrorCode } from '@drizztdourden08/archipelia-lobby-protocol';
 
 type LobbyFailureCode =
@@ -11,7 +12,7 @@ type LobbyFailureCode =
 
 type LobbyProblem = {
   code: LobbyFailureCode;
-  message: string;
+  message: Text;
   field?: string;
   slot?: string;
   retryAfter?: number;

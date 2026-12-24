@@ -1,5 +1,6 @@
 /* @layer renderer-shell @kind logic */
 import type { Profile } from '@drizztdourden08/brock-core';
+import { englishText } from '../../text/english-text';
 import type { LobbyCheckOk } from '../archipelia/check/lobby-check.type';
 import { joinFromForm } from '../archipelia/join/join-from-form';
 import { writeMembership } from '../archipelia/membership/write-membership';
@@ -12,7 +13,7 @@ const joinWithProfile = async (host: LaunchConnectHost, profile: Profile, check:
   const mode: string | undefined = config?.mode;
   if (config === undefined || mode !== 'archipelia') return refuseLobbyJoin(host, `profile "${profile.name}" is not an Archipelia profile`);
   const joined = await joinFromForm(check, config, { wanted: null, onProgress: () => undefined });
-  if (!joined.ok) return refuseLobbyJoin(host, joined.error, joined.code);
+  if (!joined.ok) return refuseLobbyJoin(host, englishText(joined.error), joined.code);
   await writeMembership(profile.id, joined.membership);
   lobbyWatch.adopt(profile.id, joined.session, joined.membership);
   host.log(`[LaunchConnect] Joined lobby "${check.name}" as profile "${profile.name}"`);

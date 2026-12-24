@@ -9,8 +9,8 @@ import { CANCELLED_REASON } from './save-files.constants';
 const messageOf = (err: unknown): string => (err instanceof Error ? err.message : String(err));
 
 const saveArchipelagoFiles = async (request: SaveArchipelagoFilesRequest): Promise<SaveArchipelagoFilesResult> => {
-  const { slotName, yaml, apworld, moduleName } = request;
-  const folder = await pickFolder();
+  const { slotName, yaml, apworld, moduleName, title } = request;
+  const folder = await pickFolder(title);
   if (folder === null) return { ok: false, reason: CANCELLED_REASON };
 
   const yamlPath = join(folder, `${safeFileStem(slotName)}.yaml`);

@@ -1,4 +1,5 @@
 /* @layer renderer-shell @kind types */
+import type { Text } from '@drizztdourden08/brock-core/i18n';
 import type { LobbyDraft } from '../lobby-setup';
 
 interface LobbyRow {
@@ -15,7 +16,7 @@ type LobbyLineState =
   | { kind: 'idle' }
   | { kind: 'checking' }
   | { kind: 'ok'; name: string; ap: string; approval: boolean; seats: readonly string[]; open?: { total: number; free: number } }
-  | { kind: 'error'; text: string };
+  | { kind: 'error'; text: Text };
 
 interface LobbyAccess {
   refreshing: boolean;

@@ -17,7 +17,7 @@ const onlineGate = async <P, A>({ ap, profileId, config, log }: OnlineGateReques
   }
   const probe = await probeServer({ url: connection.url, game: ap.name, ...socketFactoryOf(ap) });
   if (probe.ok) log(`[Boot] Gate passed: server answered at ${probe.url ?? connection.url}`);
-  else log(`[Boot] Server check failed (${probe.reason}); starting anyway`, 'warn');
+  else log(`[Boot] Server check failed (${englishText(probe.reason)}); starting anyway`, 'warn');
   return { profileId, mode: ONLINE_KIND, config };
 };
 

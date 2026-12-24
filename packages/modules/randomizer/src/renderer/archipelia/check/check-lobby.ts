@@ -1,4 +1,5 @@
 /* @layer renderer-shell @kind logic */
+import type { Text } from '@drizztdourden08/brock-core/i18n';
 import { lobbyInfo, lobbyInfoProblems } from '../../../archipelago/lobby';
 import type { LobbyRef } from '../../../archipelago/lobby';
 import { pickBuild } from '../builds/pick-build';
@@ -13,7 +14,7 @@ import { FORM_ERRORS, noBuildsIndexText } from './form-error.constants';
 import { formErrorOf } from './form-error-of';
 import type { LobbyCheck } from './lobby-check.type';
 
-const errorOf = (text: string, code: string): LobbyCheck => ({ kind: 'error', text, code });
+const errorOf = (text: Text, code: string): LobbyCheck => ({ kind: 'error', text, code });
 
 const checkLobby = async (server: string, ref: LobbyRef): Promise<LobbyCheck> => {
   const labels = formLabelsOf();

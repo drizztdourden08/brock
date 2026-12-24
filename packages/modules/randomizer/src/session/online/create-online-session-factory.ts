@@ -1,4 +1,5 @@
 /* @layer renderer-shell @kind logic */
+import { englishText } from '../../text/english-text';
 import type { RandomizerGame } from '../../contract/randomizer-game.type';
 import type { RandomizerLog } from '../../contract/randomizer-log.type';
 import type { SessionFactory } from '../local/session-factory.type';
@@ -20,7 +21,7 @@ const createOnlineSessionFactory = <P, A>(
       ? Promise.resolve(null)
       : onlineGate({ ap: game.archipelago, profileId, config, log }),
   create: (pending) => {
-    if (game.archipelago === undefined) throw new Error(NO_ARCHIPELAGO);
+    if (game.archipelago === undefined) throw new Error(englishText(NO_ARCHIPELAGO));
     return createOnlineSession({
       game,
       ap: game.archipelago,

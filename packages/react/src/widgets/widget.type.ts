@@ -3,14 +3,14 @@ import type { ComponentType, ReactNode } from 'react';
 import type { Text } from '@drizztdourden08/brock-core/i18n';
 import type { Profile, ProductMenuGroup, WidgetWindowOpen } from '@drizztdourden08/brock-core';
 import type { ExternalDrag, ScreenPoint, ToolbarLayout, WidgetDefinition, WidgetGates, WidgetLayout } from '@drizztdourden08/tessera/composites';
-import type { SettingItem } from '../settings/settings.type';
+import type { SettingItemDef } from '../settings/settings.type';
 import type { ShowRule } from '../screens/show/show.type';
 import type { ScreenViews } from '../stores/screen-state.type';
 import type { WidgetPrefs } from '../stores/widget-pref.type';
 import type { LayoutPreset } from './layout-preset.type';
 import type { WidgetFileDrop } from './widget-drop/widget-drop.type';
 
-type WidgetPrefItem = SettingItem & { default?: unknown };
+type WidgetPrefItem = SettingItemDef & { default?: unknown };
 
 interface WidgetMenuPlacement {
   parent?: string;

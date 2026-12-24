@@ -18,7 +18,7 @@ const controllerFacts = (page: ControllerPageModel, text: (value: Text) => strin
   return [
     [
       { label: text(msg('input:controller.fact.vidPid')), value: idLabel, mono: true, copyable: true },
-      ...(entry.guid ? [{ label: 'GUID', value: entry.guid, mono: true, copyable: true }] : []),
+      ...(entry.guid ? [{ label: text(msg('input:controller.fact.guid')), value: entry.guid, mono: true, copyable: true }] : []),
     ],
     [
       { label: text(msg('input:controller.fact.interface')), value: 'HID' },

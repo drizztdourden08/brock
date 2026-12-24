@@ -7,7 +7,7 @@ const meta: ScreenMeta = {
   title: msg('input:page.diagnostics'),
   icon: 'wrench',
   order: 2,
-  keywords: ['diagnostics', 'wizard', 'calibrate', 'buttons', 'mapping', 'raw bytes', 'hid'],
+  keywords: [msg('input:page.diagnostics.keywords')],
 };
 
 const DiagnosticsPage = (props: PageProps) => {

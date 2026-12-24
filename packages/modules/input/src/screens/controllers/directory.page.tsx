@@ -10,7 +10,7 @@ const meta: ScreenMeta = {
   icon: 'list',
   order: 0,
   fill: true,
-  keywords: ['controller', 'gamepad', 'directory', 'mapping', 'sdl', 'vid', 'pid', 'rescan'],
+  keywords: [msg('input:page.directory.keywords')],
 };
 
 const DirectoryPage = (props: PageProps) => {

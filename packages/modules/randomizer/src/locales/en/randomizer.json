@@ -427,5 +427,14 @@
   "name.item": "Item {id}",
   "name.location": "Location {id}",
   "name.server": "Server",
-  "name.someone": "Someone"
+  "name.someone": "Someone",
+  "page.run.keywords": "seed session progress summary activity players",
+  "page.options.keywords": "seed settings pool logic",
+  "page.network.keywords": "archipelago server connection health players",
+  "page.online.keywords": "archipelago death link track other players",
+  "page.logs.keywords": "log activity room messages",
+  "page.spoiler.keywords": "placement checks locations spheres",
+  "export.seedText.description": "The profile seed the pre-rolled values were rolled from.",
+  "export.preRolled.description": "Values and the world the app rolled for this profile. Written by the app.",
+  "lobby.code.placeholder": "XXXX"
 }

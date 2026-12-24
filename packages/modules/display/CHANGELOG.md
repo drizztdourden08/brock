@@ -1,5 +1,19 @@
 # @drizztdourden08/brock-display
 
+## 0.127.0
+
+### Patch Changes
+
+- 5a07531: The remaining literal interface texts now come from the message catalogs, with the same English text. New keys in `display`: ratio.detected, ratio.calculated, ratio.calculatedCapped, ratio.width and ratio.height. New keys in `brock-shell`: number.min, number.max and number.range. New key in `brock-app`: bugReport.contact.placeholder. New keys in `brock-main`: boot.interface, boot.stuck, boot.processGone, boot.notLoaded, boot.interfaceFailed, folder.title, folder.question, folder.allow, folder.deny and storage.export.pickFolder. New keys in `tools`: install.looking, install.needsFfmpeg, install.oneTime, install.fetching, install.get and install.retry. The randomizer save dialog falls back to the existing files.dialog-title key.
+- Updated dependencies [5e95406]
+- Updated dependencies [6ec1295]
+- Updated dependencies [5a07531]
+- Updated dependencies [fd5cb78]
+- Updated dependencies [8b852fe]
+  - @drizztdourden08/brock-react@0.127.0
+  - @drizztdourden08/brock-electron@0.127.0
+  - @drizztdourden08/brock-core@0.127.0
+
 ## 0.126.0
 
 ### Patch Changes

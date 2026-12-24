@@ -1,5 +1,21 @@
 # @drizztdourden08/brock-input
 
+## 0.127.0
+
+### Patch Changes
+
+- b2681ed: The controller screens, the pause and profile switch overlays, the pad labels and the controller input boot task follow the app language. New message keys in the input namespace use the prefixes boot., controller., rumble., status., stick., mapping., logs., pause., switcher., overlay. and controls.
+- 9b55339: The InputTester interface texts are now message keys of the `input` namespace, under the `tester.` prefix. The English text is unchanged.
+- Updated dependencies [5e95406]
+- Updated dependencies [6ec1295]
+- Updated dependencies [5a07531]
+- Updated dependencies [fd5cb78]
+- Updated dependencies [8b852fe]
+  - @drizztdourden08/brock-react@0.127.0
+  - @drizztdourden08/brock-electron@0.127.0
+  - @drizztdourden08/brock-core@0.127.0
+  - @drizztdourden08/build-cache@0.127.0
+
 ## 0.126.0
 
 ### Patch Changes

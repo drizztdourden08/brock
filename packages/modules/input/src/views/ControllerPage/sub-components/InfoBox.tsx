@@ -37,7 +37,7 @@ const InfoBox = ({ page, onRunDiagnostics }: InfoBoxProps) => {
             hasGyro={entry.hasGyro}
           />
         </Box>
-        <FactsPanel groups={controllerFacts(page)} layout="rows" framed={false} label={text(FACTS_LABEL)} className="controller-info__facts" />
+        <FactsPanel groups={controllerFacts(page, text)} layout="rows" framed={false} label={text(FACTS_LABEL)} className="controller-info__facts" />
         {adapterPort !== null && (
           <ControllerPortRow
             portNumber={adapterPort}

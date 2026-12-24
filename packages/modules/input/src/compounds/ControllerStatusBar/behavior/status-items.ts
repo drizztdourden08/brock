@@ -1,11 +1,11 @@
 /* @layer renderer-shell @kind logic */
-import type { ControllerStatusBarProps, StatusItemProps } from '../ControllerStatusBar.type';
+import type { ControllerStatusBarProps, StatusItemModel } from '../ControllerStatusBar.type';
 import { busLookOf } from './bus-look';
 import { capabilityItem } from './capability-item';
 import { detectedItem } from './detected-item';
 import { linkLookOf } from './link-look';
 
-const statusItemsOf = (props: ControllerStatusBarProps): StatusItemProps[] => {
+const statusItemsOf = (props: ControllerStatusBarProps): StatusItemModel[] => {
   const { busType, connectionState, hasRumble, hasGyro, detected, showAbsent = false } = props;
   const items = [
     detectedItem(detected),
@@ -14,7 +14,7 @@ const statusItemsOf = (props: ControllerStatusBarProps): StatusItemProps[] => {
     capabilityItem('rumble', hasRumble, showAbsent),
     capabilityItem('gyro', hasGyro, showAbsent),
   ];
-  return items.filter((item): item is StatusItemProps => item !== null);
+  return items.filter((item): item is StatusItemModel => item !== null);
 };
 
 export { statusItemsOf };

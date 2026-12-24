@@ -1,4 +1,5 @@
 /* @layer renderer-shell @kind component */
+import { useText } from '@drizztdourden08/brock-react';
 import { Box, Text } from '@drizztdourden08/tessera/primitives';
 import { statusItemsOf } from './behavior/status-items';
 import type { ControllerStatusBarProps } from './ControllerStatusBar.type';
@@ -7,7 +8,8 @@ import './ControllerStatusBar.css';
 
 const ControllerStatusBar = (props: ControllerStatusBarProps) => {
   const { idLabel } = props;
-  const items = statusItemsOf(props);
+  const text = useText();
+  const items = statusItemsOf(props).map((item) => ({ ...item, label: text(item.label) }));
 
   if (items.length === 0 && !idLabel) return null;
 

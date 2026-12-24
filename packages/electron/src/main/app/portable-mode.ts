@@ -1,12 +1,15 @@
 /* @layer electron-main @kind logic */
 import { app } from 'electron';
 import { existsSync, mkdirSync } from 'fs';
-import { join } from 'path';
+import { dirname, join } from 'path';
 import { DATA_DIR, PORTABLE_MARKER } from './portable-mode.constants';
 import { installRoot } from './install-root';
 
+const portableRoot = (): string | null =>
+  installRoot() ?? (app.isPackaged ? dirname(app.getPath('exe')) : null);
+
 const resolvePortableData = (): string | null => {
-  const root = installRoot();
+  const root = portableRoot();
   if (!root) return null;
 
   const data = join(root, DATA_DIR);

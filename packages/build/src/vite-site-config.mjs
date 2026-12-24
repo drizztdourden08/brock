@@ -1,6 +1,7 @@
 /* @layer tooling-scripts @kind config */
 import { resolve } from 'node:path';
 import { appTools } from './app-tools.mjs';
+import { withShimAliases } from './build-options/polyfill-shim-aliases.mjs';
 import { servedDirs } from './served-dirs.mjs';
 import { loadSite } from './site/load-site.mjs';
 import { sitePlugin } from './site/site-plugin.mjs';
@@ -33,7 +34,7 @@ const defineBrockSiteConfig = async (siteDir, overrides = {}) => {
     envDir: siteDir,
     define: site.build.define ?? {},
     plugins: [react(), sitePlugin({ siteDir, site: site.site }), ...(await sitePolyfills(siteDir, site.build.nodePolyfills)), ...routesPlugins(site.build.routes)],
-    resolve: { alias: { '@app': src, ...aliasesOf(siteDir, site.build.aliases) }, dedupe: SHARED_SINGLETONS },
+    resolve: { alias: withShimAliases({ '@app': src, ...aliasesOf(siteDir, site.build.aliases) }, siteDir, site.build), dedupe: SHARED_SINGLETONS },
     server: { port, strictPort, proxy, fs },
     preview: { port, strictPort, proxy },
     build: { outDir: resolve(siteDir, SITE_OUT_DIR), emptyOutDir: true, rollupOptions: { input: { index: resolve(src, 'index.html') } } },

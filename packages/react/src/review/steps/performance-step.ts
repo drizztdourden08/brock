@@ -16,6 +16,7 @@ import {
 import type { PerformanceReading, ReviewStep, StepTour } from '../review.type';
 import { probe } from '../widgets/probe';
 import { windowOpen } from '../widgets/window-open';
+import { withDeveloperTools } from '../widgets/with-developer-tools';
 
 const ready = (root: HTMLElement): boolean => {
   const reading = readPerformance(root);
@@ -40,31 +41,33 @@ const capturePoppedOut = async (tour: StepTour): Promise<void> => {
   await windowOpen(id, false);
 };
 
+const reviewPerformance = async (tour: StepTour): Promise<void> => {
+  const path = menuPathTo(tour.env.menu, (item) => item.key === PERFORMANCE_WIDGET_KEY);
+  if (!path) {
+    tour.check('performance-widget-entry', false, '', 'the menu has no Performance widget entry');
+    return;
+  }
+  const route = path.join(' > ');
+  const shown = await pickMenuPath(path) ? await waitFor(() => find(SELECTORS.performanceWidget)) : null;
+  tour.check('performance-widget-opens', shown !== null, `${route} showed the performance widget`, `${route} did not show the performance widget`);
+  if (shown === null) return;
+  await closeMenu();
+  await waitFor(() => ready(shown), undefined, 'the performance widget to show its first readings');
+  const before = readPerformance(shown);
+  await waitFor(() => refreshed(before, readPerformance(shown)), undefined, 'the performance widget to refresh its readings');
+  const inBody = shown.closest(SELECTORS.widgetBody) !== null;
+  tour.report(performanceChecks({ before, after: readPerformance(shown), sampling: shown.dataset.sampling === 'on', inBody }));
+  await settle();
+  await tour.capture('performance-widget');
+  const hidden = await pickMenuPath(path) ? await waitFor(() => find(SELECTORS.performanceWidget) === null) : null;
+  tour.check('performance-widget-closes', hidden !== null, `${route} hid the performance widget again`, `${route} left the performance widget on screen`);
+  await closeMenu();
+  await capturePoppedOut(tour);
+};
+
 const performanceStep: ReviewStep = {
   name: 'performance',
-  run: async (tour) => {
-    const path = menuPathTo(tour.env.menu, (item) => item.key === PERFORMANCE_WIDGET_KEY);
-    if (!path) {
-      tour.check('performance-widget-entry', false, '', 'the menu has no Performance widget entry');
-      return;
-    }
-    const route = path.join(' > ');
-    const shown = await pickMenuPath(path) ? await waitFor(() => find(SELECTORS.performanceWidget)) : null;
-    tour.check('performance-widget-opens', shown !== null, `${route} showed the performance widget`, `${route} did not show the performance widget`);
-    if (shown === null) return;
-    await closeMenu();
-    await waitFor(() => ready(shown), undefined, 'the performance widget to show its first readings');
-    const before = readPerformance(shown);
-    await waitFor(() => refreshed(before, readPerformance(shown)), undefined, 'the performance widget to refresh its readings');
-    const inBody = shown.closest(SELECTORS.widgetBody) !== null;
-    tour.report(performanceChecks({ before, after: readPerformance(shown), sampling: shown.dataset.sampling === 'on', inBody }));
-    await settle();
-    await tour.capture('performance-widget');
-    const hidden = await pickMenuPath(path) ? await waitFor(() => find(SELECTORS.performanceWidget) === null) : null;
-    tour.check('performance-widget-closes', hidden !== null, `${route} hid the performance widget again`, `${route} left the performance widget on screen`);
-    await closeMenu();
-    await capturePoppedOut(tour);
-  },
+  run: (tour) => withDeveloperTools(() => reviewPerformance(tour)),
 };
 
 export { performanceStep };

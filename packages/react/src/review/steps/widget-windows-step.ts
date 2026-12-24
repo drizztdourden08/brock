@@ -21,6 +21,7 @@ import { checkSharedEdge } from '../widgets/shared-edge-check';
 import { checkSync } from '../widgets/sync-check';
 import { checkSnapAndTow } from '../widgets/tow-check';
 import { windowOpen } from '../widgets/window-open';
+import { withDeveloperTools } from '../widgets/with-developer-tools';
 
 const popOut = async (tour: StepTour, id: string, check: string): Promise<boolean> => {
   widgets.popOut(id);
@@ -59,22 +60,24 @@ const windowChecks = async (tour: StepTour, id: string): Promise<void> => {
   await checkDropIn(tour, id);
 };
 
+const reviewWidgetWindows = async (tour: StepTour): Promise<void> => {
+  const id = useWidgetLayoutStore.getState().definitions.find((def) => def.popOut === true)?.id;
+  if (id === undefined) {
+    tour.check('widget-windows', true, 'no widget declares popOut, so no widget window to drive', '');
+    return;
+  }
+  widgets.close(id);
+  if (await popOut(tour, id, 'widget-window-opens')) await windowChecks(tour, id);
+  if (await popOut(tour, id, 'widget-window-reopens')) await checkContextGate(tour, id);
+  await checkDevGate(tour);
+  widgets.close(id);
+  const closed = await windowOpen(id, false);
+  tour.check('widget-windows-close', closed && !widgets.isVisible(id), 'every widget window closed at the end', 'a widget window stayed open at the end');
+};
+
 const widgetWindowsStep: ReviewStep = {
   name: 'widget-windows',
-  run: async (tour) => {
-    const id = useWidgetLayoutStore.getState().definitions.find((def) => def.popOut === true)?.id;
-    if (id === undefined) {
-      tour.check('widget-windows', true, 'no widget declares popOut, so no widget window to drive', '');
-      return;
-    }
-    widgets.close(id);
-    if (await popOut(tour, id, 'widget-window-opens')) await windowChecks(tour, id);
-    if (await popOut(tour, id, 'widget-window-reopens')) await checkContextGate(tour, id);
-    await checkDevGate(tour);
-    widgets.close(id);
-    const closed = await windowOpen(id, false);
-    tour.check('widget-windows-close', closed && !widgets.isVisible(id), 'every widget window closed at the end', 'a widget window stayed open at the end');
-  },
+  run: (tour) => withDeveloperTools(() => reviewWidgetWindows(tour)),
 };
 
 export { widgetWindowsStep };

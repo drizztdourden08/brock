@@ -1,9 +1,11 @@
 /* @layer renderer-shell @kind constants */
-const HINT = 'Get a mapping line from the SDL Gamepad Tool or a community controller database.';
+import { msg } from '@drizztdourden08/brock-core/i18n';
 
-const STATUS_TEXT: Record<'success' | 'error', string> = {
-  success: 'Mapping added. The controller should pick it up now.',
-  error: "That line wasn't recognized as a valid mapping.",
-};
+const HINT = msg('input:mapping.hint');
+
+const STATUS_TEXT = {
+  success: msg('input:mapping.added'),
+  error: msg('input:mapping.invalid'),
+} as const;
 
 export { HINT, STATUS_TEXT };

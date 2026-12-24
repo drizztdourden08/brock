@@ -1,4 +1,6 @@
 /* @layer renderer-components @kind logic */
+import { msg } from '@drizztdourden08/brock-core/i18n';
+import type { Text } from '@drizztdourden08/brock-core/i18n';
 import type { FactsPanelGroup } from '@drizztdourden08/tessera/composites';
 import type { ControllerPageModel } from '../ControllerPage.type';
 
@@ -10,20 +12,26 @@ const reportOf = ({ state }: ControllerPageModel): string | undefined => {
   return `${hex2(state.reportId)}, ${size} B`;
 };
 
-const controllerFacts = (page: ControllerPageModel): readonly FactsPanelGroup[] => {
+const controllerFacts = (page: ControllerPageModel, text: (value: Text) => string): readonly FactsPanelGroup[] => {
   const { entry, resolved, idLabel, calibration } = page;
   const report = reportOf(page);
   return [
     [
-      { label: 'Vendor:Product', value: idLabel, mono: true, copyable: true },
+      { label: text(msg('input:controller.fact.vidPid')), value: idLabel, mono: true, copyable: true },
       ...(entry.guid ? [{ label: 'GUID', value: entry.guid, mono: true, copyable: true }] : []),
     ],
     [
-      { label: 'Interface', value: 'HID' },
-      ...(resolved ? [{ label: 'Inputs', value: `${resolved.controls.length}` }] : []),
-      ...(report ? [{ label: 'Report', value: report, mono: true }] : []),
-      { label: 'Mapping', value: entry.mapping ? 'Custom mapping' : 'SDL built in' },
-      { label: 'Sticks', value: calibration.existingStickCal ? 'Calibrated' : 'Factory' },
+      { label: text(msg('input:controller.fact.interface')), value: 'HID' },
+      ...(resolved ? [{ label: text(msg('input:controller.fact.inputs')), value: `${resolved.controls.length}` }] : []),
+      ...(report ? [{ label: text(msg('input:controller.fact.report')), value: report, mono: true }] : []),
+      {
+        label: text(msg('input:controller.fact.mapping')),
+        value: text(msg(entry.mapping ? 'input:controller.fact.mappingCustom' : 'input:controller.fact.mappingBuiltIn')),
+      },
+      {
+        label: text(msg('input:controller.fact.sticks')),
+        value: text(msg(calibration.existingStickCal ? 'input:controller.fact.sticksCalibrated' : 'input:controller.fact.sticksFactory')),
+      },
     ],
   ];
 };

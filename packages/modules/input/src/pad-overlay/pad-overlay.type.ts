@@ -1,4 +1,5 @@
 /* @layer renderer-lib @kind types */
+import type { Text } from '@drizztdourden08/brock-core/i18n';
 import type { ControllerSilhouetteVariant } from '../controller-anchors';
 import type { ControllerSlotId } from '../pad/controller-slot.type';
 import type { InputIconSource } from '@drizztdourden08/tessera/primitives';
@@ -9,7 +10,7 @@ interface OverlaySlot {
   anchor: ControllerSlotId;
   kind: OverlayPartKind;
   glyph: string;
-  label: string;
+  label: Text;
   side?: LabelSide;
   nudge?: Nudge;
   scale?: number;

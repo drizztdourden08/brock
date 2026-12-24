@@ -1,5 +1,6 @@
 /* @layer renderer-shell @kind constants */
-const EXPLANATION =
-  'Another application may have exclusive access to this controller. Steam is the most common cause. Close it, then rescan.';
+import { msg } from '@drizztdourden08/brock-core/i18n';
+
+const EXPLANATION = msg('input:controller.unavailableHelp');
 
 export { EXPLANATION };

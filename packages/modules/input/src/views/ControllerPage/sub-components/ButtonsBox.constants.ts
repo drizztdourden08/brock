@@ -1,9 +1,9 @@
 /* @layer renderer-components @kind constants */
-import type { TabItem } from '@drizztdourden08/tessera/primitives';
+import { msg } from '@drizztdourden08/brock-core/i18n';
 
-const BUTTON_TABS: [TabItem, TabItem] = [
-  { id: 'buttons', label: 'Buttons' },
-  { id: 'raw', label: 'Raw bytes' },
-];
+const BUTTON_TABS = [
+  { id: 'buttons', label: msg('input:controller.buttons.title') },
+  { id: 'raw', label: msg('input:controller.buttons.raw') },
+] as const;
 
 export { BUTTON_TABS };

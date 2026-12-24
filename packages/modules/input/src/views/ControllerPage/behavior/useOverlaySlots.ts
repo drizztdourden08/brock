@@ -1,5 +1,6 @@
 /* @layer renderer-components @kind hook */
 import { useMemo } from 'react';
+import { useText } from '@drizztdourden08/brock-react';
 import type { DeviceEntry } from '../../../device.type';
 import type { ResolvedDevice } from '../../../family';
 import { useGlyphSourceStore } from '../../../renderer/useGlyphSourceStore';
@@ -14,6 +15,7 @@ import { slotViewsOf } from './slot-views';
 
 const useOverlaySlots = (entry: DeviceEntry | undefined, resolved: ResolvedDevice | null): PadOverlayModel | null => {
   const sources = useGlyphSourceStore((state) => state.sources);
+  const text = useText();
   return useMemo(() => {
     if (!entry || !resolved) return null;
     const positions = new Set<string>(resolved.controls.map((control) => control.position));
@@ -22,10 +24,10 @@ const useOverlaySlots = (entry: DeviceEntry | undefined, resolved: ResolvedDevic
     return {
       outline: CONTROLLER_SILHOUETTE_PATHS[variant],
       anchors: CONTROLLER_SILHOUETTE_ANCHORS[variant],
-      slots: slotViewsOf(slots, sources),
+      slots: slotViewsOf(slots, sources, text),
       icons: positionIconsOf(slots, positions),
     };
-  }, [entry, resolved, sources]);
+  }, [entry, resolved, sources, text]);
 };
 
 export { useOverlaySlots };

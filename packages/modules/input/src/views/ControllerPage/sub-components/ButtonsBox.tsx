@@ -17,11 +17,12 @@ const ButtonsBox = ({ page }: BoxProps) => {
   const [tab, setTab] = useState<string>(BUTTON_TABS[0].id);
   const buttons = buttonModelOf(resolved?.controls ?? [], state, page.overlay?.icons ?? {});
   const extras = extrasModelOf(pad.extras);
+  const tabs = BUTTON_TABS.map((item) => ({ id: item.id, label: text(item.label) }));
 
   return (
     <Card title={text(BUTTONS_TITLE)} className="controller-page__buttons">
       <Box className="controller-page__stack">
-        <Tabs tabs={BUTTON_TABS} activeTab={tab} onTabChange={setTab} />
+        <Tabs tabs={tabs} activeTab={tab} onTabChange={setTab} />
         {tab === 'raw' ? (
           <ControllerRawBytes state={state} />
         ) : (

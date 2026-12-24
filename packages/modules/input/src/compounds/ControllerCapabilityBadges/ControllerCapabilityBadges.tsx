@@ -1,4 +1,6 @@
 /* @layer renderer-shell @kind component */
+import { msg } from '@drizztdourden08/brock-core/i18n';
+import { useText } from '@drizztdourden08/brock-react';
 import { Icon as IconifyIcon } from '@iconify/react/offline';
 import vibrateIcon from '@iconify-icons/lucide/vibrate';
 import gyroIcon from '@iconify-icons/lucide/rotate-3d';
@@ -8,6 +10,7 @@ import type { ControllerCapabilityBadgesProps } from './ControllerCapabilityBadg
 
 const ControllerCapabilityBadges = (props: ControllerCapabilityBadgesProps) => {
   const { busType, hasRumble, hasGyro } = props;
+  const text = useText();
   const busIcon = busType ? BUS_ICON[busType] : null;
   const busLabel = busType ? BUS_LABEL[busType] : null;
 
@@ -19,12 +22,12 @@ const ControllerCapabilityBadges = (props: ControllerCapabilityBadgesProps) => {
         </Status>
       )}
       {hasRumble && (
-        <Status tone="neutral" title="Rumble">
+        <Status tone="neutral" title={text(msg('input:controller.rumble'))}>
           <IconifyIcon icon={vibrateIcon} width={12} height={12} />
         </Status>
       )}
       {hasGyro && (
-        <Status tone="neutral" title="Gyro">
+        <Status tone="neutral" title={text(msg('input:controller.gyro'))}>
           <IconifyIcon icon={gyroIcon} width={12} height={12} />
         </Status>
       )}

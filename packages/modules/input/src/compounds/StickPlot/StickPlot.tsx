@@ -1,4 +1,5 @@
 /* @layer renderer-shell @kind component */
+import { useText } from '@drizztdourden08/brock-react';
 import { REVIEW_MASK } from '../review-mask.constants';
 import { Stack, Svg, SvgCircle, SvgLine, Span } from '@drizztdourden08/tessera/primitives';
 import { insideDeadzone } from './behavior/inside-deadzone';
@@ -13,11 +14,12 @@ const StickPlot = (props: StickPlotProps) => {
   const {
     x, y, label, calibrated = false, showValue = true, innerDeadzone, outerDeadzone, range, center, size = 'md', className = '',
   } = props;
+  const text = useText();
   const rest = insideDeadzone(x, y, innerDeadzone) ? '' : undefined;
 
   return (
     <Stack gap="xs" align="center" className={`input-stick-plot${className ? ` ${className}` : ''}`} data-size={size}>
-      <Svg className="input-stick-plot__plot" viewBox={VIEW_BOX} role="img" aria-label={label ?? STICK_POSITION_LABEL}>
+      <Svg className="input-stick-plot__plot" viewBox={VIEW_BOX} role="img" aria-label={label ?? text(STICK_POSITION_LABEL)}>
         <SvgCircle className="input-stick-plot__ring" cx={0} cy={0} r={1} vectorEffect="non-scaling-stroke" />
         <StickPlotZones innerDeadzone={innerDeadzone} outerDeadzone={outerDeadzone} />
         <SvgLine className="input-stick-plot__axis" x1={-1} y1={0} x2={1} y2={0} vectorEffect="non-scaling-stroke" />

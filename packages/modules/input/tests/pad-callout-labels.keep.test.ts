@@ -1,4 +1,5 @@
 /* @layer renderer-components @kind test */
+import { createI18n } from '@drizztdourden08/brock-core/i18n';
 import { CONTROLLER_SILHOUETTE_PATHS } from '@drizztdourden08/tessera/composites';
 import { describe, expect, it } from 'vitest';
 import { bodyLength } from '../src/composites/PadOverlay/behavior/body-length';
@@ -9,7 +10,9 @@ import { layoutOverlay } from '../src/composites/PadOverlay/behavior/layout-over
 import { outlinePoints } from '../src/composites/PadOverlay/behavior/outline-points';
 import type { OverlayMetrics, OverlaySlotView, Point } from '../src/composites/PadOverlay/PadOverlay.type';
 import { CONTROLLER_SILHOUETTE_ANCHORS } from '../src/controller-anchors';
+import english from '../src/locales/en/input.json';
 import { FAMILY_OVERLAYS } from '../src/pad-overlay/family-overlays.constants';
+import type { OverlaySlot } from '../src/pad-overlay/pad-overlay.type';
 
 const CHAR = 7;
 const metrics: OverlayMetrics = {
@@ -21,6 +24,9 @@ const metrics: OverlayMetrics = {
 
 const slotOf = (label: string, anchor: OverlaySlotView['anchor'] = 'shoulder.left'): OverlaySlotView =>
   ({ anchor, kind: 'button', glyph: '', label });
+
+const I18N = createI18n({ base: 'en', layers: [{ locale: 'en', namespace: 'input', messages: english, kind: 'module' }] });
+const viewOf = (slot: OverlaySlot): OverlaySlotView => ({ ...slot, label: I18N.text(slot.label) });
 
 const FACE_DIRECTION_BY_ANCHOR = {
   'face.north': 'Up', 'face.east': 'Right', 'face.south': 'Down', 'face.west': 'Left',
@@ -63,7 +69,7 @@ describe('K1 underline length', { tags: ['critical'] }, () => {
 
 describe('K1 face button second line', { tags: ['critical'] }, () => {
   const faceOf = (family: keyof typeof FAMILY_OVERLAYS) =>
-    FAMILY_OVERLAYS[family].slots.filter((slot) => slot.anchor in FACE_DIRECTION_BY_ANCHOR);
+    FAMILY_OVERLAYS[family].slots.filter((slot) => slot.anchor in FACE_DIRECTION_BY_ANCHOR).map(viewOf);
 
   it('names the direction of the slot in every family', () => {
     for (const family of Object.keys(FAMILY_OVERLAYS) as (keyof typeof FAMILY_OVERLAYS)[]) {
@@ -100,7 +106,7 @@ type Family = keyof typeof FAMILY_OVERLAYS;
 const labelOf = (family: Family, anchor: OverlaySlotView['anchor'], layoutMetrics: OverlayMetrics = LAYOUT_METRICS) => {
   const { variant, slots } = FAMILY_OVERLAYS[family];
   const outline = CONTROLLER_SILHOUETTE_PATHS[variant];
-  const layout = layoutOverlay(slots.map((slot) => ({ ...slot })), CONTROLLER_SILHOUETTE_ANCHORS[variant], outline, layoutMetrics);
+  const layout = layoutOverlay(slots.map(viewOf), CONTROLLER_SILHOUETTE_ANCHORS[variant], outline, layoutMetrics);
   const { origin, scale } = layout.frame;
   const points = outlinePoints(outline).map((point) => ({ x: origin.x + point.x * scale, y: origin.y + point.y * scale }));
   const edges = points.map((point, index): readonly [Point, Point] => [point, points[(index + 1) % points.length] ?? point]);

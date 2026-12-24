@@ -59,4 +59,12 @@ export default brockEslint({
   ],
   defaultExportGlobs: ['packages/lint-config/markdown-rules.mjs', 'packages/build/src/knip-brock-dependencies.mjs'],
   ignores: ['templates/app/dist/**', 'templates/app/out/**', '**/.brock/**', 'packages/create-brock/template/**'],
+  extra: [
+    {
+      name: 'brock/module-text',
+      files: ['packages/modules/*/src/**/*.{ts,tsx}', 'packages/react/src/**/*.{ts,tsx}'],
+      ignores: ['packages/modules/*/src/{main,preload}/**', 'packages/react/src/**/menu/**'],
+      rules: { 'brock/no-literal-text': 'error' },
+    },
+  ],
 });

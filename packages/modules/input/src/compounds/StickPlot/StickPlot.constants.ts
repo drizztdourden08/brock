@@ -1,4 +1,4 @@
-/* @layer renderer-shell @kind data */
+/* @layer renderer-shell @kind constants */
 import { msg } from '@drizztdourden08/brock-core/i18n';
 
 const VIEW_BOX = '-1.2 -1.2 2.4 2.4';

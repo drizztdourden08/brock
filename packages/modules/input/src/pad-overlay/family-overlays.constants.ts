@@ -1,4 +1,4 @@
-/* @layer renderer-lib @kind data */
+/* @layer renderer-lib @kind constants */
 import { msg } from '@drizztdourden08/brock-core/i18n';
 import type { LayoutFamily } from '../controller-families/controller-families.type';
 import type { FamilyOverlay } from './pad-overlay.type';

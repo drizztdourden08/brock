@@ -1,5 +1,15 @@
 # @drizztdourden08/brock-msu
 
+## 0.127.1
+
+### Patch Changes
+
+- Updated dependencies [ebf7e3a]
+  - @drizztdourden08/brock-react@0.127.1
+  - @drizztdourden08/brock-tools@0.127.1
+  - @drizztdourden08/brock-core@0.127.1
+  - @drizztdourden08/brock-electron@0.127.1
+
 ## 0.127.0
 
 ### Patch Changes

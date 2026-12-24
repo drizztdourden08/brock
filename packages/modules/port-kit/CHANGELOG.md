@@ -1,5 +1,15 @@
 # @drizztdourden08/brock-port-kit
 
+## 0.127.1
+
+### Patch Changes
+
+- ebf7e3a: The last literal texts are message keys, and widget prefs accept message refs: game-info (prefs._, widget.title), input (page._.keywords, rumble._, controller.fact.guid, stick.axis_), mcp (boot.answers), port-kit (mobile.widgets) and randomizer (page._.keywords, export._, lobby.code.placeholder).
+- Updated dependencies [ebf7e3a]
+  - @drizztdourden08/brock-react@0.127.1
+  - @drizztdourden08/brock-core@0.127.1
+  - @drizztdourden08/brock-electron@0.127.1
+
 ## 0.127.0
 
 ### Patch Changes

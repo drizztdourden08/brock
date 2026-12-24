@@ -25,7 +25,7 @@ const runGateCommand = async ({ rootDir }) => {
   for (const { appDir, config } of await gateTargets(rootDir)) {
     const label = relative(process.cwd(), appDir) || '.';
     const steps = await runGate({ appDir, label, config, cargoRoots });
-    failed.push(...[...steps, ...checkLocalesGate(appDir, console.log)].map((step) => `${label}: ${step}`));
+    failed.push(...[...steps, ...await checkLocalesGate(appDir, console.log)].map((step) => `${label}: ${step}`));
   }
   if (!failed.length) return 0;
   console.error(`brock gate: ${failed.length} step(s) failed:`);

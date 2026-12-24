@@ -1,6 +1,7 @@
 /* @layer tooling-scripts @kind test */
 import { afterEach, describe, expect, it } from 'vitest';
 import { checkLocales } from '../src/i18n/check-locales.mjs';
+import { tesseraProblems } from '../src/i18n/cli/tessera-problems.mjs';
 import { electronLanguages } from '../src/i18n/electron-languages.mjs';
 import { messageArgs } from '../src/i18n/message-args.mjs';
 import { renderI18nFiles } from '../src/i18n/render-i18n.mjs';
@@ -132,5 +133,27 @@ describe('K1 checkLocales', { tags: ['critical'] }, () => {
   it('accepts a clean app with the module installed', () => {
     const dir = appDir({ 'src/locales/en/app.json': EN, 'src/locales/fr/app.json': FR, 'package.json': '{"dependencies":{"@drizztdourden08/brock-i18n":"1.0.0"}}' });
     expect(checkLocales(dir)).toEqual([]);
+  });
+});
+
+describe('K1 tesseraProblems', { tags: ['critical'] }, () => {
+  const tessera = { strings: { scrubRuler: { valueText: () => '' } }, params: { scrubRuler: { valueText: ['frame', 'count'] } } };
+  const problems = (messages) => tesseraProblems([{ tag: 'fr', namespace: 'tessera', path: 'src/locales/fr/tessera.json', messages }], tessera);
+
+  it('accepts the param names Tessera fills', () => {
+    expect(problems({ 'scrubRuler.valueText': '{frame} sur {count}' })).toEqual([]);
+  });
+
+  it('names file, key and the expected names for a wrong placeholder', () => {
+    expect(problems({ 'scrubRuler.valueText': '{index} sur {count}' })).toEqual([
+      'src/locales/fr/tessera.json: "scrubRuler.valueText" uses {index}; Tessera fills {frame}, {count}',
+    ]);
+  });
+
+  it('reports a group or string Tessera does not have', () => {
+    expect(problems({ 'scrubRuler.nope': 'x', 'nope.valueText': 'x' })).toEqual([
+      'src/locales/fr/tessera.json: "scrubRuler.nope" names a group or string Tessera does not have',
+      'src/locales/fr/tessera.json: "nope.valueText" names a group or string Tessera does not have',
+    ]);
   });
 });

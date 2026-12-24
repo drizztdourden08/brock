@@ -14,6 +14,11 @@ declare module '@drizztdourden08/brock-core/augment' {
     'brock-main:dialog.cancel': Record<never, never>;
     'brock-main:boot.modules': Record<never, never>;
     'brock-main:boot.window': Record<never, never>;
+    'brock-main:boot.interface': Record<never, never>;
+    'brock-main:boot.stuck': { seconds: string | number };
+    'brock-main:boot.processGone': { reason: string | number };
+    'brock-main:boot.notLoaded': { url: string | number; description: string | number; code: string | number };
+    'brock-main:boot.interfaceFailed': { error: string | number };
     'brock-main:splash.starting': Record<never, never>;
     'brock-main:splash.loading': Record<never, never>;
     'brock-main:splash.retry': Record<never, never>;
@@ -24,6 +29,11 @@ declare module '@drizztdourden08/brock-core/augment' {
     'brock-main:storage.os.win32': Record<never, never>;
     'brock-main:storage.os.darwin': Record<never, never>;
     'brock-main:storage.os.linux': Record<never, never>;
+    'brock-main:folder.title': Record<never, never>;
+    'brock-main:folder.question': { name: string | number; folder: string | number };
+    'brock-main:folder.allow': Record<never, never>;
+    'brock-main:folder.deny': Record<never, never>;
+    'brock-main:storage.export.pickFolder': Record<never, never>;
     'brock-app:errors.page': Record<never, never>;
     'brock-app:errors.reload': Record<never, never>;
     'brock-app:errors.home': Record<never, never>;
@@ -97,6 +107,7 @@ declare module '@drizztdourden08/brock-core/augment' {
     'brock-app:bugReport.attach.unreadable': Record<never, never>;
     'brock-app:bugReport.contact.hint': Record<never, never>;
     'brock-app:bugReport.contact.label': Record<never, never>;
+    'brock-app:bugReport.contact.placeholder': Record<never, never>;
     'brock-app:bugReport.contact.identity': { identity: string | number };
     'brock-app:bugReport.fallback': Record<never, never>;
     'brock-app:bugReport.title': Record<never, never>;
@@ -393,6 +404,9 @@ declare module '@drizztdourden08/brock-core/augment' {
     'brock-shell:releaseNotes.title': Record<never, never>;
     'brock-shell:number.down': Record<never, never>;
     'brock-shell:number.up': Record<never, never>;
+    'brock-shell:number.min': { value: string | number };
+    'brock-shell:number.max': { value: string | number };
+    'brock-shell:number.range': { title: string | number; min: string | number; max: string | number };
     'brock-shell:menuBar.label': Record<never, never>;
     'brock-shell:search.button': { shortcut: string | number };
     'brock-shell:navigation.discard.message': Record<never, never>;

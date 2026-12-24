@@ -1,6 +1,8 @@
 /* @layer renderer-shell @kind logic */
+import { msg } from '@drizztdourden08/brock-core/i18n';
 import type { StartJob } from '@drizztdourden08/brock-core/jobs';
 import type { ProcessJobOutcome } from '@drizztdourden08/brock-core/types';
+import { controlSources } from '../app/control-sources';
 import { hostApi } from '../host/host-api';
 import { rendererJobs } from './renderer-jobs';
 import { useJobStore } from './useJobStore';
@@ -23,7 +25,7 @@ const jobs = {
     useJobStore.getState().remove(id);
   },
   runProcess: (id: string, args?: unknown): Promise<ProcessJobOutcome> =>
-    hostApi()?.runProcessJob(id, args) ?? Promise.resolve<ProcessJobOutcome>({ status: 'rejected', error: 'Not available on this host' }),
+    hostApi()?.runProcessJob(id, args) ?? Promise.resolve<ProcessJobOutcome>({ status: 'rejected', error: controlSources.get().text(msg('brock-shell:host.not-available')) }),
   get: (id: string) => useJobStore.getState().jobs[id] ?? null,
 };
 

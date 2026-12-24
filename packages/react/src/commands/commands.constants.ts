@@ -1,6 +1,7 @@
 /* @layer renderer-shell @kind constants */
 import { msg } from '@drizztdourden08/brock-core/i18n';
 import type { Text } from '@drizztdourden08/brock-core/i18n';
+import { TOOLBAR_GROUP } from '../toolbars/toolbar.constants';
 import type { CommandDef } from './command.type';
 
 const MOD = 'Mod';
@@ -67,6 +68,7 @@ const GROUP_TITLES: Readonly<Record<string, Text>> = {
   [GENERAL_GROUP]: msg('brock-settings:commands.group.general'),
   [SCREENS_GROUP]: msg('brock-settings:commands.group.screens'),
   [COMMANDS_GROUP]: msg('brock-settings:commands.group.commands'),
+  [TOOLBAR_GROUP]: msg('brock-shell:toolbar.group'),
 };
 
 const UNKNOWN_REASON = msg('brock-settings:commands.reason.unknown');

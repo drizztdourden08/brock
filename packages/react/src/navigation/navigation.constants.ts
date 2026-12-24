@@ -1,6 +1,5 @@
 /* @layer renderer-shell @kind constants */
-import { TESSERA_STRINGS } from '@drizztdourden08/tessera/primitives';
-import type { ConfirmActionOptions } from '../stores/dialog.type';
+import { msg } from '@drizztdourden08/brock-core/i18n';
 import type { NavigationSnapshot, ScreenParams } from './navigation.type';
 
 const NO_PARAMS: ScreenParams = {};
@@ -9,14 +8,8 @@ const EMPTY_NAVIGATION: NavigationSnapshot = { active: null, params: NO_PARAMS, 
 const HISTORY_LIMIT = 50;
 const PARAM_PREFIX = ':';
 
-const DISCARD_CHANGES: ConfirmActionOptions = {
-  title: TESSERA_STRINGS.common.unsavedTitle,
-  message: 'This page has changes that are not saved. Leave it and lose them?',
-  confirmLabel: TESSERA_STRINGS.common.discard,
-  cancelLabel: TESSERA_STRINGS.common.keepEditing,
-  variant: 'danger',
-};
+const DISCARD_MESSAGE = msg('brock-shell:navigation.discard.message');
 
-const UNSAVED_QUIT_MESSAGE = 'A page has changes that are not saved.';
+const UNSAVED_QUIT_MESSAGE = msg('brock-shell:navigation.unsaved-quit');
 
-export { DISCARD_CHANGES, EMPTY_NAVIGATION, HISTORY_LIMIT, NO_PARAMS, PARAM_PREFIX, ROUTE_SEPARATOR, UNSAVED_QUIT_MESSAGE };
+export { DISCARD_MESSAGE, EMPTY_NAVIGATION, HISTORY_LIMIT, NO_PARAMS, PARAM_PREFIX, ROUTE_SEPARATOR, UNSAVED_QUIT_MESSAGE };

@@ -1,6 +1,7 @@
 /* @layer renderer-shell @kind hook */
 import { useCallback } from 'react';
 import type { Profile } from '@drizztdourden08/brock-core';
+import { msg } from '@drizztdourden08/brock-core/i18n';
 import { dialogs } from './dialogs';
 import type { UseProfilesResult } from './profiles.type';
 import { removeProfile } from './remove-profile';
@@ -20,8 +21,8 @@ const useProfiles = (): UseProfilesResult => {
 
   const remove = useCallback((profile: Profile) => {
     dialogs.confirmDelete(
-      'Delete profile',
-      `Delete "${profile.name}" and everything saved in it? This cannot be undone.`,
+      msg('brock-shell:profiles.delete.title'),
+      msg('brock-shell:profiles.delete.message', { name: profile.name }),
       () => { void removeProfile(profile); },
     );
   }, []);

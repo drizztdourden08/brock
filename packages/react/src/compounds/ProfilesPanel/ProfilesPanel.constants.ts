@@ -1,12 +1,13 @@
 /* @layer renderer-shell @kind constants */
+import { msg } from '@drizztdourden08/brock-core/i18n';
 import type { ItemListRowParts } from '@drizztdourden08/tessera/composites';
 import type { ProfilesPanelItem } from './ProfilesPanel.type';
 
 const PROFILES_PANEL_TEXT = {
-  list: 'Profiles',
-  newProfile: 'New profile',
-  placeholder: 'Profile name',
-  empty: 'No profiles yet.',
+  list: msg('brock-shell:profiles.list'),
+  newProfile: msg('brock-shell:profiles.new'),
+  placeholder: msg('brock-shell:profiles.name.placeholder'),
+  empty: msg('brock-shell:profiles.empty'),
 } as const;
 
 const PROFILE_ROW = {

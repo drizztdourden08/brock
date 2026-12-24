@@ -1,5 +1,7 @@
 /* @layer renderer-shell @kind logic */
 import type { DocumentDropResult } from '@drizztdourden08/brock-core';
+import { msg } from '@drizztdourden08/brock-core/i18n';
+import { controlSources } from '../app/control-sources';
 import { hostApi } from '../host/host-api';
 import { getPlatform } from '../platform/get-platform';
 import type { DroppedFile, DroppedFiles, RejectedFile } from './dnd.type';
@@ -39,7 +41,7 @@ const resolveDroppedFiles = async (list: readonly File[]): Promise<DroppedFiles>
     next += 1;
     if (answer === undefined) files.push(plain(file));
     else if (answer.granted && answer.kind !== null) files.push({ file, name: file.name, path: answer.path, kind: answer.kind });
-    else rejected.push({ name: file.name, reason: answer.reason ?? 'The path was refused' });
+    else rejected.push({ name: file.name, reason: answer.reason ?? controlSources.get().text(msg('brock-shell:drop.refused')) });
   });
   return { files, rejected };
 };

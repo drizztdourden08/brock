@@ -2,6 +2,7 @@
 import type { DocumentsPort } from '@drizztdourden08/brock-core';
 import { requireHostApi } from '../../host/require-host-api';
 import { activeProfileId } from './active-profile-id';
+import { controlSources } from '../../app/control-sources';
 import { NO_PROFILE } from './electron-documents.constants';
 import { toArrayBuffer } from './to-array-buffer';
 import { watchFolder } from './watch-folder';
@@ -14,7 +15,7 @@ const createElectronDocuments = (): DocumentsPort => {
   };
   const needProfile = <T>(call: (profileId: string) => Promise<T>): Promise<T> => {
     const profileId = activeProfileId();
-    return profileId === null ? Promise.reject(new Error(NO_PROFILE)) : call(profileId);
+    return profileId === null ? Promise.reject(new Error(controlSources.get().text(NO_PROFILE))) : call(profileId);
   };
   return {
     open: ((opts) => api.documentOpen(opts, activeProfileId() ?? undefined)) as DocumentsPort['open'],

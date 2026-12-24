@@ -1,6 +1,8 @@
 /* @layer renderer-shell @kind constants */
-const NOT_SUPPORTED = 'Not a supported file type';
+import { msg } from '@drizztdourden08/brock-core/i18n';
 
-const NOT_VETTED = 'The path could not be checked';
+const NOT_SUPPORTED = msg('brock-shell:drop.not-supported');
+
+const NOT_VETTED = msg('brock-shell:drop.not-checked');
 
 export { NOT_SUPPORTED, NOT_VETTED };

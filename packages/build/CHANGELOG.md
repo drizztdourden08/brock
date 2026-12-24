@@ -1,5 +1,18 @@
 # @drizztdourden08/brock-build
 
+## 0.127.0
+
+### Patch Changes
+
+- 5bcb98f: `brock i18n check` now checks the `tessera` namespace of an app against the installed Tessera. It fails on a key that names a group or string Tessera does not have, and on a placeholder Tessera does not fill for that string. The message names the file, the key and the expected names.
+- fd5cb78: The widgets, performance, kits and widget-windows review steps now run with Developer Tools on and read the menu as it is at that moment, so they pass on a fresh profile. The site Vite config now adds the node polyfill shim aliases, like the app and web configs.
+- 2cfe5b5: The CI review step gets `GITHUB_TOKEN`, so an app that calls the GitHub API during the headless review is not held to the anonymous rate limit. Run `brock sync` to write the new workflow.
+- 8b852fe: Screens may now list `{ key }` keywords, written as `msg('ns:key')`, in `meta.keywords`, `searchRows`, `searchEntries` and settings rows, and search matches them in the current language. Brock's own search keywords for storage, tours and the bug report are now translated messages.
+  - @drizztdourden08/brock-core@0.127.0
+  - @drizztdourden08/brock-lint-config@0.127.0
+  - @drizztdourden08/brock-thread@0.127.0
+  - @drizztdourden08/build-cache@0.127.0
+
 ## 0.126.0
 
 ### Patch Changes

@@ -1,5 +1,22 @@
 # @drizztdourden08/brock-mcp
 
+## 0.127.0
+
+### Minor Changes
+
+- 8d10a6b: An app tool can set `timeoutMs` to run longer than the default limit, from 1 s to 10 minutes. The main process, the window and the helper all honour it, and `call.signal` aborts when the limit passes.
+
+### Patch Changes
+
+- Updated dependencies [5e95406]
+- Updated dependencies [6ec1295]
+- Updated dependencies [5a07531]
+- Updated dependencies [fd5cb78]
+- Updated dependencies [8b852fe]
+  - @drizztdourden08/brock-react@0.127.0
+  - @drizztdourden08/brock-electron@0.127.0
+  - @drizztdourden08/brock-core@0.127.0
+
 ## 0.126.0
 
 ### Patch Changes

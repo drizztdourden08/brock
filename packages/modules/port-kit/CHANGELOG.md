@@ -1,5 +1,18 @@
 # @drizztdourden08/brock-port-kit
 
+## 0.127.0
+
+### Patch Changes
+
+- Updated dependencies [5e95406]
+- Updated dependencies [6ec1295]
+- Updated dependencies [5a07531]
+- Updated dependencies [fd5cb78]
+- Updated dependencies [8b852fe]
+  - @drizztdourden08/brock-react@0.127.0
+  - @drizztdourden08/brock-electron@0.127.0
+  - @drizztdourden08/brock-core@0.127.0
+
 ## 0.126.0
 
 ### Patch Changes

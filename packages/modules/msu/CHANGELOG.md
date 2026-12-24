@@ -1,5 +1,20 @@
 # @drizztdourden08/brock-msu
 
+## 0.127.0
+
+### Patch Changes
+
+- 2d4362d: The studio, music debugger, audition player and optimize dialog now follow the app language. New message keys in the msu namespace use the prefixes audition, debugger, preview, studio, sounds, file, files, summary, optimize, pack, toolbar, layer, interval, effects and store. The slot titles and the sound filter placeholder of a studio game now accept a message and a string.
+- Updated dependencies [5e95406]
+- Updated dependencies [6ec1295]
+- Updated dependencies [5a07531]
+- Updated dependencies [fd5cb78]
+- Updated dependencies [8b852fe]
+  - @drizztdourden08/brock-react@0.127.0
+  - @drizztdourden08/brock-electron@0.127.0
+  - @drizztdourden08/brock-tools@0.127.0
+  - @drizztdourden08/brock-core@0.127.0
+
 ## 0.126.0
 
 ### Minor Changes

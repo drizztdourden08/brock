@@ -2,8 +2,11 @@
 import { useCallback } from 'react';
 import { Box, Text, Button } from '@drizztdourden08/tessera/primitives';
 import type { ButtonMappingActionsProps } from './ButtonMapping.type';
+import { msg } from '@drizztdourden08/brock-core/i18n';
+import { useText } from '@drizztdourden08/brock-react';
 
 const ButtonMappingActions = (props: ButtonMappingActionsProps) => {
+  const text = useText();
   const {
     activeIndex, inputPhaseActive, autoAdvance, onStartButtons, onSkip, onGoBack, setAutoAdvanceWrapped, setInputPhaseActiveWrapped,
   } = props;
@@ -14,7 +17,7 @@ const ButtonMappingActions = (props: ButtonMappingActionsProps) => {
     return (
       <Box className="hid-cal__prereq-actions">
         <Button variant="primary" size="sm" onClick={onStartButtons}>
-          Auto-Advance All
+          {text(msg('input:tester.hid.autoAdvanceAll'))}
         </Button>
       </Box>
     );
@@ -23,10 +26,10 @@ const ButtonMappingActions = (props: ButtonMappingActionsProps) => {
   if (autoAdvance) {
     return (
       <Box className="hid-cal__prereq-actions">
-        <Button variant="tertiary" size="sm" onClick={onGoBack} disabled={activeIndex <= 0}>Back</Button>
-        <Button variant="tertiary" size="sm" onClick={onSkip}>Skip</Button>
-        <Button variant="tertiary" size="sm" onClick={stopAuto}>Stop Auto</Button>
-        <Button variant="tertiary" size="sm" onClick={pauseInput}>Pause</Button>
+        <Button variant="tertiary" size="sm" onClick={onGoBack} disabled={activeIndex <= 0}>{text(msg('input:tester.common.back'))}</Button>
+        <Button variant="tertiary" size="sm" onClick={onSkip}>{text(msg('input:tester.common.skip'))}</Button>
+        <Button variant="tertiary" size="sm" onClick={stopAuto}>{text(msg('input:tester.hid.stopAuto'))}</Button>
+        <Button variant="tertiary" size="sm" onClick={pauseInput}>{text(msg('input:tester.hid.pause'))}</Button>
       </Box>
     );
   }
@@ -34,9 +37,9 @@ const ButtonMappingActions = (props: ButtonMappingActionsProps) => {
   return (
     <Box className="hid-cal__prereq-actions">
       <Text className="hid-cal__manual-hint">
-        Click a button above to detect, or click a byte in the grid to assign manually.
+        {text(msg('input:tester.hid.manualHint'))}
       </Text>
-      <Button variant="tertiary" size="sm" onClick={pauseInput}>Deselect</Button>
+      <Button variant="tertiary" size="sm" onClick={pauseInput}>{text(msg('input:tester.hid.deselect'))}</Button>
     </Box>
   );
 };

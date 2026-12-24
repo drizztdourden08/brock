@@ -3,8 +3,11 @@ import { useCallback } from 'react';
 import { Box, Text, Icon, IconButton } from '@drizztdourden08/tessera/primitives';
 import { InputStatusIcon } from './InputStatusIcon';
 import type { ButtonMappingItemProps } from './ButtonMapping.type';
+import { msg } from '@drizztdourden08/brock-core/i18n';
+import { useText } from '@drizztdourden08/brock-react';
 
 const ButtonMappingItem = (props: ButtonMappingItemProps) => {
+  const text = useText();
   const { item, index, isActive, onClickItem, onClearItem } = props;
   const canClear = item.status === 'captured' || item.status === 'skipped';
   const select = useCallback(() => onClickItem(index), [onClickItem, index]);
@@ -17,7 +20,7 @@ const ButtonMappingItem = (props: ButtonMappingItemProps) => {
       <Text className="hid-cal__input-name" onClick={select}>{item.label}{item.kind === 'axis' && <> <Icon name="joystick" /></>}</Text>
       {item.result && <Text className="hid-cal__input-result">{item.result}</Text>}
       {canClear && (
-        <IconButton variant="ghost" tone="danger" size="xs" className="hid-cal__input-clear" label={`Clear ${item.label}`} onClick={clear}>
+        <IconButton variant="ghost" tone="danger" size="xs" className="hid-cal__input-clear" label={text(msg('input:tester.positional.clear', { label: item.label }))} onClick={clear}>
           <Icon name="x" />
         </IconButton>
       )}

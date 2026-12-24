@@ -7,15 +7,18 @@ import type { TriggerCalibrationWizardProps } from './trigger-calibration.type';
 import { TriggerRestStep } from './sub-components/TriggerRestStep';
 import { TriggerMaxStep } from './sub-components/TriggerMaxStep';
 import { TriggerReviewStep } from './sub-components/TriggerReviewStep';
+import { msg } from '@drizztdourden08/brock-core/i18n';
+import { useText } from '@drizztdourden08/brock-react';
 import './TriggerCalibrationWizard.css';
 
 const TriggerCalibrationWizard = (props: TriggerCalibrationWizardProps) => {
+  const text = useText();
   const { axisIndex, label, onComplete, onCancel, existingCalibration, deviceKey } = props;
   const cal = useTriggerCalibration({ axisIndex, deviceKey, existingCalibration });
 
   return (
     <Box className="hid-cal trigger-cal">
-      <CalibrationHeader title={`${label} Calibration`} onCancel={onCancel} />
+      <CalibrationHeader title={text(msg('input:tester.cal.title', { label }))} onCancel={onCancel} />
       <CalibrationStepIndicator steps={TRIGGER_STEPS} current={cal.step} />
       {cal.step === 'rest' && <TriggerRestStep cal={cal} label={label} axisIndex={axisIndex} />}
       {cal.step === 'max' && <TriggerMaxStep cal={cal} label={label} />}

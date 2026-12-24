@@ -14,6 +14,9 @@ import { PositionalCaptureStep } from '../src/views/InputTester/sub-components/d
 import { SummaryStep } from '../src/views/InputTester/sub-components/diagnostics-wizard/sub-components/SummaryStep';
 import { usePositionalOneByOne } from '../src/views/InputTester/sub-components/diagnostics-wizard/positional-capture/usePositionalOneByOne';
 import type { SdlButtonName } from '../src/pad/sdl-button-name.type';
+import { createI18n } from '@drizztdourden08/brock-core/i18n';
+import { I18nProvider } from '@drizztdourden08/brock-react';
+import { inputLayer } from '../src/renderer/input-layer';
 
 const DEVICE_KEY = '045e:02ff';
 const BUTTON_COUNT = 21;
@@ -105,6 +108,8 @@ describe('K2 the positional capture step', { tags: ['critical'] }, () => {
   });
 });
 
+const i18n = createI18n({ base: 'en', layers: [inputLayer] });
+
 const handle: { toSummary: (() => void) | null; refreshDevice: (() => void) | null } = { toSummary: null, refreshDevice: null };
 
 const Host = () => {
@@ -140,7 +145,7 @@ describe('K2 the positional capture result on the summary step', { tags: ['criti
     container = document.createElement('div');
     document.body.appendChild(container);
     root = createRoot(container);
-    act(() => { root?.render(createElement(Host)); });
+    act(() => { root?.render(createElement(I18nProvider, { i18n, document: false, children: createElement(Host) })); });
   });
 
   afterEach(() => {

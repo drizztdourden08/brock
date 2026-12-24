@@ -1,6 +1,7 @@
 /* @layer renderer-shell @kind constants */
 import type { CalibrationStepDef } from '../calibration-parts';
 import type { Step, StickCalibration, StickQuad, StickRangeBounds } from './stick-calibration.type';
+import { msg } from '@drizztdourden08/brock-core/i18n';
 
 const CENTER_SAMPLE_FRAMES = 60;
 const DEFAULT_INNER_DEADZONE = 0.10;
@@ -13,9 +14,9 @@ const STICK_CIRCLE_LARGE_SIZE = 120;
 const STICK_CIRCLE_INSET = 12;
 
 const STICK_STEPS: readonly CalibrationStepDef<Step>[] = [
-  { key: 'center', label: 'Center' },
-  { key: 'range', label: 'Range' },
-  { key: 'review', label: 'Review' },
+  { key: 'center', label: msg('input:tester.stick.center') },
+  { key: 'range', label: msg('input:tester.stick.range') },
+  { key: 'review', label: msg('input:tester.common.review') },
 ];
 
 const STICK_CENTERED: StickQuad = { lx: STICK_RAW_CENTER, ly: STICK_RAW_CENTER, rx: STICK_RAW_CENTER, ry: STICK_RAW_CENTER };
@@ -30,8 +31,12 @@ const DEFAULT_STICK: StickCalibration = {
   innerDeadzone: DEFAULT_INNER_DEADZONE, outerDeadzone: DEFAULT_OUTER_DEADZONE,
 };
 
+const LEAVE_TEXT = { left: msg('input:tester.stick.leaveLeft'), right: msg('input:tester.stick.leaveRight'), both: msg('input:tester.stick.leaveBoth') } as const;
+const SLOW_TEXT = { left: msg('input:tester.stick.slowLeft'), right: msg('input:tester.stick.slowRight'), both: msg('input:tester.stick.slowBoth') } as const;
+const ROTATE_TEXT = { left: msg('input:tester.stick.rotateLeft'), right: msg('input:tester.stick.rotateRight'), both: msg('input:tester.stick.rotateBoth') } as const;
+
 export {
   CENTER_SAMPLE_FRAMES, DEFAULT_INNER_DEADZONE, DEFAULT_OUTER_DEADZONE, DEFAULT_STICK, MIN_STICK_RANGE,
   STICK_CENTERED, STICK_CIRCLE_INSET, STICK_CIRCLE_LARGE_SIZE, STICK_CIRCLE_SIZE, STICK_RANGE_EMPTY, STICK_RAW_CENTER,
-  STICK_STEPS,
+  LEAVE_TEXT, ROTATE_TEXT, SLOW_TEXT, STICK_STEPS,
 };

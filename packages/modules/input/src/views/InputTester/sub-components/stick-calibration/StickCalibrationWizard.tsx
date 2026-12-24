@@ -7,12 +7,16 @@ import { useStickCalibration } from './behavior/useStickCalibration';
 import { StickCenterStep } from './sub-components/StickCenterStep';
 import { StickRangeStep } from './sub-components/StickRangeStep';
 import { StickReviewStep } from './sub-components/StickReviewStep';
+import { msg } from '@drizztdourden08/brock-core/i18n';
+import { useText } from '@drizztdourden08/brock-react';
 import './StickCalibrationWizard.css';
 
 const StickCalibrationWizard = (props: StickCalibrationWizardProps) => {
+  const text = useText();
   const { onComplete, onCancel, existingCalibration, target, deviceKey } = props;
   const cal = useStickCalibration({ existingCalibration, target, deviceKey });
-  const title = target ? `${target === 'left' ? 'Left' : 'Right'} Stick Calibration` : 'Stick Calibration';
+  const sideTitle = target === 'left' ? msg('input:tester.stick.leftTitle') : msg('input:tester.stick.rightTitle');
+  const title = text(target ? sideTitle : msg('input:tester.stick.title'));
 
   return (
     <Box className="hid-cal stick-cal">

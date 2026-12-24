@@ -1,38 +1,40 @@
 /* @layer renderer-shell @kind constants */
-import type { FinishLook, WizardStep, WizardStepInfo } from './diagnostics-wizard.type';
+import type { WizardStep, WizardStepInfo } from './diagnostics-wizard.type';
+import { msg } from '@drizztdourden08/brock-core/i18n';
+import type { Text } from '@drizztdourden08/brock-core/i18n';
 
 const ALL_STEPS: readonly WizardStepInfo[] = [
-  { step: 'intro', label: 'Intro' },
-  { step: 'choose-controller', label: 'Choose a controller' },
-  { step: 'byte-capture', label: 'Byte capture' },
-  { step: 'positional-capture', label: 'Positional capture' },
-  { step: 'summary', label: 'Summary' },
+  { step: 'intro', label: msg('input:tester.wizard.stepIntro') },
+  { step: 'choose-controller', label: msg('input:tester.wizard.stepChoose') },
+  { step: 'byte-capture', label: msg('input:tester.wizard.stepByte') },
+  { step: 'positional-capture', label: msg('input:tester.wizard.stepPositional') },
+  { step: 'summary', label: msg('input:tester.wizard.stepSummary') },
 ];
 
-const COPY_LABELS = { idle: 'Copy JSON', ok: 'Copied', error: 'Failed' };
-const SAVE_LABELS = { idle: 'Write to disk', ok: 'Saved', error: 'Failed' };
+const COPY_LABELS = { idle: msg('input:tester.common.copyJson'), ok: msg('input:tester.common.copied'), error: msg('input:tester.common.failed') };
+const SAVE_LABELS = { idle: msg('input:tester.wizard.writeDisk'), ok: msg('input:tester.common.saved'), error: msg('input:tester.common.failed') };
 
 const PROBLEMS = {
-  releasing: 'Waiting for your controllers to be released.',
-  releaseFailed: 'The controllers could not be released.',
-  missingPad: 'That controller was not found.',
-  pickPad: 'Pick a controller to continue.',
-  needCapture: 'Capture at least one input to continue.',
-  restoring: 'Waiting for the controllers to come back.',
+  releasing: msg('input:tester.wizard.releasing'),
+  releaseFailed: msg('input:tester.wizard.releaseFailed'),
+  missingPad: msg('input:tester.wizard.missingPad'),
+  pickPad: msg('input:tester.wizard.pickPad'),
+  needCapture: msg('input:tester.wizard.needCapture'),
+  restoring: msg('input:tester.wizard.restoring'),
 };
 
-const BUSY_HINTS: Partial<Record<WizardStep, string>> = {
-  'choose-controller': 'Reading the layout of the controller...',
-  intro: 'Reading the layout of the controller...',
-  'positional-capture': 'Bringing the controllers back...',
+const BUSY_HINTS: Partial<Record<WizardStep, Text>> = {
+  'choose-controller': msg('input:tester.wizard.readingLayout'),
+  intro: msg('input:tester.wizard.readingLayout'),
+  'positional-capture': msg('input:tester.wizard.bringingBack'),
 };
 
-const DEFAULT_FINISH: FinishLook = { label: 'Close', icon: 'check' };
+const DEFAULT_FINISH = { label: msg('input:tester.common.close'), icon: 'check' } as const;
 
 const NO_ERRORS: Readonly<Record<string, string>> = {};
 
-const RESTART_LABEL = 'Restart on another controller';
-const RESTART_SAME_LABEL = 'Run again';
+const RESTART_LABEL = msg('input:tester.wizard.restartOther');
+const RESTART_SAME_LABEL = msg('input:tester.wizard.runAgain');
 
 const LAYOUT_POLL_MS = 120;
 const CLAIM_TIMEOUT_MS = 4000;

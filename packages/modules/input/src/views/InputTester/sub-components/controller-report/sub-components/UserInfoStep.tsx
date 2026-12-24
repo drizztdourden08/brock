@@ -4,8 +4,11 @@ import type { ChangeEvent } from 'react';
 import { Field, Text, TextInput, Textarea } from '@drizztdourden08/tessera/primitives';
 import type { UserInfoStepProps } from '../controller-report-form.type';
 import { ReportingAsLine } from './ReportingAsLine';
+import { msg } from '@drizztdourden08/brock-core/i18n';
+import { useText } from '@drizztdourden08/brock-react';
 
 const UserInfoStep = (props: UserInfoStepProps) => {
+  const text = useText();
   const { identity, email, setEmail, emailTouched, emailValid, name, setName, additionalInfo, setAdditionalInfo, debugText } = props;
   const handleEmail = useCallback((e: ChangeEvent<HTMLInputElement>) => setEmail(e.target.value), [setEmail]);
   const handleName = useCallback((e: ChangeEvent<HTMLInputElement>) => setName(e.target.value), [setName]);
@@ -20,24 +23,24 @@ const UserInfoStep = (props: UserInfoStepProps) => {
         <ReportingAsLine displayName={identity.displayName} githubHandle={identity.githubHandle} />
       ) : (
         <>
-          <Field label="Email" required error={emailTouched && !emailValid ? 'Enter a valid email' : undefined}>
-            <TextInput type="email" placeholder="you@example.com" value={email} onChange={handleEmail} />
+          <Field label={text(msg('input:tester.report.email'))} required error={emailTouched && !emailValid ? text(msg('input:tester.report.invalidEmail')) : undefined}>
+            <TextInput type="email" placeholder={text(msg('input:tester.report.emailPlaceholder'))} value={email} onChange={handleEmail} />
           </Field>
 
-          <Field label="Name" hint="Optional">
-            <TextInput placeholder="How should we credit the report?" value={name} onChange={handleName} />
+          <Field label={text(msg('input:tester.report.name'))} hint={text(msg('input:tester.report.optional'))}>
+            <TextInput placeholder={text(msg('input:tester.report.namePlaceholder'))} value={name} onChange={handleName} />
           </Field>
         </>
       )}
 
-      <Field label="Additional info" hint="What happened? Which buttons or sticks are affected?">
+      <Field label={text(msg('input:tester.report.additional'))} hint={text(msg('input:tester.report.additionalHint'))}>
         <Textarea rows={4} value={additionalInfo} onChange={handleInfo} />
       </Field>
 
       <Text as="p" className="controller-report__hint">
-        The same app/OS/hardware debug info attached to normal bug reports is included automatically.
+        {text(msg('input:tester.report.autoIncluded'))}
       </Text>
-      <Text as="pre" className="controller-report__section-text">{debugText ?? 'Collecting...'}</Text>
+      <Text as="pre" className="controller-report__section-text">{debugText ?? text(msg('input:tester.common.collecting'))}</Text>
     </>
   );
 };

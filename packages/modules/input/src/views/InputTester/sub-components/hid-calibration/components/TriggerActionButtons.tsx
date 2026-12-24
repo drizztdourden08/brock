@@ -4,8 +4,11 @@ import { PickingButtons } from './PickingButtons';
 import { StartPickSkipButtons } from './StartPickSkipButtons';
 import { StopButton } from './StopButton';
 import type { TriggerCardActionsProps } from './TriggerCards.type';
+import { msg } from '@drizztdourden08/brock-core/i18n';
+import { useText } from '@drizztdourden08/brock-react';
 
 const TriggerActionButtons = (props: TriggerCardActionsProps) => {
+  const text = useText();
   const {
     state, triggerPickedByte, idleRecording, hasIdleResult, onConfirmTriggerPick, onCancelTriggerPick, onStopTrigger,
     onRedo, onStart, onPick, onSkip, onRecordIdle,
@@ -15,7 +18,7 @@ const TriggerActionButtons = (props: TriggerCardActionsProps) => {
   if (isPicking) {
     return (
       <PickingButtons onConfirm={onConfirmTriggerPick} onCancel={onCancelTriggerPick} confirmDisabled={triggerPickedByte === null}>
-        Confirm
+        {text(msg('input:tester.common.confirm'))}
       </PickingButtons>
     );
   }
@@ -25,14 +28,14 @@ const TriggerActionButtons = (props: TriggerCardActionsProps) => {
   if (isDone) {
     return (
       <>
-        <Button variant="tertiary" size="sm" onClick={onRedo} disabled={otherBusy}>Redo</Button>
+        <Button variant="tertiary" size="sm" onClick={onRedo} disabled={otherBusy}>{text(msg('input:tester.common.redo'))}</Button>
         <Button
           variant="tertiary"
           size="sm"
           disabled={idleRecording !== null}
           className={hasIdleResult ? 'input-cal__btn--done' : ''}
           onClick={onRecordIdle}>
-          {idleRecording === item.label ? 'Recording...' : <>{hasIdleResult && <Icon name="check" />} Idle</>}
+          {idleRecording === item.label ? text(msg('input:tester.hid.recording')) : <>{hasIdleResult && <Icon name="check" />} {text(msg('input:tester.hid.idle'))}</>}
         </Button>
       </>
     );

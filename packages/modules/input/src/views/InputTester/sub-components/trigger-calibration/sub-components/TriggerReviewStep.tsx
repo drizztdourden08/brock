@@ -4,8 +4,11 @@ import { Box, Text } from '@drizztdourden08/tessera/primitives';
 import { DeadzoneSlider, ReviewActions } from '../../calibration-parts';
 import type { TriggerReviewStepProps } from '../trigger-calibration.type';
 import { TriggerBar } from './TriggerBar';
+import { msg } from '@drizztdourden08/brock-core/i18n';
+import { useText } from '@drizztdourden08/brock-react';
 
 const TriggerReviewStep = ({ cal, onComplete }: TriggerReviewStepProps) => {
+  const text = useText();
   const { baseValue, maxValue, deadzone, setDeadzone, setStep, resetRest } = cal;
   const handleSave = useCallback(
     () => onComplete({ base: baseValue, max: maxValue, deadzone }),
@@ -17,16 +20,16 @@ const TriggerReviewStep = ({ cal, onComplete }: TriggerReviewStepProps) => {
   return (
     <Box>
       <Text as="p" className="cal-wizard__para">
-        <Text as="strong">Check the trigger: 0 at rest, 1 fully pressed.</Text>
+        <Text as="strong">{text(msg('input:tester.trigger.check'))}</Text>
       </Text>
 
       <Box className="trigger-cal__dz-box">
-        <DeadzoneSlider title="Deadzone" value={deadzone} min={0} max={20} note="Eliminates noise near rest position" onChange={setDeadzone} />
+        <DeadzoneSlider title={text(msg('input:tester.trigger.deadzone'))} value={deadzone} min={0} max={20} note={text(msg('input:tester.trigger.deadzoneNote'))} onChange={setDeadzone} />
       </Box>
 
       <Box className="trigger-cal__bar-pair">
-        <TriggerBar value={cal.rawValue} label="Raw" step={cal.step} deadzone={deadzone} />
-        <TriggerBar value={cal.calibratedValue()} label="Calibrated" step={cal.step} deadzone={deadzone} />
+        <TriggerBar value={cal.rawValue} label={text(msg('input:tester.trigger.raw'))} step={cal.step} deadzone={deadzone} />
+        <TriggerBar value={cal.calibratedValue()} label={text(msg('input:tester.trigger.calibrated'))} step={cal.step} deadzone={deadzone} />
       </Box>
 
       <ReviewActions onSave={handleSave} onBack={goMax} onStartOver={startOver} />

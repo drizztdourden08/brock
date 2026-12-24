@@ -11,10 +11,13 @@ import { WizardByteSection } from './hid-calibration/components/WizardByteSectio
 import { WizardMappingSection } from './hid-calibration/components/WizardMappingSection';
 import { WizardPrereqSection } from './hid-calibration/components/WizardPrereqSection';
 import type { HidCalibrationWizardProps, HidWizardHandle } from './HidCalibrationWizard.type';
+import { msg } from '@drizztdourden08/brock-core/i18n';
+import { useText } from '@drizztdourden08/brock-react';
 import '../theme/hid-calibration.css';
 import './HidCalibrationWizard.css';
 
 const HidCalibrationWizard = forwardRef<HidWizardHandle, HidCalibrationWizardProps>((props, ref) => {
+  const text = useText();
   const { onComplete, onCancel, deviceKey, hideOwnActions = false, onCapturedCountChange, initialProfile, capturedEntry, initialProfileId, initialHasGyro } = props;
   const wiz = useHidCalibration({ onComplete, onCancel, deviceKey, initialProfile, capturedEntry, initialProfileId, initialHasGyro });
   const [copyStatus, flashCopy] = useFlashStatus();
@@ -39,7 +42,7 @@ const HidCalibrationWizard = forwardRef<HidWizardHandle, HidCalibrationWizardPro
     <Box className="hid-cal">
       {!hideOwnActions && (
         <Box className="hid-cal__header">
-          <Text as="h3" className="hid-cal__title">Byte capture for {wiz.profile?.name ?? 'Controller'}</Text>
+          <Text as="h3" className="hid-cal__title">{text(msg('input:tester.hid.title', { name: wiz.profile?.name ?? text(msg('input:tester.hid.controller')) }))}</Text>
           <WizardHeaderActions
             copyStatus={copyStatus}
             saveStatus={saveStatus}

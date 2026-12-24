@@ -1,5 +1,7 @@
 /* @layer renderer-shell @kind constants */
 import type { ByteColorKey, ByteStatus } from './hid-calibration.type';
+import { msg } from '@drizztdourden08/brock-core/i18n';
+import type { Text } from '@drizztdourden08/brock-core/i18n';
 
 const STICK_IDS = new Set(['leftX', 'leftY', 'rightX', 'rightY']);
 const TRIGGER_IDS = new Set(['leftTrigger', 'rightTrigger']);
@@ -10,11 +12,11 @@ const STICK_RANGE_THRESHOLD = 60;
 const STICK_STABLE_FRAMES = 8;
 const CONFIRM_FRAMES = 5;
 
-const AXIS_LABELS: Record<string, { pos: string; neg: string }> = {
-  leftX:  { pos: 'Push LEFT stick fully RIGHT',  neg: 'Push LEFT stick fully LEFT' },
-  leftY:  { pos: 'Push LEFT stick fully DOWN',   neg: 'Push LEFT stick fully UP' },
-  rightX: { pos: 'Push RIGHT stick fully RIGHT', neg: 'Push RIGHT stick fully LEFT' },
-  rightY: { pos: 'Push RIGHT stick fully DOWN',  neg: 'Push RIGHT stick fully UP' },
+const AXIS_LABELS: Record<string, { pos: Text; neg: Text }> = {
+  leftX:  { pos: msg('input:tester.hid.leftXPos'),  neg: msg('input:tester.hid.leftXNeg') },
+  leftY:  { pos: msg('input:tester.hid.leftYPos'),   neg: msg('input:tester.hid.leftYNeg') },
+  rightX: { pos: msg('input:tester.hid.rightXPos'), neg: msg('input:tester.hid.rightXNeg') },
+  rightY: { pos: msg('input:tester.hid.rightYPos'),  neg: msg('input:tester.hid.rightYNeg') },
 };
 
 const TRIGGER_RANGE_THRESHOLD = 40;

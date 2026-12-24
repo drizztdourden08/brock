@@ -1,5 +1,6 @@
 /* @layer renderer-shell @kind types */
 import type { InputItem, StickSide } from '../hid-calibration.type';
+import type { Text } from '@drizztdourden08/brock-core/i18n';
 
 interface StickCardsProps {
   items: InputItem[];
@@ -23,7 +24,7 @@ interface StickCardProps extends StickCardsProps {
 }
 
 interface StickCardState {
-  label: string;
+  label: Text;
   xItem: InputItem | undefined;
   yItem: InputItem | undefined;
   needsIdle: boolean;

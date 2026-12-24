@@ -3,11 +3,10 @@ import { useCallback, useRef, useState } from 'react';
 import type { HidWizardHandle } from '../../HidCalibrationWizard.type';
 import { useSummaryExport } from '../../diagnostics-wizard/behavior/useSummaryExport';
 import { useFlashStatus } from '../../hid-calibration/hooks/useFlashStatus';
-import { DEFAULT_RECORD_LINK_LABEL } from '../controller-report.constants';
 import type { UseReportDialogControlsParams } from '../report-dialog-controls.type';
 
 const useReportDialogControls = (params: UseReportDialogControlsParams) => {
-  const { form, onClose, recordLinkLabel = DEFAULT_RECORD_LINK_LABEL } = params;
+  const { form, onClose, recordLinkLabel } = params;
   const wizardRef = useRef<HidWizardHandle>(null);
   const [capturedCount, setCapturedCount] = useState(0);
   const { handleCopyJson } = useSummaryExport(form.wizard.byteCapture, form.wizard.positionalRecords);

@@ -1,6 +1,7 @@
 /* @layer renderer-shell @kind component */
 import { ItemList } from '@drizztdourden08/tessera/composites';
 import { Box, Callout, SectionHeader } from '@drizztdourden08/tessera/primitives';
+import { useText } from '../../i18n';
 import { useProfilesPanel } from './behavior/useProfilesPanel';
 import { ProfilesPanelCreate } from './sub-components/ProfilesPanelCreate';
 import { PROFILE_ROW, PROFILES_PANEL_TEXT } from './ProfilesPanel.constants';
@@ -9,9 +10,10 @@ import './ProfilesPanel.css';
 
 const ProfilesPanel = (props: ProfilesPanelProps) => {
   const {
-    title, profiles, selectedId = null, onSelect, onCreate, onRename, onDelete, createOpen = false, extraFields, canSubmit, placeholder = PROFILES_PANEL_TEXT.placeholder,
-    newLabel = PROFILES_PANEL_TEXT.newProfile, className = '',
+    title, profiles, selectedId = null, onSelect, onCreate, onRename, onDelete, createOpen = false, extraFields, canSubmit, placeholder,
+    newLabel, className = '',
   } = props;
+  const text = useText();
   const panel = useProfilesPanel(props);
   const create = onCreate && ((close: () => void) => (
     <ProfilesPanelCreate
@@ -20,7 +22,7 @@ const ProfilesPanel = (props: ProfilesPanelProps) => {
       error={panel.createError}
       extraFields={extraFields}
       canSubmit={canSubmit}
-      placeholder={placeholder}
+      placeholder={placeholder ?? text(PROFILES_PANEL_TEXT.placeholder)}
       onSubmit={panel.submitCreate}
     />
   ));
@@ -30,7 +32,7 @@ const ProfilesPanel = (props: ProfilesPanelProps) => {
       <SectionHeader title={title} />
       {panel.renameError && <Box role="alert"><Callout tone="danger">{panel.renameError}</Callout></Box>}
       <ItemList<ProfilesPanelItem>
-        title={PROFILES_PANEL_TEXT.list}
+        title={text(PROFILES_PANEL_TEXT.list)}
         items={profiles}
         getId={PROFILE_ROW.getId}
         getName={PROFILE_ROW.getName}
@@ -41,10 +43,10 @@ const ProfilesPanel = (props: ProfilesPanelProps) => {
         create={create}
         createOpen={panel.createShown}
         onCreateOpenChange={panel.openChange}
-        createLabel={newLabel}
+        createLabel={newLabel ?? text(PROFILES_PANEL_TEXT.newProfile)}
         onRename={onRename && panel.submitRename}
         onDelete={onDelete}
-        empty={PROFILES_PANEL_TEXT.empty}
+        empty={text(PROFILES_PANEL_TEXT.empty)}
       />
     </Box>
   );

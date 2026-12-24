@@ -1,4 +1,6 @@
 /* @layer renderer-shell @kind constants */
-const RELEASE_NOTES_TITLE = 'Release notes';
+import { msg } from '@drizztdourden08/brock-core/i18n';
+
+const RELEASE_NOTES_TITLE = msg('brock-shell:releaseNotes.title');
 
 export { RELEASE_NOTES_TITLE };

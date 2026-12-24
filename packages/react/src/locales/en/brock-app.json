@@ -195,5 +195,13 @@
   "perf.process.labelWindow": "{name} {pid} ({window} window)",
   "perf.process.value": "{cpu}% CPU, {memory}",
   "perf.window.label": "Widget window {id}",
-  "perf.window.value": "{visible, select, true {shown} other {hidden}}, {sync, select, true {synced} other {independent}}, {others, plural, =0 {not snapped} other {snapped with # more}}"
+  "perf.window.value": "{visible, select, true {shown} other {hidden}}, {sync, select, true {synced} other {independent}}, {others, plural, =0 {not snapped} other {snapped with # more}}",
+  "boot.profiles.none": "No profiles yet",
+  "boot.profiles.initial": "Initial profile {name}",
+  "boot.profiles.not-found": "Profile {name} not found",
+  "boot.profiles.instance": "Instance profile {name}",
+  "boot.profiles.only": "Profile {name}",
+  "boot.profiles.choose": "{count} profiles to choose from",
+  "boot.profiles.resuming": "Resuming {name}",
+  "boot.profiles.single": "Single profile {name}"
 }

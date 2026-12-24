@@ -1,5 +1,6 @@
 /* @layer renderer-shell @kind logic */
 import type { ToolbarLayout, ToolbarSide } from '@drizztdourden08/tessera/composites';
+import { controlSources } from '../app/control-sources';
 import type { ContextMenuCommand, ContextMenuContext, ContextMenuEntry } from '../context-menu/context-menu.type';
 import { toolbarCanMove } from './toolbar-can-move';
 import { toolbarColumnsOf } from './toolbar-columns-of';
@@ -12,11 +13,11 @@ import { useToolbarLayoutStore } from './useToolbarLayoutStore';
 
 const moveEntry = (layout: ToolbarLayout, id: string, side: ToolbarSide): ContextMenuCommand => ({
   command: TOOLBAR_COMMANDS.moveTo,
-  label: TOOLBAR_SIDE_WORDS[side],
+  label: controlSources.get().text(TOOLBAR_SIDE_WORDS[side]),
   args: { id, side },
   kind: 'radio',
   checked: toolbarSideOf(layout, id) === side,
-  ...(toolbarCanMove(layout, id, side) ? {} : { disabled: true, reason: TOOLBAR_TEXT.noRoom }),
+  ...(toolbarCanMove(layout, id, side) ? {} : { disabled: true, reason: controlSources.get().text(TOOLBAR_TEXT.noRoom) }),
 });
 
 const itemsEntries = (layout: ToolbarLayout, def: ToolbarDef | undefined): ContextMenuEntry[] => {
@@ -29,7 +30,7 @@ const itemsEntries = (layout: ToolbarLayout, def: ToolbarDef | undefined): Conte
     kind: 'check',
     checked: !hidden.includes(item.id),
   }));
-  return [{ label: TOOLBAR_TEXT.items, items }];
+  return [{ label: controlSources.get().text(TOOLBAR_TEXT.items), items }];
 };
 
 const columnsEntries = (layout: ToolbarLayout, id: string): ContextMenuEntry[] => {
@@ -38,12 +39,12 @@ const columnsEntries = (layout: ToolbarLayout, id: string): ContextMenuEntry[] =
   const current = toolbarColumnsOf(layout, id);
   const items = TOOLBAR_COLUMN_CHOICES.map((choice): ContextMenuCommand => ({
     command: TOOLBAR_COMMANDS.columns,
-    label: choice.label,
+    label: controlSources.get().text(choice.label),
     args: { id, columns: choice.value },
     kind: 'radio',
     checked: current === choice.value,
   }));
-  return [{ label: TOOLBAR_TEXT.columns, items }];
+  return [{ label: controlSources.get().text(TOOLBAR_TEXT.columns), items }];
 };
 
 const toolbarContextEntries = (context: ContextMenuContext): ContextMenuEntry[] => {
@@ -54,7 +55,7 @@ const toolbarContextEntries = (context: ContextMenuContext): ContextMenuEntry[] 
     { command: TOOLBAR_COMMANDS.labels, args: id, checked: toolbarLabelsOn(layout, id) },
     ...itemsEntries(layout, definitions.find((def) => def.id === id)),
     ...columnsEntries(layout, id),
-    { label: TOOLBAR_TEXT.moveTo, items: TOOLBAR_SIDE_ORDER.map((side) => moveEntry(layout, id, side)) },
+    { label: controlSources.get().text(TOOLBAR_TEXT.moveTo), items: TOOLBAR_SIDE_ORDER.map((side) => moveEntry(layout, id, side)) },
     'separator',
     { command: TOOLBAR_COMMANDS.hide, args: id },
   ];

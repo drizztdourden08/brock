@@ -1,5 +1,7 @@
 /* @layer renderer-shell @kind logic */
 import type { FilePickerPort } from '@drizztdourden08/brock-core';
+import { msg } from '@drizztdourden08/brock-core/i18n';
+import { controlSources } from '../../../app/control-sources';
 import { pickBrowserFile } from '../pick-browser-file';
 import { base64 } from './base64';
 import { capacitorPlugins } from './capacitor-plugins';
@@ -9,7 +11,7 @@ const createCapacitorFilePicker = (): FilePickerPort => ({
   pickFile: (opts) => pickBrowserFile(opts, { host: 'capacitor', formFactor: 'mobile' }),
   saveFile: async ({ name, bytes }) => {
     const files = capacitorPlugins.files();
-    if (!files) return { saved: false, error: 'The Filesystem plugin is not installed' };
+    if (!files) return { saved: false, error: controlSources.get().text(msg('brock-shell:host.no-filesystem')) };
     try {
       await files.writeFile({ path: name, directory: DOCUMENTS_DIRECTORY, data: base64.encode(bytes), recursive: true });
       return { saved: true, name };

@@ -3,9 +3,10 @@ import { useCallback, useState } from 'react';
 import type { KeyboardEvent } from 'react';
 import { Box, Button, Pressable, TextInput } from '@drizztdourden08/tessera/primitives';
 import { useAnchorRef } from '../../hooks/useAnchorRef';
+import { useText } from '../../i18n';
 import { AnchoredCard } from '../AnchoredCard';
 import { nudgeTarget } from './behavior/nudge-target';
-import { NO_STEPS } from './NumberSetter.constants';
+import { NO_STEPS, NUDGE_TEXT } from './NumberSetter.constants';
 import type { NumberSetterProps } from './NumberSetter.type';
 import './NumberSetter.css';
 
@@ -16,6 +17,7 @@ const digits = (n: number): string => String(n);
 const NumberSetter = (props: NumberSetterProps) => {
   const { title, value, min, max, steps: stepList = NO_STEPS, ladder, format = digits, anchor, onCommit, onClose } = props;
   const anchorRef = useAnchorRef(anchor);
+  const text = useText();
   const [draft, setDraft] = useState(String(value));
   const commit = useCallback((next: number) => {
     const clamped = clampTo(min, max, next);
@@ -34,7 +36,7 @@ const NumberSetter = (props: NumberSetterProps) => {
   return (
     <AnchoredCard anchorRef={anchorRef} title={title} role="dialog" onDismiss={onClose}>
       <Box className="number-setter__row">
-        <Button variant="tertiary" size="sm" aria-label="Down" onClick={() => nudge(-1)}>-</Button>
+        <Button variant="tertiary" size="sm" aria-label={text(NUDGE_TEXT.down)} onClick={() => nudge(-1)}>-</Button>
         <TextInput
           className="number-setter__input"
           value={draft}
@@ -44,7 +46,7 @@ const NumberSetter = (props: NumberSetterProps) => {
           onKeyDown={onKeyDown}
           onBlur={commitDraft}
         />
-        <Button variant="tertiary" size="sm" aria-label="Up" onClick={() => nudge(1)}>+</Button>
+        <Button variant="tertiary" size="sm" aria-label={text(NUDGE_TEXT.up)} onClick={() => nudge(1)}>+</Button>
       </Box>
       {stepList.length > 1 && (
         <Box className="number-setter__steps">

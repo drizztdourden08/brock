@@ -1,8 +1,9 @@
 /* @layer renderer-shell @kind constants */
+import { msg } from '@drizztdourden08/brock-core/i18n';
 
 const MENU_BAR_SEPARATOR = 'separator';
 
-const MENU_BAR_LABEL = 'Menu bar';
+const MENU_BAR_LABEL = msg('brock-shell:menuBar.label');
 
 const MENU_BAR_BUTTON = '[data-menu-bar-button]';
 

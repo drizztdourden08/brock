@@ -1,5 +1,5 @@
 /* @layer renderer-shell @kind logic */
-import type { CommandContext, CommandDef } from '../commands/command.type';
+import type { CommandContext, CommandInput } from '../commands/command.type';
 import { layout } from '../widgets/layout-facade';
 import { isToolbarColumnsArgs } from './is-toolbar-columns-args';
 import { isToolbarItemArgs } from './is-toolbar-item-args';
@@ -11,7 +11,7 @@ import { useToolbarLayoutStore } from './useToolbarLayoutStore';
 
 const idOf = (context?: CommandContext): string | null => (typeof context?.args === 'string' ? context.args : null);
 
-const toolbarCommands: readonly CommandDef[] = [
+const toolbarCommands: readonly CommandInput[] = [
   {
     id: TOOLBAR_COMMANDS.hide,
     label: TOOLBAR_TEXT.hide,

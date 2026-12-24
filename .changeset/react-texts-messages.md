@@ -1,0 +1,5 @@
+---
+'@drizztdourden08/brock-react': patch
+---
+
+The English strings brock-react handed to apps now come from the message catalogs, with the same English text. New keys in `brock-shell`: toolbar.group, toolbar.side.top, toolbar.side.bottom, toolbar.side.left, toolbar.side.right, toolbar.name, toolbar.labels, toolbar.hide, toolbar.move-to, toolbar.no-room, toolbar.focus-mode, toolbar.items, toolbar.columns, toolbar.show-item, toolbar.hide-item, toolbar.columns.count, toolbar.columns.auto, toolbar.named, toolbar.move-to-side, profiles.list, profiles.new, profiles.name.placeholder, profiles.empty, profiles.delete.title, profiles.delete.message, releaseNotes.title, number.down, number.up, menuBar.label, search.button, navigation.discard.message, navigation.unsaved-quit, drop.folder-unreadable, drop.refused, drop.not-supported, drop.not-checked, host.not-available, host.no-filesystem, host.app-storage and documents.no-profile. New keys in `brock-app`: boot.profiles.none, boot.profiles.initial, boot.profiles.not-found, boot.profiles.instance, boot.profiles.only, boot.profiles.choose, boot.profiles.resuming and boot.profiles.single.

@@ -1,4 +1,5 @@
 /* @layer renderer-shell @kind logic */
+import { controlSources } from '../app/control-sources';
 import { expandDroppedFolders } from './expand-dropped-folders';
 import { NOT_SUPPORTED, NOT_VETTED } from './to-path-drop.constants';
 import type { DroppedFiles } from './dnd.type';
@@ -16,8 +17,8 @@ const toPathDrop = async (dropped: DroppedFiles, options: PathDropOptions = {}):
   const paths: DroppedPath[] = [];
   const rejected: RejectedFile[] = [...dropped.rejected];
   for (const file of dropped.files) {
-    if (file.path === null) rejected.push({ name: file.name, reason: NOT_VETTED });
-    else if (file.kind === 'file' && !allows(options.extensions, file.name)) rejected.push({ name: file.name, reason: NOT_SUPPORTED });
+    if (file.path === null) rejected.push({ name: file.name, reason: controlSources.get().text(NOT_VETTED) });
+    else if (file.kind === 'file' && !allows(options.extensions, file.name)) rejected.push({ name: file.name, reason: controlSources.get().text(NOT_SUPPORTED) });
     else paths.push({ path: file.path, name: file.name, kind: file.kind });
   }
   const expanded = options.expand

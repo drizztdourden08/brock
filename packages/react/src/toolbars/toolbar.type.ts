@@ -1,5 +1,6 @@
 /* @layer renderer-shell @kind types */
 import type { ReactNode } from 'react';
+import type { Text } from '@drizztdourden08/brock-core/i18n';
 import type { ToolbarColumns, ToolbarDefinition, ToolbarLayout, ToolbarMenuWords, ToolbarSide, ToolbarSlot } from '@drizztdourden08/tessera/composites';
 import type { ContextMenuEntry } from '../context-menu/context-menu.type';
 import type { ShowRule } from '../screens/show/show.type';
@@ -70,6 +71,7 @@ interface ToolbarMenuInput {
   toggle: (id: string) => void;
   words: ToolbarMenuWords;
   reset: () => void;
+  text?: (value: Text) => string;
 }
 
 export type { ToolbarColumnsArgs, ToolbarDef, ToolbarItemArgs, ToolbarItemRef, ToolbarLayoutState, ToolbarListener, ToolbarMenuInput, ToolbarMoveArgs, ToolbarPlacement, ToolbarSnapshot };

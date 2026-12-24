@@ -1,4 +1,5 @@
 /* @layer renderer-shell @kind logic */
+import type { I18n } from '@drizztdourden08/brock-core/i18n';
 import { shortName } from './short-name';
 import { FADE_MARK, UNKNOWN_NAME } from './voice-captions.constants';
 import type { ReportedVoice, VoiceCaption } from '../PreviewReadout.type';
@@ -12,10 +13,10 @@ const countByName = (voices: ReportedVoice[]): Map<string, number> => {
   return counts;
 };
 
-const repeatMark = (voice: ReportedVoice, nth: number): string =>
-  (voice.fade !== null ? ` ${FADE_MARK[voice.fade.kind]}` : ` #${nth}`);
+const markRepeat = (voice: ReportedVoice, name: string, nth: number, t: I18n['t']): string =>
+  (voice.fade !== null ? t(FADE_MARK[voice.fade.kind], { name }) : `${name} #${nth}`);
 
-const voiceCaptions = (voices: ReportedVoice[]): VoiceCaption[] => {
+const voiceCaptions = (voices: ReportedVoice[], t: I18n['t']): VoiceCaption[] => {
   const counts = countByName(voices);
   const seen = new Map<string, number>();
 
@@ -24,8 +25,8 @@ const voiceCaptions = (voices: ReportedVoice[]): VoiceCaption[] => {
     const nth = (seen.get(name) ?? 0) + 1;
     seen.set(name, nth);
     const repeated = (counts.get(name) ?? 0) > 1;
-    const mark = repeated ? repeatMark(voice, nth) : '';
-    return { caption: `${shortName(name)}${mark}`, title: voice.fileName };
+    const short = shortName(name);
+    return { caption: repeated ? markRepeat(voice, short, nth, t) : short, title: voice.fileName };
   });
 };
 

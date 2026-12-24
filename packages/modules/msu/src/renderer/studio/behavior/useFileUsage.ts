@@ -1,4 +1,5 @@
 /* @layer renderer-shell @kind hook */
+import { useT } from '@drizztdourden08/brock-react';
 import { useMemo } from 'react';
 import type { MsuPackManifest } from '../../../types';
 import { useMsuStudioGame } from '../../game/useMsuStudioGame';
@@ -12,6 +13,7 @@ const noteLayerFiles = (layers: { files: string[] }[], place: string, note: (fil
 };
 
 const useFileUsage = (manifest: MsuPackManifest): FileUsageMap => {
+  const t = useT();
   const game = useMsuStudioGame<never, never>();
   return useMemo(() => {
     const usage: FileUsageMap = new Map();
@@ -21,12 +23,12 @@ const useFileUsage = (manifest: MsuPackManifest): FileUsageMap => {
       else if (!places.includes(place)) places.push(place);
     };
 
-    for (const track of manifest.tracks) noteLayerFiles(track.layers, `Slot ${track.trackNum}`, note);
+    for (const track of manifest.tracks) noteLayerFiles(track.layers, t('msu:studio.slotUsage', { number: track.trackNum }), note);
     for (const [channel, defs] of Object.entries(manifest.sounds ?? {})) {
       for (const def of defs ?? []) noteLayerFiles(def.layers, soundTitle(game, channel, def.soundId), note);
     }
     return usage;
-  }, [manifest, game]);
+  }, [manifest, game, t]);
 };
 
 export { useFileUsage };

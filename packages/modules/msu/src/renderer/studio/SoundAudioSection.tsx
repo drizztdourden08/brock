@@ -1,5 +1,5 @@
 /* @layer renderer-shell @kind component */
-import { useT } from '@drizztdourden08/brock-react';
+import { useT, useText } from '@drizztdourden08/brock-react';
 import { DropZone, Text } from '@drizztdourden08/tessera/primitives';
 import { StudioSection } from '../studio-kit';
 import { SoundGroupField } from './SoundGroupField';
@@ -10,19 +10,20 @@ import type { SoundAudioSectionProps } from './SoundAudioSection.type';
 const SoundAudioSection = (props: SoundAudioSectionProps) => {
   const { pack, channel, row, sound, manifest, saveBase, readOnly, onReload } = props;
   const t = useT();
+  const text = useText();
   const unclaimed = row.layerCount === 0;
 
   return (
     <StudioSection title={t('msu:pack.audio')}>
       {unclaimed && !readOnly && (
         <Text variant="caption" tone="muted">
-          This sound plays from the sound chip. Add a layer with audio and save to replace it.
+          {t('msu:sounds.fromChip')}
         </Text>
       )}
       <DropZone
         accept={AUDIO_ACCEPT}
-        label={sound.uploading ? 'Adding audio...' : 'Drop audio into this pack'}
-        hint={AUDIO_ACCEPT_HINT}
+        label={sound.uploading ? t('msu:sounds.addingAudio') : t('msu:sounds.dropAudio')}
+        hint={text(AUDIO_ACCEPT_HINT)}
         disabled={sound.uploading || readOnly}
         onDrop={sound.handleUpload}
       />

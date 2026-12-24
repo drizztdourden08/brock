@@ -1,4 +1,5 @@
 /* @layer renderer-shell @kind hook */
+import { useT } from '@drizztdourden08/brock-react';
 import { useMemo } from 'react';
 import type { MsuPackManifest } from '../../../types';
 import type { SelectOption } from '@drizztdourden08/tessera/primitives';
@@ -11,6 +12,7 @@ const fileEntriesOf = (manifest: MsuPackManifest) =>
   manifest.tracks.flatMap((t) => t.layers.flatMap((l) => l.files.map((f) => ({ trackNum: t.trackNum, ext: extensionOf(f) }))));
 
 const useTrackRows = (manifest: MsuPackManifest, files: MsuFile[]) => {
+  const t = useT();
   const game = useMsuStudioGame<never, never>();
   const byTrack = useMemo(() => new Map(manifest.tracks.map((t) => [t.trackNum, t])), [manifest]);
 
@@ -43,9 +45,9 @@ const useTrackRows = (manifest: MsuPackManifest, files: MsuFile[]) => {
   const unusedFiles = useMemo(() => files.filter((f) => !referenced.has(f.name)), [files, referenced]);
 
   const fileOptions = useMemo((): SelectOption[] => [
-    { value: '', label: '(none)' },
+    { value: '', label: t('msu:studio.noneOption') },
     ...files.map((f) => ({ value: f.name, label: f.name, description: formatBytes(f.size) })),
-  ], [files]);
+  ], [files, t]);
 
   return { rows, unusedFiles, fileOptions, isDeluxe: extended, hasOpuz };
 };

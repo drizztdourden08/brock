@@ -16,7 +16,9 @@ const RunStep = (props: RunStepProps) => {
     return (
       <Box className="msu-optimize__step">
         <Text className="msu-optimize__note">
-          {progress === null ? 'Starting...' : `Converting ${progress.fileName} (${progress.index} of ${total})`}
+          {progress === null
+            ? t('msu:optimize.starting')
+            : t('msu:optimize.converting', { name: progress.fileName, index: progress.index, total })}
         </Text>
         <ProgressBar value={convertedSoFar(progress)} max={Math.max(1, total)} />
       </Box>
@@ -30,15 +32,15 @@ const RunStep = (props: RunStepProps) => {
       <Box className="detail-panel__grid">
         <Text className="detail-panel__label">{t('msu:optimize.repeatPoints')}</Text>
         <Text className="detail-panel__value">
-          {result.loopPointsCarried} moved into the manifest before any format changed
+          {t('msu:optimize.loopsMoved', { count: result.loopPointsCarried })}
         </Text>
         <Text className="detail-panel__label">{t('msu:optimize.converted')}</Text>
         <Text className="detail-panel__value">
-          {result.converted.length} file{result.converted.length === 1 ? '' : 's'} · {formatBytes(written)} written
+          {t('msu:optimize.written', { count: result.converted.length, size: formatBytes(written) })}
         </Text>
         <Text className="detail-panel__label">{t('msu:optimize.originals')}</Text>
         <Text className="detail-panel__value">
-          Kept. Throw the superseded ones out from the pack&apos;s files when you are happy with the result.
+          {t('msu:optimize.originalsKept')}
         </Text>
       </Box>
 

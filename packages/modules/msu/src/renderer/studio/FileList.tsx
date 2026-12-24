@@ -1,5 +1,5 @@
 /* @layer renderer-shell @kind component */
-import { useT } from '@drizztdourden08/brock-react';
+import { useT, useText } from '@drizztdourden08/brock-react';
 import { Box, Center, EmptyState, Spinner, Text } from '@drizztdourden08/tessera/primitives';
 import { emptyFilesMessage } from './empty-files-message';
 import { FileRow } from './FileRow';
@@ -9,6 +9,7 @@ import type { FileListProps } from './FileList.type';
 const FileList = (props: FileListProps) => {
   const { ready, shown, fileCount, supersededOnly, filter, usage, audition, busy, readOnly, onRename, onDelete } = props;
   const t = useT();
+  const text = useText();
 
   if (!ready) return <Center><Spinner /></Center>;
   if (shown.length === 0) return <EmptyState message={emptyFilesMessage(fileCount, supersededOnly, filter, t)} />;
@@ -17,8 +18,8 @@ const FileList = (props: FileListProps) => {
     <Box className="msu-file-grid">
       <Box className="msu-file-grid__head" aria-hidden>
         {COLUMNS.map((label, index) => (
-          <Text key={label === '' ? `actions-${index}` : label} className="msu-file-grid__label">
-            {label}
+          <Text key={typeof label === 'string' ? `actions-${index}` : label.key} className="msu-file-grid__label">
+            {text(label)}
           </Text>
         ))}
       </Box>

@@ -1,4 +1,5 @@
 /* @layer renderer-shell @kind component */
+import { useT } from '@drizztdourden08/brock-react';
 import { Box, Pressable, Text } from '@drizztdourden08/tessera/primitives';
 import { useMsuStudioGame } from '../game/useMsuStudioGame';
 import { SoundBadges } from './SoundBadges';
@@ -12,14 +13,15 @@ import './SoundRow.css';
 const SoundRow = (props: SoundRowProps) => {
   const { row, channel, showChannel = false, selected, chipAudible, onSelect } = props;
   const { soundId, hex, triggers, unlisted } = row;
-  const { name, under } = soundRowText(row);
+  const t = useT();
+  const { name, under } = soundRowText(row, t);
   const game = useMsuStudioGame<never, never>();
 
   return (
     <Box className={`track-list__item msu-sound-row${selected ? ' msu-sound-row--selected' : ''}`}>
       <Pressable className="msu-sound-row__main" aria-pressed={selected} onClick={() => onSelect(soundId)}>
         {showChannel && (
-          <Text as="span" className="msu-sound-row__channel" title={soundChannelPort(game, channel)}>
+          <Text as="span" className="msu-sound-row__channel" title={soundChannelPort(game, channel, t)}>
             {soundChannelTag(game, channel)}
           </Text>
         )}

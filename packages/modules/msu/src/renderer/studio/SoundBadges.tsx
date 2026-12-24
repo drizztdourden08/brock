@@ -20,12 +20,12 @@ const SoundBadges = (props: SoundBadgesProps) => {
       )}
       {unreachable && (
         <Status tone="warning" title={t('msu:ui.unreachableTitle')}>
-          Never raised
+          {t('msu:sounds.neverRaised')}
         </Status>
       )}
 
-      <Status tone={replaced ? 'success' : 'neutral'}>{replaced ? 'Replaced' : 'Native'}</Status>
-      {layerCount > 1 && <Status tone="neutral">{layerCount} layers</Status>}
+      <Status tone={replaced ? 'success' : 'neutral'}>{replaced ? t('msu:sounds.replaced') : t('msu:sounds.native')}</Status>
+      {layerCount > 1 && <Status tone="neutral">{t('msu:sounds.layers', { count: layerCount })}</Status>}
       {chipAudible === false && !replaced && <Status tone="neutral">{t('msu:debugger.silent')}</Status>}
     </>
   );

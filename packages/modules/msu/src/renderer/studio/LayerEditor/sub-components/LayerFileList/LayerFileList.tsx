@@ -1,5 +1,5 @@
 /* @layer renderer-shell @kind component */
-import { useT } from '@drizztdourden08/brock-react';
+import { useT, useText } from '@drizztdourden08/brock-react';
 import { useMemo, useState } from 'react';
 import { Box, Button, Flex, IconButton, Select, Text } from '@drizztdourden08/tessera/primitives';
 import { fileOptions } from '../../behavior/file-options';
@@ -10,9 +10,9 @@ import type { LayerFileListProps } from './LayerFileList.type';
 const LayerFileList = (props: LayerFileListProps) => {
   const { files, available, oneFileOnly = false, disabled = false, onChange } = props;
   const t = useT();
+  const text = useText();
   const [picked, setPicked] = useState('');
   const full = oneFileOnly && files.length > 0;
-
   const options = useMemo(() => fileOptions(available, files), [available, files]);
 
   return (
@@ -42,7 +42,7 @@ const LayerFileList = (props: LayerFileListProps) => {
         </Flex>
       ))}
       {full ? (
-        <Text variant="caption">{ONE_FILE_NOTE}</Text>
+        <Text variant="caption">{text(ONE_FILE_NOTE)}</Text>
       ) : (
         <Flex gap="sm" align="center" className="layer-card__file-add">
           <Box className="layer-card__file-select">
@@ -60,7 +60,7 @@ const LayerFileList = (props: LayerFileListProps) => {
             variant="secondary" size="sm" disabled={disabled || !picked}
             onClick={() => { onChange([...files, picked]); setPicked(''); }}
           >
-            Add
+            {t('msu:layer.fileAdd')}
           </Button>
         </Flex>
       )}

@@ -41,8 +41,8 @@ const CandidateRow = (props: CandidateRowProps) => {
         </>
       ) : (
         <>
-          <Status tone="warning">unreadable</Status>
-          <Text className="msu-optimize__cell msu-optimize__cell--faint">left as it is</Text>
+          <Status tone="warning">{t('msu:optimize.unreadable')}</Status>
+          <Text className="msu-optimize__cell msu-optimize__cell--faint">{t('msu:optimize.leftAsIs')}</Text>
         </>
       )}
     </Box>

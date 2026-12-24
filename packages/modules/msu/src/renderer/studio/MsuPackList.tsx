@@ -34,9 +34,9 @@ const MsuPackList = (props: MsuPackListProps) => {
           name={pack.name}
           meta={
             <>
-              {`${pack.fileCount} file${pack.fileCount !== 1 ? 's' : ''} · ${formatBytes(pack.totalSize)} · `}
+              {`${t('msu:pack.listMeta', { count: pack.fileCount, size: formatBytes(pack.totalSize) })} · `}
               <Status tone={pack.format === 'layered' ? 'success' : 'neutral'}>
-                {pack.format === 'layered' ? 'Layered' : 'Classic'}
+                {pack.format === 'layered' ? t('msu:pack.layered') : t('msu:pack.classic')}
               </Status>
             </>
           }
@@ -47,7 +47,7 @@ const MsuPackList = (props: MsuPackListProps) => {
             <IconButton
               variant="ghost"
               size="sm"
-              label={isInstalled(pack.name) ? 'Uninstall' : 'Delete'}
+              label={isInstalled(pack.name) ? t('msu:pack.uninstall') : t('msu:pack.delete')}
               onClick={(e) => handleDeleteClick(e, pack.name)}
             >
               <Icon name="x" />

@@ -1,22 +1,23 @@
 /* @layer renderer-shell @kind logic */
+import type { I18n } from '@drizztdourden08/brock-core/i18n';
 import type { MsuLayer } from '../../../../types';
 
 const isLegalCrossfade = (seconds: number | undefined, max: number): boolean =>
   seconds === undefined
   || (Number.isFinite(seconds) && seconds >= 0 && seconds <= max);
 
-const validateLayers = (layers: MsuLayer[], max: number): string | null => {
+const validateLayers = (layers: MsuLayer[], max: number, t: I18n['t']): string | null => {
   for (const layer of layers) {
-    const label = layer.name.trim() || 'A layer';
-    if (layer.files.length === 0) return `${label} has no audio files.`;
+    const name = layer.name.trim() || t('msu:layer.unnamed');
+    if (layer.files.length === 0) return t('msu:layer.noAudioFiles', { name });
     if (layer.mode.kind === 'loop' && !isLegalCrossfade(layer.mode.crossfadeSeconds, max)) {
-      return `${label}: the crossfade must be between 0 and ${max} seconds.`;
+      return t('msu:layer.crossfadeRange', { name, max });
     }
     if (layer.mode.kind === 'random' && layer.mode.minDelaySeconds > layer.mode.maxDelaySeconds) {
-      return `${label}: the shortest gap cannot be longer than the longest.`;
+      return t('msu:layer.gapOrder', { name });
     }
     if (layer.mode.kind === 'interval' && layer.mode.atSeconds.length === 0) {
-      return `${label}: an interval layer needs at least one time.`;
+      return t('msu:layer.intervalEmpty', { name });
     }
   }
   return null;

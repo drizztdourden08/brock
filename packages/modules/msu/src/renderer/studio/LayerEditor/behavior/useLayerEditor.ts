@@ -41,7 +41,7 @@ const useLayerEditor = (params: LayerEditorState) => {
   }, [mutate]);
 
   const save = useCallback(async () => {
-    const problem = validateLayers(layers, game.maxCrossfadeSeconds);
+    const problem = validateLayers(layers, game.maxCrossfadeSeconds, t);
     if (problem) { setError(problem); return; }
     setSaving(true);
     setError(null);
@@ -54,7 +54,7 @@ const useLayerEditor = (params: LayerEditorState) => {
     } finally {
       setSaving(false);
     }
-  }, [layers, game, store, pack, saveBase, target, onSaved]);
+  }, [layers, game, store, pack, saveBase, target, onSaved, t]);
 
   const revert = useCallback(() => {
     setLayers(target.read(manifest));

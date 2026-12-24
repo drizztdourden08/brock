@@ -13,7 +13,7 @@ const ChannelLive = (props: { channel: LiveChannel }) => {
   const { channel } = props;
   const t = useT();
   const report = usePreviewReport(channel.store, channel.name);
-  const slots = layerSlots(report?.layers ?? [], channel.slots);
+  const slots = layerSlots(report?.layers ?? [], channel.slots, t);
 
   return (
     <Box className="channel-live" data-silent={report === null ? 'yes' : 'no'}>

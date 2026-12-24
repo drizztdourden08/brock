@@ -1,6 +1,7 @@
 /* @layer renderer-shell @kind constants */
+import { msg } from '@drizztdourden08/brock-core/i18n';
 const AUDIO_ACCEPT = ['.wav', '.mp3', '.ogg', '.flac', '.opus', '.pcm'];
 
-const AUDIO_ACCEPT_HINT = 'wav, mp3, ogg, flac, opus or MSU-1 pcm. Click to browse';
+const AUDIO_ACCEPT_HINT = msg('msu:files.acceptHint');
 
 export { AUDIO_ACCEPT, AUDIO_ACCEPT_HINT };

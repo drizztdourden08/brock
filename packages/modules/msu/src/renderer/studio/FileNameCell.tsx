@@ -27,7 +27,7 @@ const FileNameCell = (props: FileNameCellProps) => {
   return (
     <Text
       className="msu-file-row__name"
-      title={readOnly ? name : `${name} (click to rename)`}
+      title={readOnly ? name : t('msu:file.renameHint', { name })}
       onClick={readOnly ? undefined : () => setEditing(true)}
     >
       {name}

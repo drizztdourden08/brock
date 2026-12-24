@@ -1,4 +1,6 @@
 /* @layer renderer-shell @kind hook */
+import type { I18n } from '@drizztdourden08/brock-core/i18n';
+import { useT } from '@drizztdourden08/brock-react';
 import { useEffect, useMemo, useState } from 'react';
 import { isMsuSessionActive, msuChannelReport } from '../../../msu-session';
 import type { MsuDebugChannels } from '../../game/msu-debug-channels.type';
@@ -6,8 +8,10 @@ import { createPreviewReportStore } from '../../preview-report';
 import { DEFAULT_SLOTS } from './live-channels.constants';
 import type { LiveChannel } from '../MusicDebuggerWidget.type';
 
-const programDetail = (id: number, overlappingSets: number): string =>
-  overlappingSets > 1 ? `id 0x${id.toString(16)}, ${overlappingSets} overlapping` : `id 0x${id.toString(16)}`;
+const programDetail = (id: number, overlappingSets: number, t: I18n['t']): string =>
+  (overlappingSets > 1
+    ? t('msu:debugger.programOverlapping', { id: id.toString(16), count: overlappingSets })
+    : t('msu:debugger.program', { id: id.toString(16) }));
 
 const liveChannelsOf = (debug: MsuDebugChannels): LiveChannel[] => debug.channels.map((name) => ({
   name,
@@ -16,17 +20,18 @@ const liveChannelsOf = (debug: MsuDebugChannels): LiveChannel[] => debug.channel
   store: createPreviewReportStore(),
 }));
 
-const publishChannel = (channel: LiveChannel): void => {
+const publishChannel = (channel: LiveChannel, t: I18n['t']): void => {
   const report = msuChannelReport(channel.name);
   channel.store.publish(report === null ? null : {
     key: channel.name,
     elapsedSeconds: report.elapsedSeconds,
     layers: report.layers,
-    detail: programDetail(report.id, report.setCount),
+    detail: programDetail(report.id, report.setCount, t),
   });
 };
 
 const useLiveChannels = (debug: MsuDebugChannels) => {
+  const t = useT();
   const channels = useMemo(() => liveChannelsOf(debug), [debug]);
   const [sessionActive, setSessionActive] = useState(isMsuSessionActive);
 
@@ -34,12 +39,12 @@ const useLiveChannels = (debug: MsuDebugChannels) => {
     let frame = 0;
     const poll = (): void => {
       setSessionActive(isMsuSessionActive());
-      channels.forEach(publishChannel);
+      channels.forEach((channel) => publishChannel(channel, t));
       frame = requestAnimationFrame(poll);
     };
     frame = requestAnimationFrame(poll);
     return () => cancelAnimationFrame(frame);
-  }, [channels]);
+  }, [channels, t]);
 
   return { channels, sessionActive };
 };

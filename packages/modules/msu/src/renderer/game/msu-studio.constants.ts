@@ -1,13 +1,14 @@
 /* @layer renderer-shell @kind constants */
+import { msg } from '@drizztdourden08/brock-core/i18n';
 import type { MsuSlotTitles } from './msu-studio-game.type';
 
 const MUSIC_CHANNEL = 'music';
 
-const DEFAULT_SLOT_TITLES: MsuSlotTitles = { base: 'Standard Slots', extended: 'Extended Slots' };
+const DEFAULT_SLOT_TITLES: MsuSlotTitles = { base: msg('msu:studio.standardSlots'), extended: msg('msu:studio.extendedSlots') };
 
 const DEFAULT_MAX_CROSSFADE_SECONDS = 10;
 
-const DEFAULT_SOUND_FILTER_PLACEHOLDER = 'Filter sounds';
+const DEFAULT_SOUND_FILTER_PLACEHOLDER = msg('msu:sounds.filterPlaceholder');
 
 const MUSIC_LAYER_SLOTS = 3;
 

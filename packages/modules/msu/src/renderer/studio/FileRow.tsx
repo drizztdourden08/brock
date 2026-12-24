@@ -1,4 +1,5 @@
 /* @layer renderer-shell @kind component */
+import type { I18n } from '@drizztdourden08/brock-core/i18n';
 import { useT } from '@drizztdourden08/brock-react';
 import { Status, Box, Text } from '@drizztdourden08/tessera/primitives';
 import type { MsuFileMetadata } from '../../packs';
@@ -11,22 +12,22 @@ import { listSummary } from './sound-labels';
 import { UNKNOWN } from './FileRow.constants';
 import type { FileRowProps } from './FileRow.type';
 
-const channelName = (channels: number): string => {
-  if (channels === 1) return 'mono';
-  if (channels === 2) return 'stereo';
-  return `${channels} ch`;
+const channelName = (channels: number, t: I18n['t']): string => {
+  if (channels === 1) return t('msu:file.mono');
+  if (channels === 2) return t('msu:file.stereo');
+  return t('msu:file.channels', { count: channels });
 };
 
-const loopTextOf = (seconds: number | null | undefined): string => {
+const loopTextOf = (seconds: number | null | undefined, t: I18n['t']): string => {
   if (seconds === undefined) return UNKNOWN;
-  if (seconds === null) return 'none';
+  if (seconds === null) return t('msu:file.loopNone');
   return clock(seconds);
 };
 
-const rateSpec = (file: MsuFileMetadata): string => {
+const rateSpec = (file: MsuFileMetadata, t: I18n['t']): string => {
   const { sampleRate, channels } = file;
   if (sampleRate === null || channels === null) return UNKNOWN;
-  return `${(sampleRate / 1000).toFixed(1)} kHz · ${channelName(channels)}`;
+  return t('msu:file.spec', { rate: (sampleRate / 1000).toFixed(1), channels: channelName(channels, t) });
 };
 
 const FileRow = (props: FileRowProps) => {
@@ -47,19 +48,19 @@ const FileRow = (props: FileRowProps) => {
         >
           {file.durationSeconds === null ? UNKNOWN : clock(file.durationSeconds)}
         </Text>
-        <Text className="msu-file-row__spec" title={t('msu:ui.specTitle')}>{rateSpec(file)}</Text>
+        <Text className="msu-file-row__spec" title={t('msu:ui.specTitle')}>{rateSpec(file, t)}</Text>
         <Text
           className="msu-file-row__spec"
           title={loopSeconds === undefined ? t('msu:ui.repeatUnknown') : t('msu:ui.repeatFrom')}
         >
-          {loopTextOf(loopSeconds)}
+          {loopTextOf(loopSeconds, t)}
         </Text>
 
         <Box className="msu-file-row__cell">
           {usedBy.length === 0 ? (
-            <Status tone="warning">unused</Status>
+            <Status tone="warning">{t('msu:file.unused')}</Status>
           ) : (
-            <Text className="msu-file-row__used" title={usedBy.join(', ')}>{listSummary(usedBy)}</Text>
+            <Text className="msu-file-row__used" title={usedBy.join(', ')}>{listSummary(usedBy, t)}</Text>
           )}
         </Box>
 

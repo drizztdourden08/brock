@@ -33,16 +33,16 @@ const PreviewStep = (props: PreviewStepProps) => {
 
         <Text className="detail-panel__label">{t('msu:optimize.converts')}</Text>
         <Text className="detail-panel__value">
-          {convertibleCount} file{convertibleCount === 1 ? '' : 's'}
-          {analysis.alreadyTargetCount > 0 && ` · ${analysis.alreadyTargetCount} already held in the target format`}
+          {analysis.alreadyTargetCount > 0
+            ? t('msu:optimize.fileCountHeld', { count: convertibleCount, held: analysis.alreadyTargetCount })
+            : t('msu:optimize.fileCount', { count: convertibleCount })}
         </Text>
 
         {totals.growingCount > 0 && (
           <>
             <Text className="detail-panel__label">{t('msu:optimize.grows')}</Text>
             <Text className="detail-panel__value">
-              {totals.growingCount} already-compressed file{totals.growingCount === 1 ? '' : 's'} gets
-              bigger. The audio is unchanged.
+              {t('msu:optimize.growing', { count: totals.growingCount })}
             </Text>
           </>
         )}
@@ -51,8 +51,9 @@ const PreviewStep = (props: PreviewStepProps) => {
           <>
             <Text className="detail-panel__label">{t('msu:optimize.unmeasured')}</Text>
             <Text className="detail-panel__value">
-              {totals.unmeasuredCount} with no measurable length
-              {totals.excludedCount > 0 && ` · ${totals.excludedCount} no decoder can read`}
+              {totals.excludedCount > 0
+                ? t('msu:optimize.noLengthExcluded', { count: totals.unmeasuredCount, excluded: totals.excludedCount })
+                : t('msu:optimize.noLength', { count: totals.unmeasuredCount })}
             </Text>
           </>
         )}

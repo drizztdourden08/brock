@@ -47,7 +47,7 @@ const MsuFilePanel = (props: MsuFilePanelProps) => {
         <DropZone
           accept={AUDIO_ACCEPT}
           label={t('msu:files.dropLabel')}
-          hint={AUDIO_ACCEPT_HINT}
+          hint={text(AUDIO_ACCEPT_HINT)}
           disabled={panel.busy || readOnly}
           onDrop={panel.handleUpload}
         />

@@ -9,7 +9,7 @@ describe('K2 pad glyphs without a registered glyph source', { tags: ['critical']
     const source: GlyphSource = { button: (glyph) => `app://${glyph}.svg` };
     const slot = FAMILY_OVERLAYS.xbox.slots.find((candidate) => candidate.glyph === 'xbox-a');
     expect(slot).toBeDefined();
-    const [view] = slotViewsOf(slot ? [slot] : [], [source]);
+    const [view] = slotViewsOf(slot ? [slot] : [], [source], String);
     expect(view?.glyph).toBe('app://xbox-a.svg');
     expect(view?.icon).toBeUndefined();
   });

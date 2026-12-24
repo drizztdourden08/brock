@@ -22,14 +22,13 @@ const PackSummary = (props: PackSummaryProps) => {
         <Text className="detail-panel__value">{breakdown.length > 0 ? breakdown : '-'}</Text>
         <Text className="detail-panel__label">{t('msu:summary.unused')}</Text>
         <Text className="detail-panel__value">
-          {unusedCount === 0 ? 'None' : `${unusedCount} file${unusedCount === 1 ? '' : 's'} nothing plays`}
+          {unusedCount === 0 ? t('msu:summary.none') : t('msu:summary.unusedCount', { count: unusedCount })}
         </Text>
         {supersededCount > 0 && (
           <>
             <Text className="detail-panel__label">{t('msu:summary.superseded')}</Text>
             <Text className="detail-panel__value">
-              {supersededCount} original{supersededCount === 1 ? '' : 's'} already covered by a
-              converted file · {formatBytes(supersededBytes)}
+              {t('msu:summary.supersededCount', { count: supersededCount, size: formatBytes(supersededBytes) })}
             </Text>
           </>
         )}
@@ -37,11 +36,11 @@ const PackSummary = (props: PackSummaryProps) => {
 
       <Box className="msu-file-summary__actions">
         <Button variant="secondary" size="sm" disabled={busy || optimizeBlockedBecause !== null} onClick={onOptimize}>
-          Optimize...
+          {t('msu:summary.optimize')}
         </Button>
         {supersededCount > 0 && (
           <Button variant="danger" size="sm" disabled={busy} onClick={onRemoveSuperseded}>
-            Remove {supersededCount} superseded
+            {t('msu:summary.removeSuperseded', { count: supersededCount })}
           </Button>
         )}
       </Box>

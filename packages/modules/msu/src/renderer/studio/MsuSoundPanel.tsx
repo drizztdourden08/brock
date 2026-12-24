@@ -1,6 +1,6 @@
 /* @layer renderer-shell @kind component */
 import { useState } from 'react';
-import { useT } from '@drizztdourden08/brock-react';
+import { useT, useText } from '@drizztdourden08/brock-react';
 import { useMsuStudioGame } from '../game/useMsuStudioGame';
 import { SoundPanelRows } from './SoundPanelRows';
 import { SoundPanelShell } from './SoundPanelShell';
@@ -16,19 +16,19 @@ import type { MsuSoundPanelProps } from './MsuSoundPanel.type';
 const MsuSoundPanel = (props: MsuSoundPanelProps) => {
   const { tabId, pack, channel, manifest, saveBase, files, isLayered, readOnly, tabs, packPanel, onDeleteConfirm, onReload } = props;
   const t = useT();
+  const text = useText();
   const game = useMsuStudioGame<never, never>();
   const [filter, setFilter] = useState('');
   const [showUnreachable, setShowUnreachable] = useState(false);
   const sound = useSoundPanel({ pack, channel, manifest, saveBase, files, filter, showUnreachable, reload: onReload });
   const { confirmStopReplacing, select, original } = useSoundTabActions({ sound, onDeleteConfirm });
   const channelLabel = soundChannelLabel(game, channel);
-
   const openRow = sound.rows.find((row) => row.soundId === sound.openSound);
   const detail = (
     <SoundSide
       open={openRow === undefined ? null : { channel, row: openRow, sound }}
       noteTitle={channelLabel}
-      note={soundPanelSubtitle(game.config, { ...sound, channel, showUnreachable })}
+      note={soundPanelSubtitle(game.config, { ...sound, channel, showUnreachable }, t)}
       packPanel={packPanel}
       pack={pack}
       manifest={manifest}
@@ -47,7 +47,7 @@ const MsuSoundPanel = (props: MsuSoundPanelProps) => {
 
   const toolbar = soundToolGroups({
     tabs,
-    placeholder: game.soundFilterPlaceholder,
+    placeholder: text(game.soundFilterPlaceholder),
     unreachableCount: sound.unreachableCount,
     filter,
     showUnreachable,

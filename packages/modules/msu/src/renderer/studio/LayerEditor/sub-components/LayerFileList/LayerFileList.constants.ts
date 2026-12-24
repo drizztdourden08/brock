@@ -1,5 +1,5 @@
 /* @layer renderer-shell @kind constants */
-const ONE_FILE_NOTE
-  = 'One file only while the order is Single. Remove it to choose another, or pick Sequential or Shuffle.';
+import { msg } from '@drizztdourden08/brock-core/i18n';
+const ONE_FILE_NOTE = msg('msu:layer.oneFileOnly');
 
 export { ONE_FILE_NOTE };

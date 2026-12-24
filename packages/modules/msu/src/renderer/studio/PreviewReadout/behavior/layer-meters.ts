@@ -1,87 +1,90 @@
 /* @layer renderer-shell @kind logic */
+import type { I18n } from '@drizztdourden08/brock-core/i18n';
 import type { MsuLayerReport } from '../../../../types';
 import { clock } from '../../../audition';
 import { voiceCaptions } from './voice-captions';
 import { shortName } from './short-name';
 import { GAP_MODES } from './layer-meters.constants';
-import type { FadeMeter, LayerMeterRow, LayerMeters, ReportedVoice } from '../PreviewReadout.type';
+import type { FadeMeter, LayerMeterRow, LayerMeters, ReportedVoice, VoiceCaption } from '../PreviewReadout.type';
 
 const clamp01 = (value: number): number => Math.max(0, Math.min(1, value));
 
-const fadeMeter = (fade: ReportedVoice['fade']): FadeMeter | null => {
+const fadeMeter = (fade: ReportedVoice['fade'], t: I18n['t']): FadeMeter | null => {
   if (fade === null) return null;
   const { kind, remainingSeconds, totalSeconds } = fade;
   return {
     kind,
     fill: totalSeconds > 0 ? clamp01(1 - remainingSeconds / totalSeconds) : 1,
-    label: `${kind === 'in' ? 'fade in' : 'fade out'} ${remainingSeconds.toFixed(1)}s`,
+    label: t(kind === 'in' ? 'msu:preview.fadeIn' : 'msu:preview.fadeOut', { seconds: remainingSeconds.toFixed(1) }),
   };
 };
 
-const loopNote = (loopSeconds: number | null, durationSeconds: number): string =>
-  loopSeconds !== null && loopSeconds > 0 && loopSeconds < durationSeconds
-    ? ` · repeats from ${clock(loopSeconds)}`
-    : '';
+const timeLabel = (voice: ReportedVoice, t: I18n['t']): string => {
+  const { positionSeconds, durationSeconds, loopSeconds } = voice;
+  const position = clock(positionSeconds);
+  const duration = clock(durationSeconds);
+  return loopSeconds !== null && loopSeconds > 0 && loopSeconds < durationSeconds
+    ? t('msu:preview.repeats', { position, duration, loop: clock(loopSeconds) })
+    : `${position} / ${duration}`;
+};
 
-const voiceRow = (voice: ReportedVoice, index: number, caption: string, title: string | null): LayerMeterRow => {
+const voiceRow = (voice: ReportedVoice, index: number, named: VoiceCaption, t: I18n['t']): LayerMeterRow => {
   const { positionSeconds, durationSeconds, loopSeconds } = voice;
   const measured = durationSeconds > 0;
   const intro = loopSeconds !== null && loopSeconds > 0 && loopSeconds < durationSeconds;
   return {
     id: `voice-${index}`,
     kind: 'voice',
-    caption,
-    title,
+    caption: named.caption,
+    title: named.title,
     fill: measured ? clamp01(positionSeconds / durationSeconds) : null,
-    label: measured
-      ? `${clock(positionSeconds)} / ${clock(durationSeconds)}${loopNote(loopSeconds, durationSeconds)}`
-      : 'playing',
-    fade: fadeMeter(voice.fade),
+    label: measured ? timeLabel(voice, t) : t('msu:preview.playing'),
+    fade: fadeMeter(voice.fade, t),
     introFill: measured && intro ? clamp01(loopSeconds / durationSeconds) : null,
   };
 };
 
-const silentRow = (report: MsuLayerReport): LayerMeterRow => ({
+const silentRow = (report: MsuLayerReport, t: I18n['t']): LayerMeterRow => ({
   id: 'voice-silent',
   kind: 'voice',
   caption: report.fileName === null ? '-' : shortName(report.fileName),
   title: report.fileName,
   fill: null,
-  label: report.fileName === null ? 'idle' : 'ended',
+  label: report.fileName === null ? t('msu:preview.idle') : t('msu:preview.ended'),
   fade: null,
 });
 
-const voiceRows = (report: MsuLayerReport, hasGap: boolean): LayerMeterRow[] => {
-  const captions = voiceCaptions(report.voices);
+const voiceRows = (report: MsuLayerReport, hasGap: boolean, t: I18n['t']): LayerMeterRow[] => {
+  const captions = voiceCaptions(report.voices, t);
   if (report.voices.length > 0) {
     return report.voices.map((voice, index) => {
       const label = captions[index];
       if (label === undefined) throw new Error('voiceCaptions returned fewer captions than voices');
-      return voiceRow(voice, index, label.caption, label.title);
+      return voiceRow(voice, index, label, t);
     });
   }
-  return hasGap ? [] : [silentRow(report)];
+  return hasGap ? [] : [silentRow(report, t)];
 };
 
-const nextRow = (report: MsuLayerReport, hasGap: boolean): LayerMeterRow | null => {
+const nextRow = (report: MsuLayerReport, hasGap: boolean, t: I18n['t']): LayerMeterRow | null => {
   const { nextEventInSeconds, waitSeconds, sounding } = report;
-  const row = { id: 'next', kind: 'next' as const, caption: 'next', title: null, fade: null };
+  const row = { id: 'next', kind: 'next' as const, caption: t('msu:preview.next'), title: null, fade: null };
 
   if (!hasGap) return null;
   if (nextEventInSeconds !== null) {
     return {
       ...row,
       fill: waitSeconds !== null && waitSeconds > 0 ? clamp01(1 - nextEventInSeconds / waitSeconds) : null,
-      label: `next in ${nextEventInSeconds.toFixed(1)}s`,
+      label: t('msu:preview.nextIn', { seconds: nextEventInSeconds.toFixed(1) }),
     };
   }
-  if (sounding) return { ...row, fill: null, label: 'waiting for this sound to finish' };
-  return { ...row, fill: null, label: 'idle' };
+  if (sounding) return { ...row, fill: null, label: t('msu:preview.waiting') };
+  return { ...row, fill: null, label: t('msu:preview.idle') };
 };
 
-const layerMeters = (report: MsuLayerReport): LayerMeters => {
+const layerMeters = (report: MsuLayerReport, t: I18n['t']): LayerMeters => {
   const hasGap = GAP_MODES.includes(report.modeKind);
-  return { voices: voiceRows(report, hasGap), next: nextRow(report, hasGap) };
+  return { voices: voiceRows(report, hasGap, t), next: nextRow(report, hasGap, t) };
 };
 
 export { layerMeters };

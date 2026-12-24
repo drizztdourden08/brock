@@ -1,4 +1,5 @@
 /* @layer renderer-shell @kind component */
+import { useT } from '@drizztdourden08/brock-react';
 import { Icon, IconButton } from '@drizztdourden08/tessera/primitives';
 import { useMsuStudioGame } from '../game/useMsuStudioGame';
 import { PlayOriginalButton } from './PlayOriginalButton';
@@ -8,6 +9,7 @@ const PlayToggleButtons = (props: PlayToggleButtonsProps) => {
   const { subject, playLabel, hasReplacement, playing, playingOriginal, onPlay, onStop, onPlayOriginal } = props;
   const canCompare = useMsuStudioGame<never, never>().preview !== undefined;
   const stoppable = props.stoppable ?? playing;
+  const t = useT();
 
   return (
     <>
@@ -15,7 +17,7 @@ const PlayToggleButtons = (props: PlayToggleButtonsProps) => {
         <IconButton
           variant="ghost"
           size="sm"
-          label={stoppable ? `Stop ${subject}` : playLabel}
+          label={stoppable ? t('msu:studio.stopSubject', { subject }) : playLabel}
           active={playing}
           onClick={stoppable ? onStop : onPlay}
         >

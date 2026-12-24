@@ -1,5 +1,5 @@
 /* @layer renderer-shell @kind component */
-import { useT } from '@drizztdourden08/brock-react';
+import { useT, useText } from '@drizztdourden08/brock-react';
 import { useMsuStudioGame } from '../game/useMsuStudioGame';
 import { sectionGroup } from './studio-frame/section-group';
 import { editorLabelOf } from './studio-frame/editor-label-of';
@@ -15,6 +15,7 @@ import type { MsuEffectsPanelProps } from './msu.type';
 const MsuEffectsPanel = (props: MsuEffectsPanelProps) => {
   const { tabId, channels, pack, manifest, saveBase, files, isLayered, readOnly, tabs, packPanel, onDeleteConfirm, onReload } = props;
   const t = useT();
+  const text = useText();
   const game = useMsuStudioGame<never, never>();
   const panel = useEffectsPanel(props);
   const { filter, setFilter, panelOf, rows, open } = panel;
@@ -43,7 +44,7 @@ const MsuEffectsPanel = (props: MsuEffectsPanelProps) => {
     />
   );
 
-  const toolbar = [sectionGroup(tabs, t), soundFindGroup(game.soundFilterPlaceholder, filter, setFilter, t)];
+  const toolbar = [sectionGroup(tabs, t), soundFindGroup(text(game.soundFilterPlaceholder), filter, setFilter, t)];
 
   return (
     <SoundPanelShell

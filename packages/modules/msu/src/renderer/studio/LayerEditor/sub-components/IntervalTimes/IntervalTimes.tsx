@@ -21,7 +21,7 @@ const IntervalTimes = (props: IntervalTimesProps) => {
         {atSeconds.length === 0 && <Text variant="caption">{t('msu:interval.none')}</Text>}
         {atSeconds.map((seconds) => (
           <Flex key={seconds} gap="xs" align="center" className="layer-card__interval">
-            <Status tone="neutral">{seconds}s</Status>
+            <Status tone="neutral">{t('msu:interval.seconds', { seconds })}</Status>
             <IconButton
               variant="ghost"
               size="sm"

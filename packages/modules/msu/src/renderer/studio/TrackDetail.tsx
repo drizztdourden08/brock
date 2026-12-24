@@ -14,14 +14,15 @@ const TrackDetail = (props: TrackDetailProps) => {
   const { msu, pack, row, readOnly, controls, onClose, onConfirm } = props;
   const t = useT();
   const { trackNum, description, fileName } = row;
-  const target = trackTarget(trackNum);
+  const slot = t('msu:studio.slot', { number: trackNum });
+  const target = trackTarget(trackNum, slot);
 
   return (
     <>
-      <StudioSection title={`#${trackNum} ${description}`} action={<CloseDetailButton label={`Close slot ${trackNum}`} onClose={onClose} />}>
+      <StudioSection title={`#${trackNum} ${description}`} action={<CloseDetailButton label={t('msu:studio.closeSlot', { number: trackNum })} onClose={onClose} />}>
         <TrackActions trackNum={trackNum} hasAudio={fileName !== null} controls={controls} />
         {controls.playing === trackNum && (
-          <PreviewReadout store={msu.reportStore} previewKey={trackPreviewKey(trackNum)} label={`slot ${trackNum}`} />
+          <PreviewReadout store={msu.reportStore} previewKey={trackPreviewKey(trackNum)} label={slot} />
         )}
       </StudioSection>
 

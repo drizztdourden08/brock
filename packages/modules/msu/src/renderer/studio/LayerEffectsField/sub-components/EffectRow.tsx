@@ -17,7 +17,7 @@ const EffectRow = (props: EffectRowProps) => {
       <Text className="layer-card__effect-label">{label}</Text>
       <NumberInput value={value} min={-MAX_DB} max={MAX_DB} step={0.5} sizeToContent disabled={disabled}
         onChange={(next) => onChange(set(db(next)))} />
-      <Text className="layer-card__effect-unit">dB</Text>
+      <Text className="layer-card__effect-unit">{t('msu:effects.db')}</Text>
     </Flex>
   );
 
@@ -36,7 +36,7 @@ const EffectRow = (props: EffectRowProps) => {
             <Text className="layer-card__effect-label">{t('msu:effects.cutoff')}</Text>
             <NumberInput value={effect.frequencyHz} min={MIN_HZ} max={MAX_HZ} step={50} sizeToContent disabled={disabled}
               onChange={(next) => onChange({ ...effect, frequencyHz: hz(next) })} />
-            <Text className="layer-card__effect-unit">Hz</Text>
+            <Text className="layer-card__effect-unit">{t('msu:effects.hz')}</Text>
           </Flex>
         ) : (
           <>

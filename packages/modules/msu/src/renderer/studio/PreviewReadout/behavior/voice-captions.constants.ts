@@ -5,6 +5,6 @@ const TAIL_CHARS = 10;
 
 const UNKNOWN_NAME = '-';
 
-const FADE_MARK: Record<'in' | 'out', string> = { in: '(fade in)', out: '(fade out)' };
+const FADE_MARK = { in: 'msu:preview.markFadeIn', out: 'msu:preview.markFadeOut' } as const;
 
 export { MAX_CAPTION, HEAD_CHARS, TAIL_CHARS, UNKNOWN_NAME, FADE_MARK };

@@ -3,9 +3,9 @@ import { layersOfTrack, withTrackLayers } from '../pack-manifest';
 import { trackPreviewKey } from '../preview-key';
 import type { LayerTarget } from './layer-target.type';
 
-const trackTarget = (trackNum: number): LayerTarget => ({
+const trackTarget = (trackNum: number, label: string): LayerTarget => ({
   previewKey: trackPreviewKey(trackNum),
-  label: `slot ${trackNum}`,
+  label,
   read: (manifest) => layersOfTrack(manifest, trackNum),
   write: (base, layers) => withTrackLayers(base, trackNum, layers),
   oneShot: false,

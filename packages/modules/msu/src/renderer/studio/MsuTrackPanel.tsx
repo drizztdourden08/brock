@@ -1,4 +1,5 @@
 /* @layer renderer-shell @kind component */
+import { useText } from '@drizztdourden08/brock-react';
 import { useMsuStudioGame } from '../game/useMsuStudioGame';
 import './MsuTrackPanel.css';
 import { Box, Text } from '@drizztdourden08/tessera/primitives';
@@ -9,6 +10,7 @@ import type { MsuTrackPanelProps } from './MsuTrackPanel.type';
 const MsuTrackPanel = (props: MsuTrackPanelProps) => {
   const { rows, files, unusedFiles, busy, readOnly, selected, note, controls, onSelect, onDeleteFile } = props;
   const game = useMsuStudioGame<never, never>();
+  const text = useText();
   const sectionProps = { files, selected, controls, onSelect };
 
   return (
@@ -16,12 +18,12 @@ const MsuTrackPanel = (props: MsuTrackPanelProps) => {
       {note !== null && <Text className="msu-status msu-status--error">{note}</Text>}
 
       <TrackSection
-        title={game.slotTitles.base}
+        title={text(game.slotTitles.base)}
         rows={rows.filter((r) => r.trackNum < game.extendedThreshold)}
         {...sectionProps}
       />
       <TrackSection
-        title={game.slotTitles.extended}
+        title={text(game.slotTitles.extended)}
         rows={rows.filter((r) => r.trackNum >= game.extendedThreshold)}
         {...sectionProps}
       />

@@ -1,4 +1,6 @@
 /* @layer renderer-shell @kind hook */
+import type { I18n } from '@drizztdourden08/brock-core/i18n';
+import { useT } from '@drizztdourden08/brock-react';
 import { useCallback, useEffect, useState } from 'react';
 import type { MsuEngine, MsuPackManifest } from '../../../types';
 import { useMsuStudioGame } from '../../game/useMsuStudioGame';
@@ -8,23 +10,26 @@ import { soundPreviewKey } from './preview-key';
 import { channelIndexOf, isAdditiveChannel } from './sound-channel-kind';
 import { singleSoundManifest } from './sound-manifest';
 
-const overlapNote = (setCount: number, voiceCap: number | null): string | null => {
+const overlapNote = (setCount: number, voiceCap: number | null, t: I18n['t']): string | null => {
   if (setCount <= 1) return null;
-  return voiceCap === null ? `${setCount} overlapping` : `${setCount} of ${voiceCap} overlapping`;
+  return voiceCap === null
+    ? t('msu:preview.overlapping', { count: setCount })
+    : t('msu:preview.overlappingOf', { count: setCount, cap: voiceCap });
 };
 
-const readChannel = (engine: MsuEngine, channel: string): PreviewReport | null => {
+const readChannel = (engine: MsuEngine, channel: string, t: I18n['t']): PreviewReport | null => {
   const report = engine.reportChannel(channel);
   if (report === null) return null;
   return {
     key: soundPreviewKey(channel, report.id),
     elapsedSeconds: report.elapsedSeconds,
     layers: report.layers,
-    detail: overlapNote(report.setCount, report.voiceCap),
+    detail: overlapNote(report.setCount, report.voiceCap, t),
   };
 };
 
 const useSoundPreview = (pack: string | null, manifest: MsuPackManifest) => {
+  const t = useT();
   const { config } = useMsuStudioGame<never, never>();
   const { start, stop: stopSession, retrigger, error, reportStore } = usePreviewSession(pack);
   const [playing, setPlaying] = useState<string | null>(null);
@@ -43,11 +48,11 @@ const useSoundPreview = (pack: string | null, manifest: MsuPackManifest) => {
     setPlaying(key);
     const started = await start({
       manifest: singleSoundManifest(manifest, channel, soundId),
-      read: (engine) => readChannel(engine, channel),
+      read: (engine) => readChannel(engine, channel, t),
       begin: fire,
     });
     if (!started) setPlaying((current) => (current === key ? null : current));
-  }, [playing, config, manifest, start, retrigger]);
+  }, [playing, config, manifest, start, retrigger, t]);
 
   useEffect(() => stop, [pack, stop]);
 

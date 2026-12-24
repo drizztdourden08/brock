@@ -22,7 +22,7 @@ const MsuPackToolbar = (props: MsuPackToolbarProps) => {
             onKeyDown={(e) => { if (e.key === 'Enter' && !blocked) onCreate(); }}
           />
           <Button variant="secondary" size="sm" disabled={blocked} onClick={onCreate}>
-            Create Empty
+            {t('msu:toolbar.createEmpty')}
           </Button>
         </Flex>
       </Field>

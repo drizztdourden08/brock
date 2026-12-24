@@ -19,7 +19,7 @@ const OptimizeActions = (props: OptimizeActionsProps) => {
       )}
       {step === 'preview' && convertibleCount > 0 && (
         <Button variant="primary" onClick={() => { void convert(); }}>
-          Convert {convertibleCount} file{convertibleCount === 1 ? '' : 's'}
+          {t('msu:optimize.convertFiles', { count: convertibleCount })}
         </Button>
       )}
     </>

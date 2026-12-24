@@ -3,7 +3,7 @@ import { msg } from '@drizztdourden08/brock-core/i18n';
 import { isZip, unzip } from '../../archive';
 import { packDir } from '../../paths';
 import type { ImportReport } from './import-job/import-job.type';
-import { MSU_TRACK_PATTERN, NO_TRACKS_ERROR } from './msu-store.constants';
+import { MSU_TRACK_PATTERN } from './msu-store.constants';
 import type { MsuResult, MsuStoreEnv, MsuTrackEntry, MsuTrackSource, PackSource } from './msu-store.type';
 
 const install = async (env: MsuStoreEnv, pack: string, source: PackSource, report: ImportReport): Promise<MsuResult> => {
@@ -20,7 +20,7 @@ const install = async (env: MsuStoreEnv, pack: string, source: PackSource, repor
     await write({ name, bytes }, 1, 1);
     copied = 1;
   }
-  return copied === 0 ? { success: false, error: NO_TRACKS_ERROR } : { success: true, fileCount: copied };
+  return copied === 0 ? { success: false, error: env.text(msg('msu:store.noTracks')) } : { success: true, fileCount: copied };
 };
 
 const failureOf = (result: MsuResult): string | null => (result.success ? null : (result.error ?? null));

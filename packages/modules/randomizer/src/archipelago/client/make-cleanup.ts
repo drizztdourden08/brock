@@ -1,4 +1,5 @@
 /* @layer core @kind logic */
+import { msg } from '@drizztdourden08/brock-core/i18n';
 import type { Reconnector } from '../reconnect/reconnector.type';
 import type { ClientKit } from './client-kit.type';
 
@@ -25,7 +26,7 @@ const makeCleanup =
     network.stop();
     kit.log('[Online] Session closed');
     kit.notifyConnection({ state: 'closed' });
-    kit.emit({ type: 'disconnected', reason: 'Session closed' });
+    kit.emit({ type: 'disconnected', reason: msg('randomizer:notice.connection.closed') });
   };
 
 export { makeCleanup };

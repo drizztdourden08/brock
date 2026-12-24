@@ -1,4 +1,6 @@
 /* @layer core @kind constants */
-const ROOM_MISMATCH = '[Online] This save belongs to another Archipelago room';
+import { msg } from '@drizztdourden08/brock-core/i18n';
+
+const ROOM_MISMATCH = msg('randomizer:notice.refused.other-room');
 
 export { ROOM_MISMATCH };

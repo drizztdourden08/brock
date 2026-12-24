@@ -1,94 +1,48 @@
 /* @layer core @kind logic */
-import type { ApJsonMessagePart } from '../protocol/protocol.type';
+import { msg } from '@drizztdourden08/brock-core/i18n';
 import type { ApPrintJsonPacket } from '../protocol/server-packets.type';
-import { itemPart } from './item-part';
+import { hintNotice } from './hint-notice';
+import { itemNotice } from './item-notice';
 import { isNonGameClient } from './non-game-client';
 import { noticeOf } from './notice-of';
-import { TONE_OF_PART } from './notice-of-print.constants';
+import { noticeOfLine } from './notice-of-line';
 import type { PrintSide, SlotContext } from './notice-of-print.type';
-import type { NoticePart, OnlineNotice } from './notice.type';
+import { PLAYER_TONES } from './notice-tones.constants';
+import type { OnlineNotice } from './notice.type';
 import { playerPart } from './player-part';
-import type { NameTables } from '../data-package/name-tables.type';
-
-const typedPart = (part: ApJsonMessagePart, names: NameTables, id: number): NoticePart | null => {
-  switch (part.type) {
-    case 'player_id':
-      return playerPart(names.playerName(id));
-    case 'item_id':
-      return itemPart(names.itemName(id, part.player ?? 0));
-    case 'location_id':
-      return { text: names.locationName(id, part.player ?? 0) };
-    case undefined:
-    default:
-      return null;
-  }
-};
-
-const partOf = (part: ApJsonMessagePart, names: NameTables): NoticePart => {
-  const text = part.text ?? '';
-  const id = Number(text);
-  const typed = Number.isFinite(id) && text !== '' ? typedPart(part, names, id) : null;
-  if (typed !== null) return typed;
-  const tone = TONE_OF_PART[part.type ?? ''];
-  return tone === undefined ? { text } : { text, tone };
-};
-
-const itemNotice = (packet: ApPrintJsonPacket, side: PrintSide): OnlineNotice | null => {
-  const { item, receiving } = packet;
-  if (item === undefined || typeof receiving !== 'number') return null;
-  const { names, slot } = side;
-  const name = itemPart(names.itemName(item.item, receiving));
-  const finder = names.playerName(item.player);
-  const receiver = names.playerName(receiving);
-  if (receiving === slot && item.player === slot) return noticeOf('ownCheck', [{ text: 'You found your ' }, name]);
-  if (receiving === slot) {
-    return noticeOf('itemReceived', [{ text: 'Received ' }, name, { text: ' from ' }, playerPart(finder)], finder);
-  }
-  if (item.player === slot) {
-    return noticeOf('itemSent', [name, { text: ' sent to ' }, playerPart(receiver)], receiver);
-  }
-  if (receiving === item.player) {
-    return noticeOf('otherCheck', [playerPart(finder), { text: ' found their ' }, name]);
-  }
-  return noticeOf('otherCheck', [
-    playerPart(finder),
-    { text: ' sent ' },
-    name,
-    { text: ' to ' },
-    playerPart(receiver),
-  ]);
-};
-
-const hintNotice = (packet: ApPrintJsonPacket, side: PrintSide): OnlineNotice | null => {
-  if (!Array.isArray(packet.data)) return null;
-  const ours = packet.receiving === side.slot || packet.item?.player === side.slot;
-  return noticeOf(
-    ours ? 'hintOwn' : 'hintOther',
-    packet.data.map((part) => partOf(part, side.names)),
-  );
-};
 
 const joinNotice = (ctx: SlotContext): OnlineNotice | null => {
   const { packet, side, from, own, who } = ctx;
   if (own || isNonGameClient(packet)) return null;
   const game = side.names.gameOf(from);
-  return noticeOf('join', [who, { text: game ? ` joined, playing ${game}` : ' joined' }]);
+  const message = game
+    ? msg('randomizer:notice.joined-playing', { player: who.text, game })
+    : msg('randomizer:notice.joined', { player: who.text });
+  return noticeOfLine('join', { message, tones: PLAYER_TONES });
 };
 
 const partNotice = (ctx: SlotContext): OnlineNotice | null =>
-  ctx.own || isNonGameClient(ctx.packet) ? null : noticeOf('join', [ctx.who, { text: ' left' }]);
+  ctx.own || isNonGameClient(ctx.packet)
+    ? null
+    : noticeOfLine('join', { message: msg('randomizer:notice.left', { player: ctx.who.text }), tones: PLAYER_TONES });
 
 const chatNotice = (ctx: SlotContext): OnlineNotice | null =>
   ctx.own || !ctx.packet.message ? null : noticeOf('chat', [ctx.who, { text: `: ${ctx.packet.message}` }]);
 
 const goalNotice = (ctx: SlotContext): OnlineNotice =>
-  noticeOf('goal', ctx.own ? [{ text: 'You completed your goal' }] : [ctx.who, { text: ' completed their goal' }]);
+  noticeOfLine('goal', ctx.own
+    ? { message: msg('randomizer:notice.own-goal') }
+    : { message: msg('randomizer:notice.goal', { player: ctx.who.text }), tones: PLAYER_TONES });
 
 const releaseNotice = (ctx: SlotContext): OnlineNotice | null =>
-  ctx.own ? null : noticeOf('release', [ctx.who, { text: ' released their remaining items' }]);
+  ctx.own
+    ? null
+    : noticeOfLine('release', { message: msg('randomizer:notice.released', { player: ctx.who.text }), tones: PLAYER_TONES });
 
 const collectNotice = (ctx: SlotContext): OnlineNotice | null =>
-  ctx.own ? null : noticeOf('release', [ctx.who, { text: ' collected their remaining items' }]);
+  ctx.own
+    ? null
+    : noticeOfLine('release', { message: msg('randomizer:notice.collected', { player: ctx.who.text }), tones: PLAYER_TONES });
 
 const slotNotice = (packet: ApPrintJsonPacket, side: PrintSide): OnlineNotice | null => {
   const { slot: from } = packet;

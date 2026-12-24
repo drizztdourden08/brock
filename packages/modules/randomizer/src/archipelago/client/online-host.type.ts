@@ -1,4 +1,6 @@
 /* @layer core @kind types */
+import type { Text } from '@drizztdourden08/brock-core/i18n';
+
 interface ReceivedItem {
   index: number;
   item: number;
@@ -29,7 +31,7 @@ interface ScoutedInput {
 type SlotReading<P> =
   | { kind: 'ok'; deathLink: boolean; version?: string; placement(input: ScoutedInput): P }
   | { kind: 'malformed' }
-  | { kind: 'version'; message: string };
+  | { kind: 'version'; message: Text };
 
 interface OnlineConnection {
   url: string;

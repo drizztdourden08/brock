@@ -1,17 +1,16 @@
 /* @layer core @kind logic */
-import { SUMMARY_TEXT } from './notice-burst.constants';
-import { noticeOf } from './notice-of';
-import type { NoticePart, OnlineNotice } from './notice.type';
-import { playerPart } from './player-part';
+import { noticeOfLine } from './notice-of-line';
+import { SUMMARY_KEYS } from './notice-burst.constants';
+import { PLAYER_TONES } from './notice-tones.constants';
+import type { OnlineNotice } from './notice.type';
 
 const summaryOf = (notice: OnlineNotice, count: number): OnlineNotice => {
   const { kind, counterpart } = notice;
-  const [toPlayer, alone] = SUMMARY_TEXT[kind];
-  const parts: NoticePart[] =
-    counterpart && toPlayer !== alone
-      ? [{ text: `${count}${toPlayer}` }, playerPart(counterpart)]
-      : [{ text: `${count}${alone}` }];
-  return noticeOf(kind, parts, counterpart);
+  const [toPlayer, alone] = SUMMARY_KEYS[kind];
+  const line = counterpart && toPlayer !== alone
+    ? { message: { key: toPlayer, values: { count, player: counterpart } }, tones: PLAYER_TONES }
+    : { message: { key: alone, values: { count } } };
+  return noticeOfLine(kind, line, counterpart);
 };
 
 export { summaryOf };

@@ -8,7 +8,7 @@ const storeSlot = (ctx: OnlineContext, packet: PacketOf<'Connected'>): boolean =
   if (room.gameData === null) ctx.log(EARLY_CONNECT_WARNING, 'warn');
   const reading = ctx.deps.slot(packet.slot_data);
   if (reading.kind === 'version') {
-    ctx.fail(`[Online] ${reading.message}`);
+    ctx.fail(reading.message);
     return false;
   }
   if (reading.kind === 'malformed') {

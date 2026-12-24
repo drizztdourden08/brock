@@ -1,4 +1,5 @@
 /* @layer core @kind types */
+import type { Text } from '@drizztdourden08/brock-core/i18n';
 import type { NameTables } from '../data-package/name-tables.type';
 import type { GoalReporter } from '../goal/goal.type';
 import type { MessageLog } from '../messages/message-log-handle.type';
@@ -23,7 +24,7 @@ interface OnlineContext {
   send(packet: ApClientPacket): void;
   log(line: string, level?: 'warn' | 'error'): void;
   emit(event: ClientEvent): void;
-  fail(message: string, logLine?: string): void;
+  fail(message: Text | readonly Text[], logLine?: string): void;
   markConnected(): void;
   isLive(): boolean;
   setDeathLink(enabled: boolean): void;

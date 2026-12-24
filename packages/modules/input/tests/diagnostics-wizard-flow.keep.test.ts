@@ -6,6 +6,7 @@ import { isWizardBusy } from '../src/views/InputTester/sub-components/diagnostic
 import { pickDeviceKey } from '../src/views/InputTester/sub-components/diagnostics-wizard/behavior/pick-device-key';
 import { stepProblemOf } from '../src/views/InputTester/sub-components/diagnostics-wizard/behavior/step-problem-of';
 import { visibleSteps } from '../src/views/InputTester/sub-components/diagnostics-wizard/behavior/wizard-steps';
+import { PROBLEMS } from '../src/views/InputTester/sub-components/diagnostics-wizard/diagnostics-wizard.constants';
 import type { ChooserDevice } from '../src/views/InputTester/sub-components/diagnostics-wizard/diagnostics-wizard.type';
 
 const pad = (deviceKey: string): ChooserDevice => ({
@@ -63,9 +64,9 @@ describe('K1 a preselected pad', { tags: ['critical'] }, () => {
 
   it('blocks the intro with a message once the hold is released and the pad is not there', () => {
     const base = { step: 'intro', releaseStatus: 'done', restoreStatus: 'pending', preselected: true } as const;
-    expect(stepProblemOf({ ...base, deviceKey: null }, 0)).toMatch(/not found/);
+    expect(stepProblemOf({ ...base, deviceKey: null }, 0)).toBe(PROBLEMS.missingPad);
     expect(stepProblemOf({ ...base, deviceKey: 'a' }, 0)).toBeNull();
-    expect(stepProblemOf({ ...base, releaseStatus: 'pending', deviceKey: 'a' }, 0)).toMatch(/released/);
+    expect(stepProblemOf({ ...base, releaseStatus: 'pending', deviceKey: 'a' }, 0)).toBe(PROBLEMS.releasing);
   });
 });
 

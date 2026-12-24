@@ -43,7 +43,7 @@ const ConnectionSection = ({ value, onChange, lobbies, lobby, access, disabled }
             <RemoteAddress value={value.address} disabled={disabled} onChange={(address) => onChange({ address })} />
           </Field>
           <LobbyCodeField
-            value={value.code} error={lobby.kind === 'error' ? lobby.text : undefined} disabled={disabled}
+            value={value.code} error={lobby.kind === 'error' ? text(lobby.text) : undefined} disabled={disabled}
             onChange={(code) => onChange({ code })}
           />
         </>

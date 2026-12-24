@@ -31,9 +31,11 @@
   "brock": {
     "id": "game-info",
     "description": "One game info widget shared by every game: the game supplies a provider, the module polls, diffs and draws it.",
-    "renderer": "./src/renderer/index.ts"
+    "renderer": "./src/renderer/index.ts",
+    "locales": "./src/locales"
   },
   "dependencies": {
+    "@drizztdourden08/brock-core": "workspace:*",
     "@drizztdourden08/brock-react": "workspace:*"
   },
   "devDependencies": {

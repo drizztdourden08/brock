@@ -1,0 +1,15 @@
+{
+  "prefs.view.label": "View",
+  "prefs.view.description": "Show every block of a section, or only its compact lines.",
+  "prefs.view.full": "Full",
+  "prefs.view.compact": "Compact",
+  "prefs.refreshHz.label": "Refresh rate",
+  "prefs.refreshHz.description": "How many times a second the game is read.",
+  "prefs.hexIds.label": "Hex ids",
+  "prefs.hexIds.description": "Show ids as hexadecimal.",
+  "prefs.hideSpoilers.label": "Hide spoilers",
+  "prefs.hideSpoilers.description": "Mask values the player has not met yet.",
+  "prefs.sections.label": "Sections",
+  "prefs.sections.description": "Which sections the widget lists.",
+  "widget.title": "Game info"
+}

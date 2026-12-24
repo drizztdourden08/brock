@@ -2,9 +2,11 @@
 import '../augment';
 import type { RendererModule } from '@drizztdourden08/brock-react';
 import { answerBootTask } from './answer-boot-task';
+import { mcpLayer } from './mcp-layer';
 
 const mcpRenderer: RendererModule = {
   id: 'mcp',
+  messages: [mcpLayer],
   bootTasks: [answerBootTask],
 };
 

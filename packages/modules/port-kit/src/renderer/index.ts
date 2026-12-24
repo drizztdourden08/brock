@@ -1,9 +1,11 @@
 /* @layer renderer-shell @kind barrel */
 import '../augment';
 import type { RendererModule } from '@drizztdourden08/brock-react';
+import { portKitLayer } from './port-kit-layer';
 
 const portKitRenderer: RendererModule = {
   id: 'port-kit',
+  messages: [portKitLayer],
 };
 
 export default portKitRenderer;

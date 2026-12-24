@@ -482,5 +482,16 @@
   "tester.trigger.raw": "Raw",
   "tester.trigger.calibrated": "Calibrated",
   "tester.trigger.stepRest": "Rest",
-  "tester.trigger.stepMax": "Max"
+  "tester.trigger.stepMax": "Max",
+  "page.pads.keywords": "controller gamepad hid rumble raw bytes stick trigger calibrate report",
+  "page.directory.keywords": "controller gamepad directory mapping sdl vid pid rescan",
+  "page.diagnostics.keywords": "diagnostics wizard calibrate buttons mapping raw bytes hid",
+  "page.logs.keywords": "log connect disconnect hid report history",
+  "rumble.short": "100ms",
+  "rumble.medium": "250ms",
+  "rumble.long": "1000ms",
+  "rumble.triple": "3×100ms",
+  "controller.fact.guid": "GUID",
+  "stick.axisX": "X:",
+  "stick.axisY": "Y:"
 }

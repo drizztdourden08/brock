@@ -1,5 +1,6 @@
 /* @layer renderer-app @kind component */
 import { useMemo } from 'react';
+import { msg } from '@drizztdourden08/brock-core/i18n';
 import { useText } from '@drizztdourden08/brock-react';
 import type { LiveMeta, LivePage } from '@drizztdourden08/brock-react';
 import { useControllerDevices } from '../../../renderer/useControllerDevices';
@@ -10,7 +11,7 @@ const meta: LiveMeta = {
   icon: 'gamepad-2',
   empty: 'No controllers',
   order: 0,
-  keywords: ['controller', 'gamepad', 'hid', 'rumble', 'raw bytes', 'stick', 'trigger', 'calibrate', 'report'],
+  keywords: [msg('input:page.pads.keywords')],
 };
 
 const usePads = (): readonly LivePage[] => {

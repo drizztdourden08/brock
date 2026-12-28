@@ -1,5 +1,14 @@
 # @drizztdourden08/brock-randomizer
 
+## 0.127.2
+
+### Patch Changes
+
+- 774b0cc: Streamer mode: an app calls `setRandomizerStreamerMode(true)` to hide the seed, server address and port, slot name, lobby name and lobby code on the randomizer screens. Log lines are masked on screen only.
+  - @drizztdourden08/brock-core@0.127.2
+  - @drizztdourden08/brock-electron@0.127.2
+  - @drizztdourden08/brock-react@0.127.2
+
 ## 0.127.1
 
 ### Patch Changes

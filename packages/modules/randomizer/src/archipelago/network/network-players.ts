@@ -15,6 +15,7 @@ const buildNetworkPlayers = (input: NetworkStatusInput): NetworkPlayer[] => {
         slot: player.slot,
         team: player.team,
         name: player.name,
+        alias: player.alias,
         game: facts.games.get(player.slot) ?? '',
         status: online !== true && status !== 'goal' ? 'unknown' : status,
         online,

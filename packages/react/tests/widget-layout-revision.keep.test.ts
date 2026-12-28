@@ -1,5 +1,6 @@
 /* @layer renderer-shell @kind test */
 import { afterEach, describe, expect, it, vi } from 'vitest';
+import type { Text } from '@drizztdourden08/brock-core/i18n';
 import { widgetsIn } from '@drizztdourden08/tessera/composites';
 import type { ToastCloseReason } from '@drizztdourden08/tessera/composites';
 import type { LayoutPreset } from '../src/widgets/layout-preset.type';
@@ -7,7 +8,7 @@ import { fakeDisk, settle } from './fake-ui-views-disk';
 
 interface RaisedToast {
   message: string;
-  options: { action?: { label: string; onSelect: () => void }; onClose?: (reason: ToastCloseReason) => void; duration?: number };
+  options: { action?: { label: Text; onSelect: () => void }; onClose?: (reason: ToastCloseReason) => void; duration?: number };
 }
 
 const raised = vi.hoisted((): RaisedToast[] => []);
@@ -71,7 +72,7 @@ describe('K3 layout preset revision', { tags: ['standard'] }, () => {
     await next.widgetPersistence.load('p1');
     expect(next.layout()).toEqual(saved);
     expect(raised).toHaveLength(1);
-    expect(raised[0]?.options).toMatchObject({ duration: 0, action: { label: 'Reset' } });
+    expect(raised[0]?.options).toMatchObject({ duration: 0, action: { label: { key: 'brock-app:widgets.revision.reset' } } });
     expect(profile(disk).widgetLayoutRevision).toBe(1);
   });
 

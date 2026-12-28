@@ -7,7 +7,7 @@ import { layoutOverlay } from './layout-overlay';
 const layouts = new Map<string, OverlayLayout>();
 
 const keyOf = (slots: readonly OverlaySlotView[], outline: string, metrics: OverlayMetrics): string =>
-  [outline.length, outline.slice(0, 24), metrics.width, metrics.height, metrics.fontPx, ...slots.map((slot) => `${slot.anchor}=${slot.label}`)].join('|');
+  [outline.length, outline.slice(0, 24), metrics.width, metrics.height, metrics.fontPx, ...Object.values(metrics.directionNames ?? {}), ...slots.map((slot) => `${slot.anchor}=${slot.label}`)].join('|');
 
 const cachedLayout = (
   slots: readonly OverlaySlotView[], anchors: ControllerSilhouetteAnchorSet, outline: string, metrics: OverlayMetrics,

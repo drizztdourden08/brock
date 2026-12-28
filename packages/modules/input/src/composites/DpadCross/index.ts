@@ -1,4 +1,4 @@
 /* @layer renderer-components @kind barrel */
 export { DpadCross } from './DpadCross';
-export { IDLE_DPAD } from './DpadCross.constants';
-export type { DpadPressState } from './DpadCross.type';
+export { DPAD_DIRECTIONS, IDLE_DPAD } from './DpadCross.constants';
+export type { DpadDirection, DpadPressState } from './DpadCross.type';

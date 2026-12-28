@@ -6,7 +6,7 @@ import type { ControllerInputState } from '../../runtime/controller-input-store.
 import type { ResolvedControl, ResolvedDevice } from '../../family';
 import type { StickPairGroup } from '../../resolved-axis-groups/resolved-axis-groups.type';
 import type { ControllerSilhouetteAnchorSet } from '../../controller-anchors';
-import type { OverlaySlotView, PadOverlayState } from '../../composites/PadOverlay';
+import type { DirectionNames, OverlaySlotView, PadOverlayState } from '../../composites/PadOverlay';
 import type { PositionIcons } from '../../pad-overlay/pad-overlay.type';
 import type { DeviceCardAction } from '../../renderer/device-card-action.type';
 import type { RumbleTest } from '../../renderer/rumble-test.type';
@@ -27,6 +27,7 @@ interface PadOverlayModel {
   outline: string;
   anchors: ControllerSilhouetteAnchorSet;
   slots: readonly OverlaySlotView[];
+  directionNames: DirectionNames;
   icons: PositionIcons;
 }
 

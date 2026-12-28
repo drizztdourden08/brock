@@ -5,15 +5,15 @@ import { LAYOUT_DELAY_MS } from '../PadOverlay.constants';
 import { cachedLayout } from './cached-layout';
 import { layoutBare } from './layout-bare';
 
-const useOverlayLayout = ({ outline, anchors, slots, names = true }: PadDrawing, metrics: OverlayMetrics | null): OverlayLayout | null => {
+const useOverlayLayout = ({ outline, anchors, slots, names = true, directionNames }: PadDrawing, metrics: OverlayMetrics | null): OverlayLayout | null => {
   const [layout, setLayout] = useState<OverlayLayout | null>(null);
 
   useEffect(() => {
     if (!metrics) return undefined;
     const layoutOf = names ? cachedLayout : layoutBare;
-    const timer = setTimeout(() => setLayout(layoutOf(slots, anchors, outline, metrics)), LAYOUT_DELAY_MS);
+    const timer = setTimeout(() => setLayout(layoutOf(slots, anchors, outline, { ...metrics, directionNames })), LAYOUT_DELAY_MS);
     return () => clearTimeout(timer);
-  }, [slots, anchors, outline, names, metrics]);
+  }, [slots, anchors, outline, names, directionNames, metrics]);
 
   return layout;
 };

@@ -33,7 +33,7 @@ export type { GlyphSource } from './glyph-source.type';
 export { CONTROLLER_SLOT_IDS } from '../pad/controller-slot-ids.constants';
 export type { ControllerExtra } from '../pad/controller-slot.type';
 export { PadOverlay } from '../composites/PadOverlay';
-export type { OverlaySlotView, PadOverlayState } from '../composites/PadOverlay';
+export type { DirectionNames, OverlaySlotView, PadOverlayState } from '../composites/PadOverlay';
 export { DpadCross } from '../composites/DpadCross';
 export {
   CONTROLLER_SILHOUETTE_ANCHOR_IDS, CONTROLLER_SILHOUETTE_ANCHORS, CONTROLLER_SILHOUETTE_VARIANTS,

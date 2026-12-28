@@ -9,6 +9,7 @@ const usage = {
     'Pass outline and anchors from the silhouette of the pad, slots for the parts to draw, and state for what is held now.',
     'Each slot names its anchor, its kind (button, analog, stick or dpad), its glyph image and its label.',
     'Take outline, anchors, slots and state from usePadOverlay(deviceKey), or build the state of a raw reading with padToOverlayState.',
+    'Pass directionNames for up, right, down and left in the language of the app; usePadOverlay gives them in overlay.directionNames.',
     'Pass names={false} for the drawing alone: no callouts, and the pad fills the box it is in.',
     'Pass label for the name read aloud; the drawing grows above and below when the callouts need more room.',
   ],
@@ -21,7 +22,7 @@ const Pad = ({ outline, anchors }: { outline: string; anchors: ControllerSilhoue
 );
 `,
   buildingBlock: true,
-  propsHash: '50beaf526291f303',
+  propsHash: '32df2f2264bd5b9e',
 } satisfies ComponentUsage;
 
 export { usage };

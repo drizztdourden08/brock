@@ -11,6 +11,7 @@ import { CONTROLLER_SILHOUETTE_PATHS } from '@drizztdourden08/tessera/composites
 import { CONTROLLER_SILHOUETTE_ANCHORS } from '../../../controller-anchors';
 import { vidPidKey } from '../../../pad-overlay/vid-pid-key';
 import type { PadOverlayModel } from '../ControllerPage.type';
+import { directionNamesOf } from './direction-names';
 import { slotViewsOf } from './slot-views';
 
 const useOverlaySlots = (entry: DeviceEntry | undefined, resolved: ResolvedDevice | null): PadOverlayModel | null => {
@@ -25,6 +26,7 @@ const useOverlaySlots = (entry: DeviceEntry | undefined, resolved: ResolvedDevic
       outline: CONTROLLER_SILHOUETTE_PATHS[variant],
       anchors: CONTROLLER_SILHOUETTE_ANCHORS[variant],
       slots: slotViewsOf(slots, sources, text),
+      directionNames: directionNamesOf(text),
       icons: positionIconsOf(slots, positions),
     };
   }, [entry, resolved, sources, text]);

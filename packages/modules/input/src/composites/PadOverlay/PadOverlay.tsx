@@ -4,15 +4,18 @@ import type { CSSProperties } from 'react';
 import { Box, Svg, SvgPath } from '@drizztdourden08/tessera/primitives';
 import { describePart } from './behavior/describe-part';
 import { isActive } from './behavior/is-active';
+import { useDirectionNames } from './behavior/useDirectionNames';
 import { useFittedOverlay } from './behavior/useFittedOverlay';
 import type { PadOverlayProps } from './PadOverlay.type';
 import { OverlayLabel } from './sub-components/OverlayLabel';
 import { OverlayPart } from './sub-components/OverlayPart';
 import './PadOverlay.css';
 
-const PadOverlay = ({ outline, anchors, slots, state, label, names = true, onGrownChange }: PadOverlayProps) => {
+const PadOverlay = (props: PadOverlayProps) => {
+  const { outline, anchors, slots, state, label, names = true, onGrownChange } = props;
+  const directionNames = useDirectionNames(props.directionNames);
   const ref = useRef<HTMLElement>(null);
-  const { layout, grownTo } = useFittedOverlay(ref, { outline, anchors, slots, names });
+  const { layout, grownTo } = useFittedOverlay(ref, { outline, anchors, slots, names, directionNames });
   const held = slots.filter((slot) => isActive(slot.kind, state[slot.anchor]));
   const isGrown = grownTo > 0;
   const grown = isGrown ? ({ '--pad-overlay-grow': `${grownTo}px` } as CSSProperties) : undefined;
@@ -47,7 +50,7 @@ const PadOverlay = ({ outline, anchors, slots, state, label, names = true, onGro
               <OverlayLabel
                 key={anchor}
                 placed={placed}
-                detail={describePart(placed.part.slot, state[anchor])}
+                detail={describePart(placed.part.slot, state[anchor], directionNames)}
                 active={isActive(kind, state[anchor])}
               />
             );

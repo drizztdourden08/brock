@@ -1,22 +1,23 @@
 /* @layer renderer-components @kind constants */
 import type { ControllerSlotId } from '../../pad/controller-slot.type';
-import type { OverlayPartKind } from './PadOverlay.type';
+import type { DpadDirection } from '../DpadCross';
+import type { DirectionNames, OverlayPartKind } from './PadOverlay.type';
 
-const DIRECTION_NAMES = { up: 'Up', right: 'Right', down: 'Down', left: 'Left' } as const;
+const DIRECTION_NAMES: DirectionNames = { up: 'Up', right: 'Right', down: 'Down', left: 'Left' };
 
-const FACE_DIRECTIONS: Readonly<Partial<Record<ControllerSlotId, string>>> = {
-  'face.north': DIRECTION_NAMES.up,
-  'face.east': DIRECTION_NAMES.right,
-  'face.south': DIRECTION_NAMES.down,
-  'face.west': DIRECTION_NAMES.left,
+const FACE_DIRECTIONS: Readonly<Partial<Record<ControllerSlotId, DpadDirection>>> = {
+  'face.north': 'up',
+  'face.east': 'right',
+  'face.south': 'down',
+  'face.west': 'left',
 };
 
 const MIN_UNDERLINE_SAMPLE = '0'.repeat(5);
 
 const GLYPH_REACH: Readonly<Record<OverlayPartKind, number>> = { button: 1.15, analog: 1.15, stick: 1.1, dpad: 1.1 };
 
-const DETAIL_SAMPLES: Readonly<Record<OverlayPartKind, string>> = {
-  button: '', analog: '100%', stick: '-0.00, -0.00', dpad: 'Down + Right',
+const DETAIL_SAMPLES: Readonly<Record<Exclude<OverlayPartKind, 'dpad'>, string>> = {
+  button: '', analog: '100%', stick: '-0.00, -0.00',
 };
 
 const FRAME_PAD = 8;

@@ -81,6 +81,16 @@ describe('K1 face button second line', { tags: ['critical'] }, () => {
     }
   });
 
+  it('says the directions in the names it is given, and makes room for them', () => {
+    const directionNames = { up: 'Haut', right: 'Vers la droite', down: 'Bas', left: 'Gauche' };
+    const dpad: OverlaySlotView = { anchor: 'dpad.up', kind: 'dpad', glyph: '', label: 'D' };
+    const held = { dpad: { up: true, right: true, down: false, left: false } };
+    expect(describePart(slotOf('A', 'face.east'), undefined, directionNames)).toBe('Vers la droite');
+    expect(describePart(dpad, held, directionNames)).toBe('Haut + Vers la droite');
+    expect(describePart(dpad, held)).toBe('Up + Right');
+    expect(labelSize(dpad, { ...metrics, directionNames }).w).toBe('Haut + Vers la droite'.length * CHAR);
+  });
+
   it('follows where the Nintendo button sits, not its letter', () => {
     const byLabel = Object.fromEntries(faceOf('nintendo').map((slot) => [slot.label, describePart(slot, undefined)]));
     expect(byLabel).toEqual({ A: 'Right', B: 'Down', X: 'Up', Y: 'Left' });

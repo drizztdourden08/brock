@@ -2,9 +2,11 @@
 import type { ControllerSilhouetteAnchorSet } from '../../controller-anchors';
 import type { InputIconSource } from '@drizztdourden08/tessera/primitives';
 import type { ControllerSlotId } from '../../pad/controller-slot.type';
-import type { DpadPressState } from '../DpadCross';
+import type { DpadDirection, DpadPressState } from '../DpadCross';
 
 type OverlayPartKind = 'button' | 'analog' | 'stick' | 'dpad';
+
+type DirectionNames = Readonly<Record<DpadDirection, string>>;
 
 type LabelSide = 'left' | 'right';
 
@@ -53,10 +55,11 @@ interface PadOverlayProps {
   state: PadOverlayState;
   label: string;
   names?: boolean;
+  directionNames?: DirectionNames;
   onGrownChange?: (grown: boolean) => void;
 }
 
-type PadDrawing = Pick<PadOverlayProps, 'outline' | 'anchors' | 'slots' | 'names'>;
+type PadDrawing = Pick<PadOverlayProps, 'outline' | 'anchors' | 'slots' | 'names' | 'directionNames'>;
 
 interface PlacedPart {
   slot: OverlaySlotView;
@@ -91,6 +94,7 @@ interface OverlayMetrics {
   height: number;
   fontPx: number;
   measure: TextMeasure;
+  directionNames?: DirectionNames;
 }
 
 interface OverlayFrame {
@@ -142,7 +146,7 @@ interface OverlayLabelProps {
 }
 
 export type {
-  AnchorFrame, Bounds, BoxSize, FittedOverlay, LabelSide, Nudge, OverlayFrame, OverlayHaloProps, OverlayLabelProps, OverlayLayout,
+  AnchorFrame, Bounds, BoxSize, DirectionNames, FittedOverlay, LabelSide, Nudge, OverlayFrame, OverlayHaloProps, OverlayLabelProps, OverlayLayout,
   OverlayMetrics, OverlayPartKind, OverlaySlotView, PadDrawing, PadOverlayProps, PadOverlayState, PartProps, PartState, PlacedLabel,
   PlacedPart, Point, StickCap, TextAnchor, TextMeasure,
 };

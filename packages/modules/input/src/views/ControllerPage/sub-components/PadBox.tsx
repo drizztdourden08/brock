@@ -19,6 +19,7 @@ const PadBox = ({ page }: BoxProps) => {
           anchors={overlay.anchors}
           slots={overlay.slots}
           state={overlayState}
+          directionNames={overlay.directionNames}
           label={name}
           onGrownChange={setGrown}
         />

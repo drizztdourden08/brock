@@ -6,6 +6,8 @@ interface InventorySlot {
   id: string;
   label: string;
   tiers: readonly string[];
+  /** The name of each tier, in the order of tiers. A tier without one shows the label and its number. */
+  tierLabels?: readonly string[];
 }
 
 interface InventoryArea {

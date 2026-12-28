@@ -5,7 +5,7 @@ import './InventorySlotCell.css';
 
 const InventorySlotCell = ({ slot, view, art }: InventorySlotCellProps) => {
   const missing = view.level === 0;
-  const label = view.tiered && !missing ? `${slot.label} ${view.level}` : slot.label;
+  const { label } = view;
   const fallback = <Center><Text tone="faint">{slot.label.slice(0, 2)}</Text></Center>;
   return (
     <Box className={`inventory-slot${missing ? ' inventory-slot--missing' : ''}`} title={label}>

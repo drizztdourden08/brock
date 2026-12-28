@@ -4,6 +4,7 @@ import { mkdirSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { copyLibusbRuntime } from './copy-libusb-runtime.mjs';
 import { readJson } from './read-json.mjs';
+import { requireUdev } from './require-udev.mjs';
 import { sdl3ConfigDir } from './sdl3-config-dir.mjs';
 import { sdl3ConfigureArgs } from './sdl3-configure-args.mjs';
 
@@ -14,6 +15,7 @@ const isBuilt = ({ paths, pins }, markerFile) => {
     && marker.libusbVersion === pins.libusbVersion
     && marker.platformArch === paths.platformArch
     && marker.hidapiLibusb === true
+    && (process.platform !== 'linux' || marker.udev === true)
     && sdl3ConfigDir(paths.installDir) !== null;
 };
 
@@ -31,13 +33,14 @@ const buildSdl3 = (job, env) => {
   const cmake = (args) => execFileSync('cmake', args, { windowsHide: true, cwd: paths.nativeDir, stdio: 'inherit', env });
   mkdirSync(paths.sdlBuildDir, { recursive: true });
   cmake(sdl3ConfigureArgs(join(paths.thirdPartyDir, `SDL3-${pins.sdl3Version}`), job));
+  requireUdev(paths.sdlBuildDir);
   cmake(['--build', paths.sdlBuildDir, '--config', 'Release', '--parallel']);
   cmake(['--install', paths.sdlBuildDir, '--config', 'Release']);
   copyLibusbRuntime(job);
   const installed = sdl3ConfigDir(paths.installDir);
   if (!installed) throw new Error(`The SDL build finished but installed no SDL3Config.cmake under ${paths.installDir}.`);
   mkdirSync(dirname(markerFile), { recursive: true });
-  const marker = { sdl3Version: pins.sdl3Version, libusbVersion: pins.libusbVersion, platformArch: paths.platformArch, hidapiLibusb: true, builtAt: new Date().toISOString() };
+  const marker = { sdl3Version: pins.sdl3Version, libusbVersion: pins.libusbVersion, platformArch: paths.platformArch, hidapiLibusb: true, udev: process.platform === 'linux', builtAt: new Date().toISOString() };
   writeFileSync(markerFile, `${JSON.stringify(marker, null, 2)}\n`);
   return installed;
 };

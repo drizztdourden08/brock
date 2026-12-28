@@ -22,7 +22,7 @@ const WIN_ARCH = Object.freeze({
   arm64: { cmakePlatform: 'ARM64', libusbDir: 'VS2025/ARM64' },
 });
 
-const LIBUSB_HINT = Object.freeze({ linux: 'sudo apt install libusb-1.0-0-dev pkg-config', darwin: 'brew install libusb pkg-config' });
+const LIBUSB_HINT = Object.freeze({ linux: 'sudo apt install libusb-1.0-0-dev libudev-dev pkg-config', darwin: 'brew install libusb pkg-config' });
 
 const LIBUSB_RUNTIME_NAME = Object.freeze({ linux: 'libusb-1.0.so.0', darwin: 'libusb-1.0.0.dylib' });
 

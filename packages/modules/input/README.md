@@ -21,13 +21,15 @@ node node_modules/@drizztdourden08/brock-input/bin/ensure-addon.mjs --strict
 
 In a script, `ensureAddon` and `addonReady(result)` come from `@drizztdourden08/brock-input/ensure-addon`.
 
-A prebuild is `sdl3-input-<version>-<key>-<platform>-<arch>.tar.gz` on the `sdl3-addon-v<version>` release of the brock repo, with a `.sha256` beside it. `<key>` hashes the addon, SDL3 and libusb versions, so a moved pin finds no asset and falls back to a source build. `.github/workflows/sdl3-addon.yml` builds the prebuilds for win32-x64, linux-x64 and darwin-arm64 and uploads them. It runs by hand and on a change under `native/` on `main`. Raise `version` in `native/package.json` when the C++ changes.
+A prebuild is `sdl3-input-<version>-<key>-<platform>-<arch>.tar.gz` on the `sdl3-addon-v<version>` release of the brock repo, with a `.sha256` beside it. `<key>` hashes the addon, SDL3 and libusb versions, so a moved pin finds no asset and falls back to a source build. `.github/workflows/sdl3-addon.yml` builds the prebuilds for win32-x64, linux-x64 and darwin-arm64 and uploads them. It runs by hand and on a change under `native/` on `main`. Raise `version` in `native/package.json` when the C++ or the way SDL is built changes.
 
 To build from source in the brock checkout:
 
 ```sh
 pnpm --filter @drizztdourden08/brock-input addon:build
 ```
+
+On Linux a source build needs `libudev-dev` and `libusb-1.0-0-dev`, and it stops when SDL finds no udev. Without udev SDL reads every USB controller through libusb and takes it from the system.
 
 A source build keeps its CMake build folders in `native/third_party/`. Deep in a worktree or a pnpm store, that path can pass the Windows path length limit. Set `BROCK_INPUT_CMAKE_DIR` to a short folder to put the SDL3 and addon build folders there instead, or to `temp` for the system temp folder. Each copy of the package gets its own subfolder, named by a short hash of its path, so two checkouts never share a CMake cache. The downloads, the SDL3 source and the install stay in the package.
 

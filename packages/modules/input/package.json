@@ -76,8 +76,8 @@
     ],
     "ci": [
       {
-        "name": "Install libusb and pkg-config (Linux)",
-        "run": "sudo apt-get update && sudo apt-get install -y libusb-1.0-0-dev pkg-config",
+        "name": "Install libusb, libudev and pkg-config (Linux)",
+        "run": "sudo apt-get update && sudo apt-get install -y libusb-1.0-0-dev libudev-dev pkg-config",
         "os": "linux"
       },
       {
@@ -88,14 +88,15 @@
     ],
     "doctor": [
       {
-        "name": "libusb and pkg-config",
+        "name": "libusb, libudev and pkg-config",
         "os": "linux",
         "probe": [
           "pkg-config",
           "--exists",
-          "libusb-1.0"
+          "libusb-1.0",
+          "libudev"
         ],
-        "install": "sudo apt-get install -y libusb-1.0-0-dev pkg-config"
+        "install": "sudo apt-get install -y libusb-1.0-0-dev libudev-dev pkg-config"
       },
       {
         "name": "libusb and pkg-config",

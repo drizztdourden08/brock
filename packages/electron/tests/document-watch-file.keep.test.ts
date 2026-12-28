@@ -36,11 +36,11 @@ describe('K1 the watch of one granted file', { tags: ['critical'] }, () => {
   it('reports change when a temp file is renamed over it, and nothing for the temp name', async () => {
     const { granted, fakes, listener } = world;
     const file = join(granted, IN);
-    const temp = `${file}.tmp`;
+    const staged = `${file}.tmp`;
     await access.watchFile(file, listener);
-    await writeFile(temp, 'replaced');
+    await writeFile(staged, 'replaced');
     fakes[0]?.signal('rename', 'in.txt.tmp');
-    await rename(temp, file);
+    await rename(staged, file);
     fakes[0]?.signal('rename', 'in.txt');
     await seen([{ kind: 'change', path: file }]);
   });

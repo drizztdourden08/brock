@@ -21,7 +21,7 @@ jobs:
       contents: read
       packages: read
     with:
-      scripts: lint lint:md structure test app:build
+      scripts: lint lint:md structure test:pr app:build
       sync-check: false
 
   upgrade:

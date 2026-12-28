@@ -4,7 +4,7 @@ import type { SlotView } from './slot-view.type';
 
 const labelOf = ({ label, tiers, tierLabels }: InventorySlot, level: number): string => {
   if (level === 0) return label;
-  return tierLabels?.[level - 1] || (tiers.length > 1 ? `${label} ${level}` : label);
+  return tierLabels?.[level - 1] ?? (tiers.length > 1 ? `${label} ${level}` : label);
 };
 
 const slotView = (slot: InventorySlot, held: ReadonlySet<string>): SlotView => {

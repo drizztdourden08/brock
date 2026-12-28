@@ -31,6 +31,8 @@ Licence notes are in `NOTICE.md` and `LICENSE-world`.
 
 A game gives a `TrackerProvider` as `RandomizerGame.tracker`. Brock reads one status per location from it: checked, available or blocked.
 
+An `InventorySlot` lists the levels of an item in `tiers`. `tierLabels` names them in the same order: the held level then shows its name without a number. A level without a name shows `label` and its number, and a missing item shows `label`.
+
 ## `./archipelago`
 
 | Export | Holds |

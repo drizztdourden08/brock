@@ -7,6 +7,7 @@ export { cmakeDirOf } from './cmake-dir-of.mjs';
 export { prebuiltAssetOf } from './prebuilt-asset-of.mjs';
 export { buildKeyOf } from './build-key-of.mjs';
 export { readPins } from './read-pins.mjs';
+export { requireUdev } from './require-udev.mjs';
 export { ensureModeOf } from './ensure-mode-of.mjs';
 export { cachedPrebuiltOf, storePrebuilt } from './prebuilt-cache.mjs';
 export { rememberInstalled, restoreInstalledAddon } from './installed-cache.mjs';

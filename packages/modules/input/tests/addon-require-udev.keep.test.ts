@@ -3,7 +3,7 @@ import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
-import { requireUdev } from '../ensure-addon/require-udev.mjs';
+import { requireUdev } from '../ensure-addon/index.mjs';
 
 let buildDir = '';
 

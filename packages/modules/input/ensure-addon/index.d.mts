@@ -77,13 +77,14 @@ declare const cmakeDirOf: (packageDir: string, env: Record<string, string | unde
 declare const prebuiltAssetOf: (pins: AddonPins, platformArch: string) => PrebuiltAsset;
 declare const buildKeyOf: (versions: Omit<AddonPins, 'buildKey'>) => string;
 declare const readPins: (nativeDir: string) => AddonPins;
+declare const requireUdev: (sdlBuildDir: string, platform?: string) => void;
 declare const ensureModeOf: (argv: readonly string[]) => EnsureMode;
 declare const cachedPrebuiltOf: (asset: PrebuiltAsset, platformArch: string, env: Record<string, string | undefined>) => string | null;
 declare const storePrebuilt: (asset: PrebuiltAsset, platformArch: string, archive: string, env: Record<string, string | undefined>) => Promise<boolean>;
 declare const rememberInstalled: (job: AddonJob) => Promise<'stored' | 'present' | 'unmatched' | 'failed'>;
 declare const restoreInstalledAddon: (asset: PrebuiltAsset, platformArch: string, outDir: string, env: Record<string, string | undefined>) => boolean;
 
-export { ensureAddon, addonReady, addonStateOf, addonPathsOf, cmakeDirOf, prebuiltAssetOf, buildKeyOf, readPins, ensureModeOf, cachedPrebuiltOf, storePrebuilt, rememberInstalled, restoreInstalledAddon };
+export { ensureAddon, addonReady, addonStateOf, addonPathsOf, cmakeDirOf, prebuiltAssetOf, buildKeyOf, readPins, requireUdev, ensureModeOf, cachedPrebuiltOf, storePrebuilt, rememberInstalled, restoreInstalledAddon };
 export type {
   AddonPins, AddonPaths, AddonMarker, AddonStateInput, PrebuiltAsset, AddonJob, EnsureAddonRequest,
   AddonState, FetchOutcome, BuildOutcome, EnsureMode, EnsureResult,

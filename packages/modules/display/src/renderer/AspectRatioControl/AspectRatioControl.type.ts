@@ -1,5 +1,5 @@
 /* @layer renderer-shell @kind types */
-import type { SegmentOption } from '@drizztdourden08/tessera/primitives';
+import type { SettingsOption } from '@drizztdourden08/tessera/composites';
 import type { RatioCheck, RatioLimits } from '../../aspect-ratio/index';
 import type { PRESET_GROUP_IDS } from './AspectRatioControl.constants';
 
@@ -13,10 +13,10 @@ interface AspectRatioControlProps {
   label: string;
   description?: string;
   value: string;
-  options: SegmentOption[];
-  presetOptions?: SegmentOption[];
-  widePresets?: SegmentOption[];
-  tallPresets?: SegmentOption[];
+  options: SettingsOption[];
+  presetOptions?: SettingsOption[];
+  widePresets?: SettingsOption[];
+  tallPresets?: SettingsOption[];
   descriptions?: Record<string, string>;
   recommendedValue?: string;
   recommendedNote?: string;
@@ -31,7 +31,7 @@ interface AspectRatioControlProps {
 
 type PresetGroupId = (typeof PRESET_GROUP_IDS)[number];
 
-type PresetGroups = Readonly<Record<PresetGroupId, SegmentOption[] | undefined>>;
+type PresetGroups = Readonly<Record<PresetGroupId, SettingsOption[] | undefined>>;
 
 interface RatioChangeParams {
   value: string;
@@ -48,6 +48,16 @@ interface RatioPairParams {
   limits: RatioLimits;
   letterbox: boolean;
   onChange: (change: AspectRatioChange) => void;
+}
+
+interface RatioChoiceProps {
+  id: string;
+  title: string;
+  description?: string;
+  value: string;
+  options: SettingsOption[];
+  disabled: boolean;
+  onChange: (value: string) => void;
 }
 
 interface RatioPairFieldsProps {
@@ -67,5 +77,5 @@ interface RatioDetectedProps {
 
 export type {
   AspectRatioChange, AspectRatioControlProps, PresetGroupId, PresetGroups, RatioChangeParams, RatioPairParams,
-  RatioPairFieldsProps, RatioDetectedProps,
+  RatioChoiceProps, RatioPairFieldsProps, RatioDetectedProps,
 };

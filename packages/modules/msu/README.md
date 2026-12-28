@@ -48,7 +48,7 @@ The player keeps loaded tracks in a cache with a byte budget. The least recently
 | Sound cache, per channel | 128 MiB | 32 MiB |
 | Stream a file whose decoded size is over | never | 32 MiB |
 
-On a touch host a long file plays through a media element instead of being decoded. A cached streamed file counts the bytes of its blob. A shorter file is still decoded into an audio buffer, and so is a file whose length the media element cannot read. Pass `memory` to the engine or the session to change `touch`, `musicCacheBytes`, `soundCacheBytes` or `streamOverBytes`.
+On a touch host a long file plays through a media element instead of being decoded. A cached streamed file counts the bytes of its blob. A shorter file is still decoded into an audio buffer, and so is a file whose length the media element cannot read. The media element plays a `blob:` address, so an app with a Content Security Policy needs `blob:` in its `media-src`. Without it every long file is decoded whole before it starts, which takes seconds on a phone. Pass `memory` to the engine or the session to change `touch`, `musicCacheBytes`, `soundCacheBytes` or `streamOverBytes`.
 
 ## Unpacking
 

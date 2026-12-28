@@ -37,6 +37,8 @@ const endOf = (check: LobbyCheckOk, session: LobbySession, event: LobbyEvent, st
   return null;
 };
 
+const isAborted = (signal: AbortSignal | undefined): boolean => signal?.aborted === true;
+
 const abortedOf = (check: LobbyCheckOk): JoinOutcome => ({
   ok: false, error: formErrorOf({ code: 'closed', message: '' }, check.server, formLabelsOf()), code: 'aborted',
 });
@@ -45,13 +47,13 @@ const joinFromForm = async (
   check: LobbyCheckOk, config: RandomizerProfileConfig, options: JoinFormOptions,
 ): Promise<JoinOutcome> => {
   const { wanted, onProgress, signal } = options;
-  if (signal?.aborted === true) return abortedOf(check);
+  if (isAborted(signal)) return abortedOf(check);
   const picked = wanted === null ? null : pickSeat(check.seats, wanted);
   const seat = picked?.ok === true ? picked.seat : undefined;
   const started = await startJoin({ server: check.server, lobby: check.lobby, ap: check.ap, config, seat });
   if ('error' in started) return { ok: false, error: started.error };
   const { session } = started;
-  if (signal?.aborted === true) {
+  if (isAborted(signal)) {
     session.close();
     return abortedOf(check);
   }

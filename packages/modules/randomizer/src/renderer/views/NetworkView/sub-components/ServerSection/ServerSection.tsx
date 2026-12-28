@@ -15,7 +15,7 @@ const ServerSection = ({ status }: NetworkSectionProps) => {
     <Card title={text(SERVER_TITLE)}>
       <Stack gap="sm">
         <StatRow label={text(VERSION_LABEL)} value={version ?? text(UNKNOWN_LABEL)} />
-        <StatRow label={text(SEED_LABEL)} value={seedName === undefined || seedName === null ? text(UNKNOWN_LABEL) : masked(seedName)} mono />
+        <StatRow label={text(SEED_LABEL)} value={seedName === undefined ? text(UNKNOWN_LABEL) : masked(seedName)} mono />
         <StatRow label={text(TAGS_LABEL)} value={tags.length > 0 ? tags.join(', ') : text(NONE_LABEL)} />
       </Stack>
     </Card>

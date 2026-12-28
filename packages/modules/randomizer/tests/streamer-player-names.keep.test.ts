@@ -8,7 +8,7 @@ const PLACEHOLDER = 'Hidden';
 const LINE = 'Robin sent Sword to Bobby (Marin)';
 const PLAYERS = [{ name: 'Robin', alias: 'Robin' }, { name: 'Marin', alias: 'Bobby (Marin)' }];
 
-describe('player names under streamer mode', () => {
+describe('player names under streamer mode', { tags: ['critical'] }, () => {
   it('masks every slot name and alias in a line', () => {
     const secrets = secretsOf({ seeds: [], servers: [], names: playerNamesOf(PLAYERS) });
     expect(maskLine(LINE, secrets, PLACEHOLDER)).toBe('Hidden sent Sword to Hidden');

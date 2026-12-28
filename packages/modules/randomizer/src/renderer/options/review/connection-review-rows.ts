@@ -12,6 +12,6 @@ import { NONE_TEXT, REVIEW_TITLES } from './review.constants';
 const connectionReviewRows = (values: ProfileWizardValues, text: (value: Text) => string): FactsPanelFact[] =>
   formOf(values).mode === ONLINE_MODE
     ? connectionRows(connectionOfValues(values), text)
-    : [{ label: text(REVIEW_TITLES.connection), value: connectionSummary(values) ?? text(NONE_TEXT) }];
+    : [{ label: text(REVIEW_TITLES.connection), value: text(connectionSummary(values) ?? NONE_TEXT) }];
 
 export { connectionReviewRows };

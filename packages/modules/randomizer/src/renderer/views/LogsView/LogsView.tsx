@@ -5,6 +5,7 @@ import { LogPanel } from '@drizztdourden08/tessera/composites';
 import { useRoomMessages } from '../../online/hooks/behavior/useRoomMessages';
 import { useRandomizerLabels } from '../../hooks/behavior/useRandomizerLabels';
 import { useRandomizerLog } from '../../hooks/behavior/useRandomizerLog';
+import { useMaskedRows } from '../../streamer/behavior/useMaskedRows';
 import { activityKindsOf } from '../activity/activity-kinds-of';
 import { useActivityRules } from '../activity/behavior/useActivityRules';
 import { mergeRoomRows } from '../activity/merge-room-rows';
@@ -19,7 +20,8 @@ const LogsView = () => {
   const labels = useRandomizerLabels();
   const { rules, gameRules } = useActivityRules();
   const [search, setSearch] = useState('');
-  const rows = useMemo(() => mergeRoomRows(entries, messages, rules), [entries, messages, rules]);
+  const merged = useMemo(() => mergeRoomRows(entries, messages, rules), [entries, messages, rules]);
+  const rows = useMaskedRows(merged);
   const kinds = useMemo(() => activityKindsOf(gameRules, text, labels.kinds), [gameRules, text, labels.kinds]);
 
   return (

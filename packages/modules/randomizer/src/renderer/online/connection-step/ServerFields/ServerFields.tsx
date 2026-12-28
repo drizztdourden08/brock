@@ -2,6 +2,7 @@
 import { useText } from '@drizztdourden08/brock-react';
 import { PasswordInput } from '@drizztdourden08/tessera/composites';
 import { Button, Field, Grid, Stack, Text, TextInput, Toggle } from '@drizztdourden08/tessera/primitives';
+import { useStreamerMode } from '../../../streamer/behavior/useStreamerMode';
 import { textPatch } from '../behavior/text-patch';
 import { useServerCheck } from '../behavior/useServerCheck';
 import { CONNECTION_TEXT, CONNECTION_TEXT_FIELDS } from './ServerFields.constants';
@@ -9,13 +10,14 @@ import type { ServerFieldsProps } from './ServerFields.type';
 
 const ServerFields = ({ value, onChange }: ServerFieldsProps) => {
   const text = useText();
+  const { inputType } = useStreamerMode();
   const { phase, message, check } = useServerCheck(value);
   return (
     <Stack gap="md">
       <Grid columns={2} gap="md">
         {CONNECTION_TEXT_FIELDS.map((key) => (
           <Field key={key} label={text(CONNECTION_TEXT[key])}>
-            <TextInput type="text" value={value[key]} onChange={(e) => onChange(textPatch(key, e.target.value))} />
+            <TextInput type={inputType} value={value[key]} onChange={(e) => onChange(textPatch(key, e.target.value))} />
           </Field>
         ))}
         <Field label={text(CONNECTION_TEXT.password)}>

@@ -436,5 +436,7 @@
   "page.spoiler.keywords": "placement checks locations spheres",
   "export.seedText.description": "The profile seed the pre-rolled values were rolled from.",
   "export.preRolled.description": "Values and the world the app rolled for this profile. Written by the app.",
-  "lobby.code.placeholder": "XXXX"
+  "lobby.code.placeholder": "XXXX",
+  "streamer.hidden": "Hidden",
+  "streamer.seedHidden": "Seed hidden"
 }

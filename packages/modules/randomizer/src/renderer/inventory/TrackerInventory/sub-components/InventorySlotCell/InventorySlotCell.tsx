@@ -1,16 +1,18 @@
 /* @layer renderer-shell @kind component */
-import { Box, Center, Image, Stack, Text } from '@drizztdourden08/tessera/primitives';
+import { Box, Center, Image, Text } from '@drizztdourden08/tessera/primitives';
 import type { InventorySlotCellProps } from './InventorySlotCell.type';
+import './InventorySlotCell.css';
 
 const InventorySlotCell = ({ slot, view, art }: InventorySlotCellProps) => {
-  const label = view.tiered && view.level > 0 ? `${slot.label} ${view.level}` : slot.label;
+  const missing = view.level === 0;
+  const label = view.tiered && !missing ? `${slot.label} ${view.level}` : slot.label;
   const fallback = <Center><Text tone="faint">{slot.label.slice(0, 2)}</Text></Center>;
   return (
-    <Box disabled={view.level === 0} title={label}>
-      <Stack gap="2xs" align="center">
-        {art === null ? fallback : <Image src={art} alt={label} draggable={false} pixelated frame fallback={fallback} />}
-        <Text variant="caption" tone={view.level === 0 ? 'faint' : undefined}>{label}</Text>
-      </Stack>
+    <Box className={`inventory-slot${missing ? ' inventory-slot--missing' : ''}`} title={label}>
+      <Box className="inventory-slot__art">
+        {art === null ? fallback : <Image src={art} alt={label} draggable={false} pixelated frame fit="contain" aspectRatio={1} fallback={fallback} />}
+      </Box>
+      <Text variant="caption" className="inventory-slot__label">{label}</Text>
     </Box>
   );
 };

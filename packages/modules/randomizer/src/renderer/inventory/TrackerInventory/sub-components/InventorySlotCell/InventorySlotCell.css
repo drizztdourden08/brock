@@ -1,0 +1,25 @@
+/* @layer renderer-shell @kind style */
+
+.inventory-slot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2xs);
+  min-inline-size: 0;
+}
+
+.inventory-slot--missing {
+  filter: grayscale(1);
+  opacity: 0.35;
+}
+
+.inventory-slot__art {
+  inline-size: var(--size-32);
+  block-size: var(--size-32);
+}
+
+.inventory-slot__label {
+  max-inline-size: 100%;
+  overflow-wrap: break-word;
+  text-align: center;
+}

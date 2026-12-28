@@ -2,6 +2,7 @@
 import { stat } from 'fs/promises';
 import type { DocumentWatchListener } from '@drizztdourden08/brock-core/platform';
 import { absolutePath } from './absolute-path';
+import { keepWatch } from './keep-watch';
 import { optionFlag } from './option-flag';
 import { MAX_WATCHES } from './watch-limits.constants';
 import { watchFolder } from './watch-folder';
@@ -14,6 +15,7 @@ const watchGranted = async ({ folders, registry, watcher, ms, max }: GrantedWatc
   if (dir === null || root === null) throw new Error(`"${absolutePath(folder)}" is not inside a granted folder`);
   if (!(await stat(dir)).isDirectory()) throw new Error(`"${dir}" is not a folder`);
   if (registry.size() >= MAX_WATCHES) throw new Error('Too many folder watches are open');
+  const live = (): boolean => folders.holds(root);
   const stop = watchFolder({
     dir,
     recursive: optionFlag(options, 'recursive'),
@@ -24,15 +26,10 @@ const watchGranted = async ({ folders, registry, watcher, ms, max }: GrantedWatc
       const real = await folders.contain(path);
       return real !== null && folders.rootOf(real) === root;
     },
-    live: () => folders.holds(root),
+    live,
     listener,
   });
-  const remove = registry.add(root, stop);
-  if (!folders.holds(root)) {
-    remove();
-    throw new Error(`"${dir}" was revoked while the watch was starting`);
-  }
-  return remove;
+  return keepWatch({ registry, root, live, stop, path: dir });
 };
 
 export { watchGranted };

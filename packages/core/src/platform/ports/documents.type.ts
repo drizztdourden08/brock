@@ -151,6 +151,7 @@ interface DocumentsPort extends DocumentFileOperations {
   list: (folder: string, options?: DocumentListOptions) => Promise<DocumentListing>;
   revokeFolder: (path: string) => Promise<boolean>;
   watch: (folder: string, options: DocumentWatchOptions, listener: DocumentWatchListener) => Promise<() => void>;
+  watchFile: (path: string, listener: DocumentWatchListener) => Promise<() => void>;
   rememberedFolders: () => Promise<RememberedFolder[]>;
   regrant: (path: string) => Promise<string>;
   forgetFolder: (path: string) => Promise<boolean>;

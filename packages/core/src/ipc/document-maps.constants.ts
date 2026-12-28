@@ -14,6 +14,7 @@ const DOCUMENT_INVOKE_MAP = {
   documentCopy: 'document:copy',
   documentMkdir: 'document:mkdir',
   documentWatch: 'document:watch',
+  documentWatchFile: 'document:watchFile',
   documentUnwatch: 'document:unwatch',
   documentRememberedFolders: 'document:rememberedFolders',
   documentRegrant: 'document:regrant',

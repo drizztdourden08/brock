@@ -21,6 +21,7 @@ import type { RememberedFolders } from './remembered-folders.type';
 import { WATCH_DEBOUNCE_MS } from './watch-limits.constants';
 import { createWatchRegistry } from './watch-registry';
 import { watchGranted } from './watch-granted';
+import { watchGrantedFile } from './watch-granted-file';
 
 const createDocumentAccess = (deps: DocumentAccessDeps = {}): DocumentAccess => {
   const allowed = new Map<string, string>();
@@ -47,12 +48,15 @@ const createDocumentAccess = (deps: DocumentAccessDeps = {}): DocumentAccess => 
     return granted;
   };
 
+  const exact = (path: string): boolean => allowed.has(keyOf(absolutePath(path)));
+  const watching = { folders, registry, watcher: deps.watcher ?? fsWatcher, ms: deps.watchMs ?? WATCH_DEBOUNCE_MS, max: limits.entries };
+
   return {
     allow,
     allowFolder: folders.allow, createTempFolder: folders.made.make, forgetTempFolders: folders.made.clear,
     revokeFolder: folders.revoke,
     folderRefusal: (path) => folderRefusalOf(folders, path),
-    exact: (path) => allowed.has(keyOf(absolutePath(path))),
+    exact,
     isAllowed: (path) => resolve(path).then(() => true, () => false),
     resolve,
     list: (folder, options) => oneListing(async () => {
@@ -69,7 +73,8 @@ const createDocumentAccess = (deps: DocumentAccessDeps = {}): DocumentAccess => 
     rename: (from, to, options) => renameItem(folders, from, to, options),
     copy: (from, to, options) => copyItem({ folders, resolveSource: resolve }, from, to, options),
     mkdir: (path, options) => makeFolder(folders, path, options),
-    watch: (folder, options, listener) => watchGranted({ folders, registry, watcher: deps.watcher ?? fsWatcher, ms: deps.watchMs ?? WATCH_DEBOUNCE_MS, max: limits.entries }, folder, options, listener),
+    watch: (folder, options, listener) => watchGranted(watching, folder, options, listener),
+    watchFile: (path, listener) => watchGrantedFile({ ...watching, resolve, exact }, path, listener),
     rememberFolder: async (profileId, path) => {
       const real = realpathSync.native(absolutePath(path));
       if (!folders.holds(real)) throw new Error(`"${real}" is not a granted folder`);

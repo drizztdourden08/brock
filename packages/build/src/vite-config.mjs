@@ -6,6 +6,7 @@ import { appTools } from './app-tools.mjs';
 import { appAliases } from './build-options/app-aliases.mjs';
 import { WORKER_FORMAT } from './build-options/build-options.constants.mjs';
 import { defineValues } from './build-options/define-values.mjs';
+import { rendererPages } from './build-options/renderer-pages.mjs';
 import { polyfillShimSpecifiers, withShimAliases } from './build-options/polyfill-shim-aliases.mjs';
 import { nodePolyfillPlugins } from './build-options/node-polyfills.mjs';
 import { buildReusePlugin } from './build-reuse/build-reuse-plugin.mjs';
@@ -174,6 +175,7 @@ const defineBrockViteConfig = async (rootDir, overrides = {}) => {
           input: {
             index: resolve(src, 'index.html'),
             ...(ownsSplashPage(rootDir) ? { splash: resolve(src, 'splash.html') } : {}),
+            ...rendererPages(rootDir, build?.pages),
           },
         },
       },

@@ -52,6 +52,8 @@ interface BrockBuildOptions {
   define?: Record<string, BrockDefineValue>;
   /** Added to the renderer dev server's optimizeDeps, after the list Brock computes from the installed packages and the imports of the renderer source. */
   optimizeDeps?: BrockOptimizeDepsOptions;
+  /** More pages of the desktop renderer: HTML files under src, relative to the app folder. src/stream/index.html is built to dist/renderer/stream/index.html and served at /stream/index.html in dev. */
+  pages?: string[];
 }
 
 interface BrockOptimizeDepsOptions {

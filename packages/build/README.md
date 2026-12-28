@@ -616,6 +616,11 @@ build: {
   of when the worker first loads, which re-runs the optimizer and reloads the page. `liveBrock: true`
   serves the linked Brock packages as source with hot reload instead of pre-bundling them;
   `brock dev --live-brock` or `BROCK_LIVE_BROCK=1` does the same for one run.
+- `pages`: more pages of the desktop renderer beside `index.html` and the splash, each an HTML file under
+  `src/`, relative to the app folder (`pages: ['src/stream/index.html']`). A page keeps its path:
+  `dist/renderer/stream/index.html` in the build, `/stream/index.html` on the dev server. It gets the
+  app's look, plugins and aliases like the main page. The web build has only `index.html`. Add the
+  script of each page to `entry` in `knip.json` when the dead code check calls it unused.
 
 `tsconfig.compilerOptions` merges over the managed `tsconfig.json`: key by key, and `paths` entry by
 entry beside `@app` and the aliases. `brock sync` writes the merged file and `brock check` compares it,

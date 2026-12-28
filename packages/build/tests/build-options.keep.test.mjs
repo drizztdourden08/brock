@@ -7,6 +7,7 @@ import { tempTree } from './temp-tree.mjs';
 import { appAliases } from '../src/build-options/app-aliases.mjs';
 import { WORKER_FORMAT } from '../src/build-options/build-options.constants.mjs';
 import { defineValues } from '../src/build-options/define-values.mjs';
+import { rendererPages } from '../src/build-options/renderer-pages.mjs';
 import { polyfillShimAliases } from '../src/build-options/polyfill-shim-aliases.mjs';
 import { nodePolyfillPlugins } from '../src/build-options/node-polyfills.mjs';
 import { renderManagedFiles } from '../src/managed/templates.mjs';
@@ -108,6 +109,27 @@ describe('K1 polyfill shim aliases', { tags: ['critical'] }, () => {
   });
 });
 
+describe('K1 build.pages', { tags: ['critical'] }, () => {
+  it('names each page by its path in src, and adds none by default', () => {
+    const root = tempDir();
+    put(root, 'src/stream/index.html', '');
+    expect(rendererPages(root, undefined)).toEqual({});
+    expect(rendererPages(root, ['src/stream/index.html'])).toEqual({ 'stream/index': resolve(root, 'src/stream/index.html') });
+  });
+
+  it('refuses what is not a list, a page of Brock, a file outside src, a script and a missing file', () => {
+    const root = tempDir();
+    put(root, 'src/index.html', '');
+    put(root, 'src/main.tsx', '');
+    put(root, 'other/index.html', '');
+    expect(() => rendererPages(root, 'src/stream/index.html')).toThrow(/takes a list/);
+    expect(() => rendererPages(root, ['src/index.html'])).toThrow(/already builds/);
+    expect(() => rendererPages(root, ['other/index.html'])).toThrow(/outside src/);
+    expect(() => rendererPages(root, ['src/main.tsx'])).toThrow(/not an \.html file/);
+    expect(() => rendererPages(root, ['src/gone.html'])).toThrow(/does not exist/);
+  });
+});
+
 describe('K2 defineBrockViteConfig', { tags: ['critical'] }, () => {
   it('gives every side the aliases, the renderer and its workers the polyfills, and workers the ES format', async () => {
     const root = fixtureApp({ build: { aliases: { '@shared': '../shared' }, nodePolyfills: { globals: { Buffer: true, process: true } } } });
@@ -126,6 +148,13 @@ describe('K2 defineBrockViteConfig', { tags: ['critical'] }, () => {
     const expected = { __APP_BUILD__: '"1.2.3"', __FLAGS__: '{"beta":true}', 'globalThis.LIMIT': '4' };
     for (const side of ['main', 'preload', 'renderer']) expect(config[side].define).toEqual(expected);
     expect((await defineBrockViteConfig(fixtureApp({}))).renderer.define).toEqual({});
+  });
+
+  it('builds build.pages beside the app page', async () => {
+    const root = fixtureApp({ build: { pages: ['src/stream/index.html'] } });
+    put(root, 'src/stream/index.html', '');
+    const config = await defineBrockViteConfig(root);
+    expect(config.renderer.build.rollupOptions.input).toEqual({ index: resolve(root, 'src/index.html'), 'stream/index': resolve(root, 'src/stream/index.html') });
   });
 
   it('leaves the polyfills out by default', async () => {

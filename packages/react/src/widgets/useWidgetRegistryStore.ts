@@ -9,6 +9,7 @@ const useWidgetRegistryStore = create<WidgetRegistryState>()((set) => ({
     set((state) => ({ registered: [...state.registered, ...definitions] }));
     return () => set((state) => ({ registered: state.registered.filter((def) => !added.has(def)) }));
   },
+  refresh: () => set((state) => ({ registered: [...state.registered] })),
 }));
 
 export { useWidgetRegistryStore };

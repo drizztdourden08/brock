@@ -1,15 +1,13 @@
 /* @layer renderer-shell @kind component */
-import { useCallback, useMemo } from 'react';
+import { useCallback } from 'react';
 import { Box } from '@drizztdourden08/tessera/primitives';
 import { Widget, getWidgetDefinition } from '@drizztdourden08/tessera/composites';
-import { uniqueById } from '../../collections/unique-by-id';
 import { hostApi } from '../../host/host-api';
 import { StandardOverlays } from '../../overlays/StandardOverlays/StandardOverlays';
-import { BUILT_IN_WIDGETS } from '../built-in-widgets.constants';
 import { NO_WIDGETS } from '../widget.constants';
 import { WidgetBody } from '../WidgetBody';
 import { widgetToolsOf } from '../widget-tools-of';
-import { useWidgetRegistryStore } from '../useWidgetRegistryStore';
+import { useAllWidgets } from '../useAllWidgets';
 import { useTrackActiveWidget } from '../active-widget/useTrackActiveWidget';
 import { WindowGuide } from '../WindowGuide';
 import { usePoppedDisabled } from './behavior/usePoppedDisabled';
@@ -29,8 +27,7 @@ const noop = (): void => undefined;
 
 const WidgetWindow = (props: WidgetWindowProps) => {
   const { id, widgets = NO_WIDGETS, widgetDisabled } = props;
-  const registered = useWidgetRegistryStore((s) => s.registered);
-  const definition = useMemo(() => getWidgetDefinition(uniqueById([...BUILT_IN_WIDGETS, ...widgets, ...registered]), id), [widgets, registered, id]);
+  const definition = getWidgetDefinition(useAllWidgets(widgets), id);
   const own = usePoppedWindowState(id);
   const reviewOpen = useReviewOptions(id);
   const off = usePoppedDisabled(definition, widgetDisabled);

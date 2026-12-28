@@ -1,6 +1,7 @@
 /* @layer renderer-shell @kind barrel */
 export { defineWidget } from './define-widget';
 export { registerWidgets } from './register-widgets';
+export { refreshWidgets } from './refresh-widgets';
 export { widgetsFromFiles } from './widgets-from-files';
 export { widgets } from './widgets';
 export { layout } from './layout-facade';

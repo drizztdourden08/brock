@@ -3,10 +3,8 @@ import { useCallback, useContext, useEffect, useMemo } from 'react';
 import type { WidgetWindowOpen } from '@drizztdourden08/brock-core';
 import { WidgetManager, getWidgetDefinition } from '@drizztdourden08/tessera/composites';
 import type { Rect, ScreenPoint } from '@drizztdourden08/tessera/composites';
-import { uniqueById } from '../../collections/unique-by-id';
 import { SettingsStoreContext } from '../../stores/settings-context';
 import { useProfilesStore } from '../../stores/useProfilesStore';
-import { BUILT_IN_WIDGETS } from '../built-in-widgets.constants';
 import { dragRelease } from '../drag-release';
 import { NO_KITS } from '../kits/widget-kit.constants';
 import { FLOAT_SNAP_PX, FLOATING_MIN, NO_WIDGETS } from '../widget.constants';
@@ -14,7 +12,7 @@ import { popOutWindow } from '../pop-out-window';
 import { poppedShown } from '../popped-shown';
 import { useForcedWidgetStore } from '../useForcedWidgetStore';
 import { useWidgetLayoutStore } from '../useWidgetLayoutStore';
-import { useWidgetRegistryStore } from '../useWidgetRegistryStore';
+import { useAllWidgets } from '../useAllWidgets';
 import { widgetMainRect } from '../widget-main-rect';
 import { usePopOutWindows } from './behavior/usePopOutWindows';
 import { useLegacyWidgetContext } from './behavior/useLegacyWidgetContext';
@@ -42,8 +40,7 @@ const trackMainRect = (rect: Rect | null): void => {
 
 const WidgetHost = (props: WidgetHostProps) => {
   const { widgets = NO_WIDGETS, widgetKits = NO_KITS, main, mainLabel, widgetContext, layout: preset = null, keepFocusWithApp = true, widgetDisabled } = props;
-  const registered = useWidgetRegistryStore((s) => s.registered);
-  const all = useMemo(() => uniqueById([...BUILT_IN_WIDGETS, ...widgets, ...registered]), [widgets, registered]);
+  const all = useAllWidgets(widgets);
   const definitions = useKitSplit(all, widgetKits);
   const profileId = useProfilesStore((s) => s.active?.id ?? null);
   const layout = useWidgetLayoutStore((s) => s.layout);

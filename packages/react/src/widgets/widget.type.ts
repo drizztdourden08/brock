@@ -89,6 +89,7 @@ interface ForcedWidgetState {
 interface WidgetRegistryState {
   registered: WidgetDef[];
   add: (definitions: readonly WidgetDef[]) => () => void;
+  refresh: () => void;
 }
 
 interface WidgetRelayState {

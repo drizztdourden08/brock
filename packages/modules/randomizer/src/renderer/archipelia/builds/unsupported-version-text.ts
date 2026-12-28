@@ -22,7 +22,7 @@ const listOf = (items: readonly string[]): string => {
 
 const unsupportedVersionText = (ap: string, builds: readonly WorldPackageBuild[], shortName: string): Message => {
   const versions = builds.map((build) => build.archipelagoVersion).sort(compareVersions);
-  return msg('randomizer:lobby.error.unsupported-version', { ap, app: shortName, versions: listOf(versions), items: versions });
+  return msg('randomizer:lobby.error.unsupported-version', { ap, app: shortName, versions: listOf(versions) });
 };
 
 export { unsupportedVersionText };

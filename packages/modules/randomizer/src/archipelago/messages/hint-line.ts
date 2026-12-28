@@ -8,11 +8,17 @@ import type { PrintSide } from './notice-of-print.type';
 import { ITEM_PLAYERS_TONES } from './notice-tones.constants';
 import type { NoticeText } from './notice.type';
 
-const statusOf = (part: ApJsonMessagePart | undefined): Message | undefined => {
+interface HintStatus {
+  message: Message;
+  written: string;
+}
+
+const statusOf = (part: ApJsonMessagePart | undefined): HintStatus | undefined => {
   if (part === undefined) return undefined;
   const statuses: Readonly<Record<string, Message>> = HINT_STATUS;
   const written = (part.text ?? '').replace(BRACKETS, '').trim();
-  return statuses[written] ?? statuses[STATUS_BY_CODE[part.hint_status ?? -1] ?? ''];
+  const message = statuses[written] ?? statuses[STATUS_BY_CODE[part.hint_status ?? -1] ?? ''];
+  return message && { message, written };
 };
 
 const hintLine = (packet: ApPrintJsonPacket, side: PrintSide): NoticeText | null => {
@@ -26,6 +32,7 @@ const hintLine = (packet: ApPrintJsonPacket, side: PrintSide): NoticeText | null
     item: names.itemName(item.item, receiving),
     location: names.locationName(item.location, item.player),
     other: names.playerName(item.player),
+    status: status.written,
   };
   const message = entrance
     ? msg('randomizer:notice.hint-entrance', { ...values, entrance })
@@ -36,7 +43,7 @@ const hintLine = (packet: ApPrintJsonPacket, side: PrintSide): NoticeText | null
     location: names.locationText(item.location, item.player),
     other: names.playerText(item.player),
   });
-  return { message, tones: ITEM_PLAYERS_TONES, nested: { status, ...fallbacks } };
+  return { message, tones: ITEM_PLAYERS_TONES, nested: { status: status.message, ...fallbacks } };
 };
 
 export { hintLine };

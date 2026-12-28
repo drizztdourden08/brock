@@ -1,5 +1,17 @@
 # @drizztdourden08/brock-react
 
+## 0.128.0
+
+### Patch Changes
+
+- 07f34e0: The documents port has `watchFile(path, listener)`, which watches one granted file. An app now sees when another program rewrites, replaces or deletes the file it has open.
+- 4103bab: A menu entry takes `useChecked`, a hook beside `useDisabled`, so its check mark follows live state. A static `checked: true` still wins.
+- fe92e8d: Brock needs Tessera 0.148.0 or later. In borderless mode, moving the cursor shows a thin strip of the hidden title bar with a soft golden ripple. Hovering it shows the full bar, which stays 1 second after the cursor leaves. With reduced motion the strip shows with no bounce or ripple.
+- b5baec0: A button in a popped out widget can now act on the app. Call `sendWidgetAction` in the widget and register `handleWidgetAction` in the main window. `subscribeWidgetSlice` reads a shared widget slice outside React.
+- Updated dependencies [07f34e0]
+- Updated dependencies [b5baec0]
+  - @drizztdourden08/brock-core@0.128.0
+
 ## 0.127.2
 
 ### Patch Changes

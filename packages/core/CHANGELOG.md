@@ -1,5 +1,12 @@
 # @drizztdourden08/brock-core
 
+## 0.128.0
+
+### Patch Changes
+
+- 07f34e0: The documents port has `watchFile(path, listener)`, which watches one granted file. An app now sees when another program rewrites, replaces or deletes the file it has open.
+- b5baec0: A button in a popped out widget can now act on the app. Call `sendWidgetAction` in the widget and register `handleWidgetAction` in the main window. `subscribeWidgetSlice` reads a shared widget slice outside React.
+
 ## 0.127.2
 
 ## 0.127.1

@@ -1,5 +1,21 @@
 # @drizztdourden08/brock-electron
 
+## 0.128.0
+
+### Minor Changes
+
+- 6713aa5: Hidden launches now render on the GPU by default. Before, every hidden launch drew on the CPU with SwiftShader.
+
+  Pass `--software` to get the old software path. It is still used on its own when `CI` is set to anything but `false` or `0`, and `--gpu` keeps the GPU there. When both flags are given, `--software` wins. A machine without a GPU that does not set `CI` must pass `--software`. Screenshot baseline runs stay on software.
+
+### Patch Changes
+
+- 07f34e0: The documents port has `watchFile(path, listener)`, which watches one granted file. An app now sees when another program rewrites, replaces or deletes the file it has open.
+- b5baec0: A button in a popped out widget can now act on the app. Call `sendWidgetAction` in the widget and register `handleWidgetAction` in the main window. `subscribeWidgetSlice` reads a shared widget slice outside React.
+- Updated dependencies [07f34e0]
+- Updated dependencies [b5baec0]
+  - @drizztdourden08/brock-core@0.128.0
+
 ## 0.127.2
 
 ### Patch Changes

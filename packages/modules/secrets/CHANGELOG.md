@@ -1,5 +1,18 @@
 # @drizztdourden08/brock-secrets
 
+## 0.128.0
+
+### Patch Changes
+
+- Updated dependencies [07f34e0]
+- Updated dependencies [6713aa5]
+- Updated dependencies [4103bab]
+- Updated dependencies [fe92e8d]
+- Updated dependencies [b5baec0]
+  - @drizztdourden08/brock-core@0.128.0
+  - @drizztdourden08/brock-electron@0.128.0
+  - @drizztdourden08/brock-react@0.128.0
+
 ## 0.127.2
 
 ### Patch Changes

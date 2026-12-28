@@ -19,7 +19,8 @@ const stubAudio = (seconds: number | null): void => {
 };
 
 const loaderWith = () => {
-  const ctx = { sampleRate: 48_000, createMediaElementSource: vi.fn() } as unknown as BaseAudioContext;
+  const createMediaElementSource = (_element: HTMLMediaElement): MediaElementAudioSourceNode => { throw new Error('not used here'); };
+  const ctx = { sampleRate: 48_000, createMediaElementSource } as AudioContext;
   const loadBytes = vi.fn(() => Promise.resolve(null));
   const load = createFileLoader({ ctx, loadBytes, locateTrack: () => Promise.resolve(ADDRESS), streamOverBytes: OVER_BYTES });
   return { load, loadBytes };

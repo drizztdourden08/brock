@@ -2,6 +2,8 @@
 import type { Text } from '@drizztdourden08/brock-core/i18n';
 import type { FactsPanelFact } from '@drizztdourden08/tessera/composites';
 import type { RandomizerProfileConfig } from '../../../../augment';
+import { maskedConfig } from '../../../streamer/masked-config';
+import { maskedValue } from '../../../streamer/masked-value';
 import { MODE_LABELS } from '../../../wizard/wizard.constants';
 import { FACT_LABELS, NONE, OFF, ON, SET } from '../ProfileRandomizerTab.constants';
 
@@ -13,9 +15,9 @@ const connectionFactsOf = (randomizer: RandomizerProfileConfig, text: (value: Te
 ];
 
 const runFactsOf = (randomizer: RandomizerProfileConfig, text: (value: Text) => string, modeLabel?: Text): FactsPanelFact[] => [
-  { label: text(FACT_LABELS.seed), value: randomizer.seed, mono: true, copyable: true },
+  { label: text(FACT_LABELS.seed), value: maskedValue(randomizer.seed, text), mono: true, copyable: true },
   { label: text(FACT_LABELS.type), value: text(modeLabel ?? MODE_LABELS[randomizer.mode] ?? randomizer.mode) },
-  ...(randomizer.mode === 'local' ? [] : connectionFactsOf(randomizer, text)),
+  ...(randomizer.mode === 'local' ? [] : connectionFactsOf(maskedConfig(randomizer, (value) => maskedValue(value, text)), text)),
 ];
 
 export { runFactsOf };

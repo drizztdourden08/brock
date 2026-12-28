@@ -6,6 +6,7 @@ import { LogPanel } from '@drizztdourden08/tessera/composites';
 import { useRandomizerLabels } from '../../../../hooks/behavior/useRandomizerLabels';
 import { useRandomizerLog } from '../../../../hooks/behavior/useRandomizerLog';
 import { useRoomMessages } from '../../../../online/hooks/behavior/useRoomMessages';
+import { useMaskedRows } from '../../../../streamer/behavior/useMaskedRows';
 import { activityKindsOf } from '../../../activity/activity-kinds-of';
 import { useActivityRules } from '../../../activity/behavior/useActivityRules';
 import { recentActivityOf } from '../../../activity/recent-activity';
@@ -21,7 +22,8 @@ const RecentActivity = ({ open }: RecentActivityProps) => {
   const entries = useRandomizerLog();
   const messages = useRoomMessages();
   const { rules, gameRules } = useActivityRules();
-  const rows = useMemo(() => recentActivityOf(entries, messages, rules), [entries, messages, rules]);
+  const recent = useMemo(() => recentActivityOf(entries, messages, rules), [entries, messages, rules]);
+  const rows = useMaskedRows(recent);
   const kinds = useMemo(() => activityKindsOf(gameRules, text, labels.kinds), [gameRules, text, labels.kinds]);
   const openLog = <Button variant="secondary" size="sm" onClick={() => open('logs')}>{text(OPEN_LOG_LABEL)}</Button>;
 

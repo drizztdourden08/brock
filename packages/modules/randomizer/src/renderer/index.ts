@@ -47,6 +47,9 @@ export type {
 } from './launch-connect';
 export { registerRandomizerGame } from './game-registry/register-randomizer-game';
 export { defaultOptionTabs } from './options/behavior/default-option-tabs';
+export { setRandomizerStreamerMode } from './streamer/set-randomizer-streamer-mode';
+export { useStreamerMode } from './streamer/behavior/useStreamerMode';
+export type { StreamerMode } from './streamer/streamer-mode.type';
 export { useRandomizerGame } from './game-registry/behavior/useRandomizerGame';
 export { useRandomizerSession } from './hooks/behavior/useRandomizerSession';
 export { useTrackerFeed } from './tracker/hooks/behavior/useTrackerFeed';

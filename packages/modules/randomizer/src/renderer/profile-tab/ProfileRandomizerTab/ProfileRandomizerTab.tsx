@@ -5,6 +5,7 @@ import { SegmentedControl, Stack, Text } from '@drizztdourden08/tessera/primitiv
 import { useRandomizerGame } from '../../game-registry/behavior/useRandomizerGame';
 import { groupsOf } from '../../options/behavior/groups-of';
 import { OptionGroupList } from '../../options/OptionGroupList';
+import { useStreamerMode } from '../../streamer/behavior/useStreamerMode';
 import { changedTextOf } from './behavior/changed-text-of';
 import type { OptionScope } from './behavior/option-scope.type';
 import { runFactsOf } from './behavior/run-facts-of';
@@ -17,6 +18,7 @@ import { FactsSection } from './sub-components/FactsSection';
 const ProfileRandomizerTab = ({ randomizer }: ProfileRandomizerTabProps) => {
   const text = useText();
   const game = useRandomizerGame();
+  useStreamerMode();
   const [scope, setScope] = useState<OptionScope>('changed');
   const catalog = game?.catalog ?? [];
   const values = runValuesOf(catalog, randomizer.options);

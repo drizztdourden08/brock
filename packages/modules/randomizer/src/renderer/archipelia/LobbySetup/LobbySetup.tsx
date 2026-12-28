@@ -2,6 +2,7 @@
 import { useText } from '@drizztdourden08/brock-react';
 import { Field, Grid, SegmentedControl, Stack, TextInput } from '@drizztdourden08/tessera/primitives';
 import { slotNameError } from '../../../archipelago';
+import { useStreamerMode } from '../../streamer/behavior/useStreamerMode';
 import { LOCATION_LABEL, LOCATION_OPTIONS, NAME_LABEL, NAME_PLACEHOLDER } from './LobbySetup.constants';
 import type { LobbySetupProps } from './LobbySetup.type';
 import { ConnectionSection } from './sub-components/ConnectionSection';
@@ -12,6 +13,7 @@ import './LobbySetup.css';
 const LobbySetup = (props: LobbySetupProps) => {
   const text = useText();
   const { value, onChange, lobbies, lobby, access, disabled = false } = props;
+  const { inputType } = useStreamerMode();
   const nameProblem = slotNameError(value.slotName);
 
   return (
@@ -28,7 +30,7 @@ const LobbySetup = (props: LobbySetupProps) => {
         )}
         <Field label={text(NAME_LABEL)} error={nameProblem === null ? undefined : text(nameProblem)}>
           <TextInput
-            type="text" value={value.slotName} spellCheck={false} placeholder={text(NAME_PLACEHOLDER)} disabled={disabled}
+            type={inputType} value={value.slotName} spellCheck={false} placeholder={text(NAME_PLACEHOLDER)} disabled={disabled}
             onChange={(e) => onChange({ slotName: e.target.value })}
           />
         </Field>

@@ -31,6 +31,7 @@ type StartJoinInput = {
 type JoinFormOptions = {
   wanted: string | null;
   onProgress: (fraction: number) => void;
+  signal?: AbortSignal;
 };
 
 type JoinOutcome =

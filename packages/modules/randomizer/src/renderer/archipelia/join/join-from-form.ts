@@ -37,23 +37,40 @@ const endOf = (check: LobbyCheckOk, session: LobbySession, event: LobbyEvent, st
   return null;
 };
 
+const abortedOf = (check: LobbyCheckOk): JoinOutcome => ({
+  ok: false, error: formErrorOf({ code: 'closed', message: '' }, check.server, formLabelsOf()), code: 'aborted',
+});
+
 const joinFromForm = async (
   check: LobbyCheckOk, config: RandomizerProfileConfig, options: JoinFormOptions,
 ): Promise<JoinOutcome> => {
-  const { wanted, onProgress } = options;
+  const { wanted, onProgress, signal } = options;
+  if (signal?.aborted === true) return abortedOf(check);
   const picked = wanted === null ? null : pickSeat(check.seats, wanted);
   const seat = picked?.ok === true ? picked.seat : undefined;
   const started = await startJoin({ server: check.server, lobby: check.lobby, ap: check.ap, config, seat });
   if ('error' in started) return { ok: false, error: started.error };
   const { session } = started;
+  if (signal?.aborted === true) {
+    session.close();
+    return abortedOf(check);
+  }
   return new Promise((resolve) => {
+    const finish = (end: JoinOutcome): void => {
+      stop();
+      signal?.removeEventListener('abort', onAbort);
+      resolve(end);
+    };
+    const onAbort = (): void => {
+      finish(abortedOf(check));
+      session.close();
+    };
     const stop = session.subscribe((event, state) => {
       if (state.uploads.length > 0) onProgress(sentOf(state.uploads));
       const end = endOf(check, session, event, state);
-      if (end === null) return;
-      stop();
-      resolve(end);
+      if (end !== null) finish(end);
     });
+    signal?.addEventListener('abort', onAbort, { once: true });
   });
 };
 

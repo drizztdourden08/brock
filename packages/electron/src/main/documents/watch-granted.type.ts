@@ -11,4 +11,9 @@ interface GrantedWatch {
   max: number;
 }
 
-export type { GrantedWatch };
+interface GrantedFileWatch extends GrantedWatch {
+  resolve: (path: string) => Promise<string>;
+  exact: (path: string) => boolean;
+}
+
+export type { GrantedFileWatch, GrantedWatch };

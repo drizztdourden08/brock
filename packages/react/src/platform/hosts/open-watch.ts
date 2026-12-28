@@ -1,13 +1,13 @@
 /* @layer renderer-shell @kind logic */
-import type { AppIpcApi, DocumentsPort } from '@drizztdourden08/brock-core';
+import type { AppIpcApi, DocumentWatchListener } from '@drizztdourden08/brock-core';
 
-const watchFolder = async (api: AppIpcApi, ...[folder, options, listener]: Parameters<DocumentsPort['watch']>): Promise<() => void> => {
+const openWatch = async (api: AppIpcApi, start: (id: string) => Promise<void>, listener: DocumentWatchListener): Promise<() => void> => {
   const id = crypto.randomUUID();
   const stopEvents = api.onDocumentWatch((from, event) => {
     if (from === id) listener(event);
   });
   try {
-    await api.documentWatch(id, folder, options);
+    await start(id);
   } catch (error) {
     stopEvents();
     throw error;
@@ -21,4 +21,4 @@ const watchFolder = async (api: AppIpcApi, ...[folder, options, listener]: Param
   };
 };
 
-export { watchFolder };
+export { openWatch };

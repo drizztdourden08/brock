@@ -14,6 +14,7 @@ interface DocumentInvokeContract {
   'document:copy': (from: string, to: string, options?: DocumentCopyOptions) => Promise<void>;
   'document:mkdir': (path: string, options?: DocumentMkdirOptions) => Promise<void>;
   'document:watch': (id: string, folder: string, options: DocumentWatchOptions) => Promise<void>;
+  'document:watchFile': (id: string, path: string) => Promise<void>;
   'document:unwatch': (id: string) => Promise<void>;
   'document:rememberedFolders': (profileId: string) => Promise<RememberedFolder[]>;
   'document:regrant': (profileId: string, path: string) => Promise<string>;

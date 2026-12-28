@@ -20,6 +20,7 @@ interface DocumentAccess extends DocumentFileOperations {
   list: (folder: string, options?: DocumentListOptions) => Promise<DocumentListing>;
   recent: (profileId?: string) => Promise<RecentDocument[]>;
   watch: (folder: string, options: DocumentWatchOptions | undefined, listener: DocumentWatchListener) => Promise<() => void>;
+  watchFile: (path: string, listener: DocumentWatchListener) => Promise<() => void>;
   rememberFolder: (profileId: string, path: string) => Promise<void>;
   rememberedFolders: (profileId: string) => Promise<RememberedFolder[]>;
   regrant: (profileId: string, path: string) => Promise<string>;

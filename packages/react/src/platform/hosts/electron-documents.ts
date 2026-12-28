@@ -5,7 +5,7 @@ import { activeProfileId } from './active-profile-id';
 import { controlSources } from '../../app/control-sources';
 import { NO_PROFILE } from './electron-documents.constants';
 import { toArrayBuffer } from './to-array-buffer';
-import { watchFolder } from './watch-folder';
+import { openWatch } from './open-watch';
 
 const createElectronDocuments = (): DocumentsPort => {
   const api = requireHostApi();
@@ -27,7 +27,8 @@ const createElectronDocuments = (): DocumentsPort => {
     rename: (from, to, options) => api.documentRename(from, to, options),
     copy: (from, to, options) => api.documentCopy(from, to, options),
     mkdir: (path, options) => api.documentMkdir(path, options),
-    watch: (folder, options, listener) => watchFolder(api, folder, options, listener),
+    watch: (folder, options, listener) => openWatch(api, (id) => api.documentWatch(id, folder, options), listener),
+    watchFile: (path, listener) => openWatch(api, (id) => api.documentWatchFile(id, path), listener),
     rememberedFolders: () => withProfile([], (profileId) => api.documentRememberedFolders(profileId)),
     regrant: (path) => needProfile((profileId) => api.documentRegrant(profileId, path)),
     forgetFolder: (path) => withProfile(false, (profileId) => api.documentForgetFolder(profileId, path)),

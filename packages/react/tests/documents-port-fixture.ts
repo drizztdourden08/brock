@@ -22,6 +22,7 @@ const stubApi = () => {
     documentRename: vi.fn((_from: string, _to: string, _options?: unknown) => Promise.resolve()),
     documentMkdir: vi.fn((_path: string, _options?: unknown) => Promise.resolve()),
     documentWatch: vi.fn((_id: string, _folder: string, _options: unknown) => Promise.resolve()),
+    documentWatchFile: vi.fn((_id: string, _path: string) => Promise.resolve()),
     documentUnwatch: vi.fn((_id: string) => Promise.resolve()),
     onDocumentWatch: vi.fn((callback: (id: string, event: unknown) => void) => {
       watchers.push(callback);

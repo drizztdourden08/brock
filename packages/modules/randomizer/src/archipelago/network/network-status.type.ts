@@ -5,6 +5,7 @@ interface NetworkPlayer {
   slot: number;
   team: number;
   name: string;
+  alias: string;
   game: string;
   status: string;
   online: boolean | null;

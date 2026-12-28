@@ -26,6 +26,7 @@ interface MenuItem extends Omit<ProductMenuEntry, 'label'> {
   devOnly?: boolean;
   show?: ShowRule;
   useDisabled?: () => boolean;
+  useChecked?: () => boolean;
   onHighlight?: () => void;
 }
 

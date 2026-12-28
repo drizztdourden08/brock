@@ -28,6 +28,7 @@ const CONTROLLER_SILHOUETTE_ANCHORS: ControllerSilhouetteAnchors = {
     'meta.view': { x: 129, y: 60.5, r: 7 },
     'meta.menu': { x: 270.5, y: 60.5, r: 7 },
     'meta.guide': { x: 199.5, y: 144.5, r: 9 },
+    'meta.capture': { x: 199.5, y: 162, r: 4 },
   },
   nintendo: {
     'stick.left': { x: 113, y: 93, r: 29.5 },

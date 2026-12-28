@@ -32,6 +32,13 @@ describe('B1 a pad drawn without names', { tags: ['standard'] }, () => {
     }
   });
 
+  it('has a place on the outline for every button a family lists', () => {
+    for (const { variant, slots } of Object.values(FAMILY_OVERLAYS)) {
+      const missing = slots.map((slot) => slot.anchor).filter((anchor) => slotFrame(anchor, CONTROLLER_SILHOUETTE_ANCHORS[variant]) === null);
+      expect(missing).toEqual([]);
+    }
+  });
+
   it('never turns inside out in a box too small to draw in', () => {
     for (const { layout } of layoutsAt(10, 10)) expect(layout.frame.scale).toBe(0);
   });

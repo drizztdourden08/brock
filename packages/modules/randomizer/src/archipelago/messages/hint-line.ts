@@ -3,15 +3,11 @@ import { msg, type Message } from '@drizztdourden08/brock-core/i18n';
 import type { ApJsonMessagePart } from '../protocol/protocol.type';
 import type { ApPrintJsonPacket } from '../protocol/server-packets.type';
 import { BRACKETS, HINT_STATUS, STATUS_BY_CODE } from './hint-line.constants';
+import type { HintStatus } from './hint-line.type';
 import { knownMessages } from './known-messages';
 import type { PrintSide } from './notice-of-print.type';
 import { ITEM_PLAYERS_TONES } from './notice-tones.constants';
 import type { NoticeText } from './notice.type';
-
-interface HintStatus {
-  message: Message;
-  written: string;
-}
 
 const statusOf = (part: ApJsonMessagePart | undefined): HintStatus | undefined => {
   if (part === undefined) return undefined;

@@ -6,6 +6,7 @@ const resolveMenuEntries = (entries: readonly MenuEntryDef[], flags: readonly bo
   entries.map((entry): MenuEntry => {
     if (entry === 'separator') return entry;
     const live = entry.useDisabled ? flags[cursor.at++] === true : false;
+    const ticked = entry.useChecked ? flags[cursor.at++] === true : false;
     const { description, children: given, ...rest } = entry;
     const children = given && resolveMenuEntries(given, flags, cursor, text);
     return {
@@ -13,6 +14,7 @@ const resolveMenuEntries = (entries: readonly MenuEntryDef[], flags: readonly bo
       label: text(entry.label),
       ...(description === undefined ? {} : { description: text(description) }),
       ...(entry.disabled === true || live ? { disabled: true } : {}),
+      ...(entry.useChecked ? { checked: entry.checked === true || ticked } : {}),
       ...(children ? { children } : {}),
     };
   });

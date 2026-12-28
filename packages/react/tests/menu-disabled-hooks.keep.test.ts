@@ -1,24 +1,7 @@
 /* @layer renderer-shell @kind test */
-import { createElement } from 'react';
-import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
-import type { MenuEntry, MenuItem } from '../src/menu/menu.type';
-import { useMenuHooks } from '../src/menu/useMenuHooks';
-
-const noop = (): void => undefined;
-
-const entryOf = (entries: readonly MenuEntry[], key: string): MenuItem | undefined =>
-  entries.find((entry): entry is MenuItem => entry !== 'separator' && entry.key === key);
-
-const resolved = (entries: readonly MenuEntry[]): MenuEntry[] => {
-  const found: { menu: MenuEntry[] } = { menu: [] };
-  const Probe = () => {
-    found.menu = useMenuHooks(entries);
-    return null;
-  };
-  renderToStaticMarkup(createElement(Probe));
-  return found.menu;
-};
+import type { MenuEntry } from '../src/menu/menu.type';
+import { entryOf, noop, resolved } from './menu-hook-fixtures';
 
 describe('S2 a menu entry with a disabled hook', { tags: ['standard'] }, () => {
   it('is disabled while the hook says so, and a static disabled still wins', () => {

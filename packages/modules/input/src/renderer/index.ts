@@ -43,7 +43,8 @@ export type {
   ControllerSilhouetteVariant,
 } from '../controller-anchors';
 export { SvgImage } from '../primitives/SvgImage';
-export { padLivePages } from '../views/ControllerPage';
+export { padLivePages, padToOverlayState, usePadOverlay } from '../views/ControllerPage';
+export type { PadOverlayFeed, PadOverlayModel } from '../views/ControllerPage';
 export { StickPlot } from '../compounds/StickPlot';
 export type { StickPlotPoint, StickPlotProps, StickPlotRange, StickPlotSize } from '../compounds/StickPlot';
 export { PressedGrid } from '../compounds/PressedGrid';

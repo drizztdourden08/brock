@@ -52,8 +52,11 @@ interface PadOverlayProps {
   slots: readonly OverlaySlotView[];
   state: PadOverlayState;
   label: string;
+  names?: boolean;
   onGrownChange?: (grown: boolean) => void;
 }
+
+type PadDrawing = Pick<PadOverlayProps, 'outline' | 'anchors' | 'slots' | 'names'>;
 
 interface PlacedPart {
   slot: OverlaySlotView;
@@ -140,6 +143,6 @@ interface OverlayLabelProps {
 
 export type {
   AnchorFrame, Bounds, BoxSize, FittedOverlay, LabelSide, Nudge, OverlayFrame, OverlayHaloProps, OverlayLabelProps, OverlayLayout,
-  OverlayMetrics, OverlayPartKind, OverlaySlotView, PadOverlayProps, PadOverlayState, PartProps, PartState, PlacedLabel,
+  OverlayMetrics, OverlayPartKind, OverlaySlotView, PadDrawing, PadOverlayProps, PadOverlayState, PartProps, PartState, PlacedLabel,
   PlacedPart, Point, StickCap, TextAnchor, TextMeasure,
 };

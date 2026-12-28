@@ -30,6 +30,14 @@ interface PadOverlayModel {
   icons: PositionIcons;
 }
 
+interface PadOverlayFeed {
+  entry: DeviceEntry | undefined;
+  resolved: ResolvedDevice | null;
+  pad: PadState;
+  overlay: PadOverlayModel | null;
+  overlayState: PadOverlayState;
+}
+
 interface ControllerCalibration {
   existingStickCal: DeviceStickCalibration | null;
   onStickComplete: (calibration: DeviceStickCalibration) => void;
@@ -116,6 +124,6 @@ interface TriggerReadoutProps {
 }
 
 export type {
-  AxisActionsProps, BoxProps, InfoBoxProps, CalibrationTarget, CardCalibrationProps, ControllerCalibration, ControllerPageModel, ControllerPageProps, PadOverlayModel,
+  AxisActionsProps, BoxProps, InfoBoxProps, CalibrationTarget, CardCalibrationProps, ControllerCalibration, ControllerPageModel, ControllerPageProps, PadOverlayFeed, PadOverlayModel,
   PadActionButtonProps, PadActionsProps, PadNavEntry, RumbleTestButtonProps, RumbleTestsProps, StickReadoutProps, TriggerReadoutProps,
 };

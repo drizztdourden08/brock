@@ -145,6 +145,8 @@ interface ShareOptions<S, T> {
   delay?: number;
 }
 
+type WidgetActionHandler = (data: unknown, widgetId: string) => void;
+
 type WindowKind = { kind: 'main' } | { kind: 'widget'; id: string };
 
 interface DockOrigin {
@@ -167,5 +169,5 @@ interface LayoutHolder {
 }
 
 export type {
-  DockOrigin, FocusKeep, FocusModeState, ForcedWidgetState, LayoutHolder, PopOutRequest, ProfileViews, ProfileViewsTake, SettingsSlice, ShareOptions, SharedStore, WidgetDef, WidgetFile, WidgetInput, WidgetMenuPlacement, WidgetMeta, WidgetPrefItem, WidgetLayoutReading, WidgetLayoutState, WidgetRegistryState, WidgetRelayState, WidgetTitleState, WindowKind,
+  DockOrigin, FocusKeep, FocusModeState, ForcedWidgetState, LayoutHolder, PopOutRequest, ProfileViews, ProfileViewsTake, SettingsSlice, ShareOptions, SharedStore, WidgetActionHandler, WidgetDef, WidgetFile, WidgetInput, WidgetMenuPlacement, WidgetMeta, WidgetPrefItem, WidgetLayoutReading, WidgetLayoutState, WidgetRegistryState, WidgetRelayState, WidgetTitleState, WindowKind,
 };

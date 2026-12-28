@@ -13,6 +13,9 @@ export type { LayoutCell, LayoutColumn, LayoutPane, LayoutPreset, LayoutRow, Lay
 export type { WidgetDockOptions, WidgetFloatRect, WidgetListener, WidgetSized, WidgetSnapshot } from './widget-snapshot.type';
 export { shareWithWidgets } from './share-with-widgets';
 export { useWidgetSlice } from './useWidgetSlice';
+export { subscribeWidgetSlice } from './subscribe-widget-slice';
+export { sendWidgetAction } from './send-widget-action';
+export { handleWidgetAction } from './handle-widget-action';
 export { useWidgetId } from './useWidgetId';
 export { activeWidget } from './active-widget/active-widget';
 export { useActiveWidget } from './active-widget/useActiveWidget';

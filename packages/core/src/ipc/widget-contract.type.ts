@@ -1,6 +1,6 @@
 /* @layer core @kind types */
 import type {
-  PoppedWidgetPatch, WidgetDockBack, WidgetFrameWire, WidgetPinMode, WidgetPrefsWire, WidgetProbeRequest, WidgetProbeResult, WidgetSettingsWire, WidgetSlice,
+  PoppedWidgetPatch, WidgetAction, WidgetDockBack, WidgetFrameWire, WidgetPinMode, WidgetPrefsWire, WidgetProbeRequest, WidgetProbeResult, WidgetSettingsWire, WidgetSlice,
   WidgetWindowBounds, WidgetWindowInfo, WidgetWindowOpen, WidgetWindowPoint, WidgetWindowState, WindowGuideState,
 } from './widget-window.type';
 
@@ -23,6 +23,7 @@ interface WidgetSendContract {
   'widget:publish': (slice: WidgetSlice) => void;
   'widget:subscribe': (id: string) => void;
   'widget:setPrefs': (id: string, prefs: WidgetPrefsWire) => void;
+  'widget:act': (id: string, action: WidgetAction) => void;
   'widget:patchSettings': (patch: WidgetSettingsWire) => void;
   'widget:tourAdvance': (step: string) => void;
   'widget:openSetting': (target: string) => void;
@@ -41,6 +42,7 @@ interface WidgetEventContract {
   'widget:guide': (state: WindowGuideState) => void;
   'widget:square': (on: boolean) => void;
   'widget:prefs': (id: string, prefs: WidgetPrefsWire) => void;
+  'widget:action': (id: string, action: WidgetAction) => void;
   'widget:settingsPatch': (patch: WidgetSettingsWire) => void;
   'widget:tourAdvanced': (step: string) => void;
   'widget:settingTarget': (target: string) => void;

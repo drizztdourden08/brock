@@ -126,8 +126,10 @@ interface WidgetSlice {
   data: unknown;
 }
 
+type WidgetAction = { kind: string; data?: unknown };
+
 export type {
-  PoppedWidgetPatch, PoppedWidgetWire, StoredPinMode, WidgetDockBack, WidgetEdge, WidgetFrameWire, WidgetPinMode, WidgetPrefsWire, WidgetProbeFacts, WidgetProbeRequest, WidgetProbeResult,
+  PoppedWidgetPatch, PoppedWidgetWire, StoredPinMode, WidgetAction, WidgetDockBack, WidgetEdge, WidgetFrameWire, WidgetPinMode, WidgetPrefsWire, WidgetProbeFacts, WidgetProbeRequest, WidgetProbeResult,
   WidgetSettingsWire, WidgetSlice, WidgetSnapLink, WidgetWindowBounds, WidgetWindowInfo, WidgetWindowOpen, WidgetWindowPoint,
   WidgetWindowState, WindowClusterAction, WindowGuideMode, WindowGuideState,
 };

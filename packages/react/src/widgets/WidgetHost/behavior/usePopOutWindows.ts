@@ -9,6 +9,7 @@ import { dockBack } from '../../dock-back';
 import { externalDrags } from '../../external-drags';
 import { layoutHolder } from '../../layout-holder';
 import { poppedWindows } from '../../popped-windows';
+import { widgetActions } from '../../widget-actions';
 import type { WidgetDef } from '../../widget.type';
 import { widgetMainRect } from '../../widget-main-rect';
 
@@ -22,6 +23,7 @@ const mainOrWindow = () => widgetMainRect.current ?? { x: 0, y: 0, width: window
 const listen = (): (() => void) => {
   const api = hostApi();
   if (!api) return () => undefined;
+  widgetActions.listen();
   const offs = [
     api.onWidgetClosed((id, where, seq) => {
       if (!poppedWindows.settle(id, seq)) return;

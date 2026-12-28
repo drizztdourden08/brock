@@ -13,7 +13,7 @@ import { resolveTrackMemory } from './track-memory';
 
 const createMsuEngine = <Ctx = unknown>(options: MsuEngineOptions<Ctx>): MsuEngine<Ctx> => {
   const {
-    ctx, destination, manifest, loadBytes, config, variant,
+    ctx, destination, manifest, loadBytes, locateTrack, config, variant,
     musicVolume, sfxVolume, ambientVolume, resumeEnabled, resetAtTitle, onError, onReset,
     onTrack, onAmbient, memory,
   } = options;
@@ -24,7 +24,7 @@ const createMsuEngine = <Ctx = unknown>(options: MsuEngineOptions<Ctx>): MsuEngi
 
   const channels = buildChannels({
     ctx, musicOut: gains.musicGain, busOut: { ambient: gains.ambientGain, sfx: gains.sfxGain },
-    soundChannels: config.soundChannels, manifest, loadBytes, resumeEnabled, onError, onTrack, onAmbient,
+    soundChannels: config.soundChannels, manifest, loadBytes, locateTrack, resumeEnabled, onError, onTrack, onAmbient,
     memory: resolveTrackMemory(memory),
   });
   const { music, sounds } = channels;

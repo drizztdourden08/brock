@@ -4,6 +4,7 @@ export { listPacks } from './list-packs';
 export { getPackFiles } from './get-pack-files';
 export { getTrackList } from './get-track-list';
 export { listAudioFiles } from './list-audio-files';
+export { locateTrackFile } from './locate-track-file';
 export { readTrackFile } from './read-track-file';
 export { deletePack } from './delete-pack';
 export { installTracks } from './install-tracks';

@@ -11,9 +11,9 @@ import { MUSIC_CACHE_BYTES } from './track-memory';
 const filesOf = (layers: LoadedLayer[]): TrackAudio[] => layers.flatMap((layer) => layer.files);
 
 const createTrackLoader = (ctx: BaseAudioContext, loadBytes: LoadBytes, options: TrackLoaderOptions = {}) => {
-  const { onError, cacheBytes = MUSIC_CACHE_BYTES, streamOverBytes = null } = options;
+  const { locateTrack, onError, cacheBytes = MUSIC_CACHE_BYTES, streamOverBytes = null } = options;
   let playing: () => number[] = () => [];
-  const loadFile = createFileLoader({ ctx, loadBytes, onError, streamOverBytes });
+  const loadFile = createFileLoader({ ctx, loadBytes, locateTrack, onError, streamOverBytes });
   let cleared = 0;
   const pending = new Map<number, Promise<LoadedLayer[]>>();
   const cache = createByteCache<number, LoadedLayer[]>({
@@ -54,4 +54,4 @@ const createTrackLoader = (ctx: BaseAudioContext, loadBytes: LoadBytes, options:
 };
 
 export { createTrackLoader };
-export type { LoadedLayer, LoadBytes } from './track-loader.type';
+export type { LoadedLayer, LoadBytes, LocateTrack, TrackAddress } from './track-loader.type';

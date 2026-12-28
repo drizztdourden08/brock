@@ -2,7 +2,7 @@
 import type { MsuSoundChannel } from '../../config';
 import type { MsuPackManifest } from '../../types';
 import type { SoundChannelApi } from '../channel';
-import type { LoadBytes } from '../track-loader';
+import type { LoadBytes, LocateTrack } from '../track-loader';
 import type { TrackMemory } from '../track-memory';
 
 interface BuildChannelsParams {
@@ -12,6 +12,7 @@ interface BuildChannelsParams {
   soundChannels: readonly MsuSoundChannel[];
   manifest: MsuPackManifest;
   loadBytes: LoadBytes;
+  locateTrack?: LocateTrack;
   memory: TrackMemory;
   resumeEnabled?: () => boolean;
   onError?: (message: string) => void;

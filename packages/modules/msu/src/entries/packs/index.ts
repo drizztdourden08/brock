@@ -7,7 +7,7 @@ export {
 } from '../../edit';
 export type { MsuTrackUpload, TrackFileRename } from '../../edit';
 export {
-  isMsuFile, listPacks, getPackFiles, getTrackList, listAudioFiles, readTrackFile, deletePack, installTracks,
+  isMsuFile, listPacks, getPackFiles, getTrackList, listAudioFiles, readTrackFile, locateTrackFile, deletePack, installTracks,
   packFileMetadata, packGameMismatch, readMsu1LoopSample,
 } from '../../packs';
 export type { MsuFileMetadata, MsuPackFile, MsuPackSummary, MsuTrackFile } from '../../packs';

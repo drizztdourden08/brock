@@ -2,7 +2,7 @@
 import type { LayerResume, MsuLayer } from '../../types';
 import type { EffectChain } from '../layer-effects';
 import type { LayerActivity, LayerScheduler } from '../schedulers/scheduler.type';
-import type { createTrackLoader, LoadBytes } from '../track-loader';
+import type { createTrackLoader, LoadBytes, LocateTrack } from '../track-loader';
 
 type MsuChannelName = string;
 
@@ -51,6 +51,7 @@ interface ChannelOptions {
   kind: ChannelKind;
   programs: SoundProgram[];
   loadBytes: LoadBytes;
+  locateTrack?: LocateTrack;
   cacheBytes?: number;
   streamOverBytes?: number | null;
   resumeEnabled?: () => boolean;

@@ -49,6 +49,7 @@ interface KeepAwakePlugin {
 
 interface CapacitorCore {
   getPlatform?: () => string;
+  convertFileSrc?: (path: string) => string;
 }
 
 export type { AppPlugin, CapacitorCore, FilesystemPlugin, FsChunkCallback, FsEntry, FsTarget, HapticsPlugin, KeepAwakePlugin };

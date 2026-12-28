@@ -6,8 +6,8 @@ import type { BuildChannelsParams, BuiltChannels } from './build-channels.type';
 import { soundPrograms } from './sound-programs';
 
 const buildChannels = (params: BuildChannelsParams): BuiltChannels => {
-  const { ctx, musicOut, busOut, soundChannels, manifest, loadBytes, memory, resumeEnabled, onError, onTrack, onAmbient } = params;
-  const shared = { ctx, loadBytes, onError, streamOverBytes: memory.streamOverBytes };
+  const { ctx, musicOut, busOut, soundChannels, manifest, loadBytes, locateTrack, memory, resumeEnabled, onError, onTrack, onAmbient } = params;
+  const shared = { ctx, loadBytes, locateTrack, onError, streamOverBytes: memory.streamOverBytes };
 
   const soundChannel = (config: MsuSoundChannel): SoundChannelApi => createSoundChannel({
     ...shared,

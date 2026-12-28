@@ -19,6 +19,13 @@ interface StreamCandidate {
   toBlob: () => Blob;
 }
 
+interface LocatedRequest {
+  ctx: BaseAudioContext;
+  fileName: string;
+  address: { url: string; byteLength: number };
+  overBytes: number;
+}
+
 interface StreamRequest {
   ctx: BaseAudioContext;
   fileName: string;
@@ -26,4 +33,4 @@ interface StreamRequest {
   overBytes: number;
 }
 
-export type { StreamCandidate, StreamedAudio, StreamRequest, TrackAudio };
+export type { LocatedRequest, StreamCandidate, StreamedAudio, StreamRequest, TrackAudio };

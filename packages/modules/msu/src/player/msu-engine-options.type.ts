@@ -1,7 +1,7 @@
 /* @layer core @kind types */
 import type { MsuGameConfig } from '../config';
 import type { MsuPackManifest } from '../types';
-import type { LoadBytes } from './track-loader';
+import type { LoadBytes, LocateTrack } from './track-loader';
 import type { TrackMemoryOptions } from './track-memory';
 
 interface MsuEngineOptions<Ctx = unknown> {
@@ -9,6 +9,7 @@ interface MsuEngineOptions<Ctx = unknown> {
   destination: AudioNode;
   manifest: MsuPackManifest;
   loadBytes: LoadBytes;
+  locateTrack?: LocateTrack;
   memory?: TrackMemoryOptions;
   config: MsuGameConfig<Ctx>;
   variant?: string;

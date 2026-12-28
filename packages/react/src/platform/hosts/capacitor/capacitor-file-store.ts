@@ -1,6 +1,8 @@
 /* @layer renderer-shell @kind logic */
 import type { FileStat, FileStore } from '@drizztdourden08/brock-core';
 import { base64 } from './base64';
+import { fileUrl } from './file-url';
+import { readByUrl } from './read-by-url';
 import { readInChunks } from './read-in-chunks';
 import { writeInChunks } from './write-in-chunks';
 import { capacitorPlugins } from './capacitor-plugins';
@@ -29,21 +31,23 @@ const readWhole = async (files: FilesystemPlugin, path: string): Promise<Uint8Ar
   return read ? base64.decode(await textOf(read.data)) : null;
 };
 
-const readParts = async (files: FilesystemPlugin, path: string): Promise<Uint8Array | null> => {
-  if (!files.readFileInChunks) return null;
+const readLarge = async (files: FilesystemPlugin, path: string): Promise<Uint8Array | null> => {
   const size = (await orNull(files.stat(at(path))))?.size ?? 0;
-  return size > FILE_CHUNK_BYTES ? orNull(readInChunks(files, path, size)) : null;
+  if (size <= FILE_CHUNK_BYTES) return null;
+  const bytes = await readByUrl(files, path, size);
+  return bytes ?? (files.readFileInChunks ? orNull(readInChunks(files, path, size)) : null);
 };
 
 const createCapacitorFileStore = (): FileStore => ({
   readBytes: async (path) => {
     const files = required();
-    return (await readParts(files, path)) ?? readWhole(files, path);
+    return (await readLarge(files, path)) ?? readWhole(files, path);
   },
   readText: async (path) => {
     const read = await orNull(required().readFile({ ...at(path), encoding: UTF8 }));
     return read ? textOf(read.data) : null;
   },
+  urlOf: (path) => fileUrl(required(), path),
   writeBytes: async (path, data) => { await writeInChunks(required(), path, data); },
   writeText: async (path, data) => { await required().writeFile({ ...at(path), data, encoding: UTF8, recursive: true }); },
   list: async (dir) => ((await orNull(required().readdir(at(dir))))?.files ?? []).map((entry) => entry.name),

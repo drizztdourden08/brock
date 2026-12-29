@@ -1,0 +1,43 @@
+/* @layer core @kind constants */
+import { localStart } from '../clock/local-start';
+import type { PlayReducers } from './play-reducers.type';
+import { reducePlayAdmission } from './reduce-play-admission';
+import { reducePlayLobbyState } from './reduce-play-lobby-state';
+import { reducePlayWelcome } from './reduce-play-welcome';
+
+const PLAY_REDUCERS: PlayReducers = {
+  connected: (state) => state,
+  welcome: reducePlayWelcome,
+  'lobby-state': reducePlayLobbyState,
+  setup: (state, event) => ({ ...state, setup: event.setup }),
+  'setup-check': (state, event) => ({ ...state, setupCheck: event.check }),
+  clock: (state, event) => ({
+    ...state,
+    clock: event.clock,
+    start: state.start === null ? null : localStart(state.start, event.clock),
+  }),
+  'race-start': (state, event) => {
+    const { at, countdownMs, visibility } = event.start;
+    return { ...state, start: localStart({ at, localAt: at, countdownMs, visibility }, state.clock) };
+  },
+  standings: (state, event) => ({ ...state, standings: event.standings.rows }),
+  results: (state, event) => ({ ...state, results: event.results }),
+  result: (state, event) => ({ ...state, result: event.result }),
+  admission: reducePlayAdmission,
+  problem: (state, event) => ({ ...state, problem: event.problem }),
+  reconnecting: (state) => ({ ...state, status: 'reconnecting' }),
+  failed: (state, event) => ({
+    ...state,
+    status: 'ended',
+    failure: event.failure,
+    forgetToken: event.failure.forgetToken,
+  }),
+  closed: (state, event) => ({
+    ...state,
+    status: 'ended',
+    end: event.reason === 'left' ? 'left' : 'closed',
+    forgetToken: event.reason === 'left',
+  }),
+};
+
+export { PLAY_REDUCERS };

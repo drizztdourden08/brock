@@ -1,7 +1,7 @@
 /* @layer core @kind logic */
-import type { SessionCtx } from '../session/session-context.type';
+import type { DownloadCtx } from './download.type';
 
-const downloadFile = (ctx: SessionCtx, fileId: string): Promise<Uint8Array> =>
+const downloadFile = (ctx: DownloadCtx, fileId: string): Promise<Uint8Array> =>
   new Promise((resolve, reject) => {
     const { link } = ctx;
     if (link === null) {

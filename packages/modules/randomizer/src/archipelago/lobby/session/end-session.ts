@@ -1,4 +1,5 @@
 /* @layer core @kind logic */
+import { rejectDownloads } from '../files/reject-downloads';
 import type { SessionCtx } from './session-context.type';
 
 const endSession = (ctx: SessionCtx): void => {
@@ -7,8 +8,7 @@ const endSession = (ctx: SessionCtx): void => {
   ctx.uploader?.cancel();
   ctx.uploader = null;
   ctx.reconnector.cancel();
-  for (const download of ctx.downloads.values()) download.reject(new Error('The lobby session ended.'));
-  ctx.downloads.clear();
+  rejectDownloads(ctx.downloads, 'The lobby session ended.');
   const { link } = ctx;
   ctx.link = null;
   link?.close();

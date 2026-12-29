@@ -1,9 +1,9 @@
 /* @layer core @kind types */
 import type { Text } from '@drizztdourden08/brock-core/i18n';
-import type { ErrorCode } from '@drizztdourden08/archipelia-lobby-protocol';
+import type { PlayErrorCode } from '@drizztdourden08/archipelia-lobby-protocol';
 
 type LobbyFailureCode =
-  | ErrorCode
+  | PlayErrorCode
   | 'connection-failed'
   | 'connection-lost'
   | 'timeout'

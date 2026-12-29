@@ -1,6 +1,6 @@
 /* @layer core @kind constants */
-import type { ErrorCode } from '@drizztdourden08/archipelia-lobby-protocol';
+import type { PlayErrorCode } from '@drizztdourden08/archipelia-lobby-protocol';
 
-const TOKEN_DEAD_CODES: ErrorCode[] = ['resume-invalid', 'refused', 'lobby-closed', 'lobby-not-found'];
+const TOKEN_DEAD_CODES: PlayErrorCode[] = ['resume-invalid', 'refused', 'lobby-closed', 'lobby-not-found'];
 
 export { TOKEN_DEAD_CODES };

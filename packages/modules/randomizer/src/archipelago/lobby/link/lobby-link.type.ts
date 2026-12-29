@@ -7,8 +7,8 @@ type LobbyLinkHandlers = {
   onClose: (opened: boolean) => void;
 };
 
-type LobbyLink = {
-  send: (message: ClientMessage) => void;
+type LobbyLink<M = ClientMessage> = {
+  send: (message: M) => void;
   sendText: (raw: string) => void;
   nextSeq: () => number;
   setMaxBytes: (bytes: number) => void;

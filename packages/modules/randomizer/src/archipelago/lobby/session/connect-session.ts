@@ -1,12 +1,15 @@
 /* @layer core @kind logic */
-import { PROTOCOL_NAME, SUPPORTED_PROTOCOL_VERSIONS } from '@drizztdourden08/archipelia-lobby-protocol';
+import { PROTOCOL_NAME } from '@drizztdourden08/archipelia-lobby-protocol';
 import { closedEarly, connectionFailed, connectionLost } from '../failure';
+import { rejectDownloads } from '../files/reject-downloads';
 import { openLobbyLink } from '../link/open-lobby-link';
+import { V1_PROTOCOL_VERSIONS } from '../lobby.constants';
 import { formatLobbyRef } from '../ref/format-lobby-ref';
 import { emitEvent } from './emit-event';
 import { failSession } from './fail-session';
 import { freshWire } from './fresh-wire';
 import { routeMessage } from './route-message';
+import { scheduleReconnect } from './schedule-reconnect';
 import { sendHello } from './send-hello';
 import type { SessionCtx } from './session-context.type';
 
@@ -19,7 +22,7 @@ const sendInfoRequest = (ctx: SessionCtx): void => {
   link.send({
     type: 'lobby.info',
     seq: ctx.wire.infoSeq,
-    protocol: { name: PROTOCOL_NAME, versions: config.protocolVersions ?? [...SUPPORTED_PROTOCOL_VERSIONS] },
+    protocol: { name: PROTOCOL_NAME, versions: config.protocolVersions ?? V1_PROTOCOL_VERSIONS },
     lobby: formatLobbyRef(config.lobby) ?? config.lobby,
   });
 };
@@ -30,27 +33,17 @@ const onOpen = (ctx: SessionCtx, url: string): void => {
   else sendHello(ctx);
 };
 
-const scheduleReconnect = (ctx: SessionCtx): void => {
-  ctx.attempts += 1;
-  if (ctx.attempts > ctx.maxReconnects) {
-    failSession(ctx, connectionLost());
-    return;
-  }
-  ctx.reconnector.schedule();
-};
-
 const onClosed = (ctx: SessionCtx, opened: boolean): void => {
   ctx.link = null;
   ctx.uploader?.cancel();
   ctx.uploader = null;
   if (ctx.finished) return;
-  for (const download of ctx.downloads.values()) download.reject(new Error('The lobby connection closed.'));
-  ctx.downloads.clear();
+  rejectDownloads(ctx.downloads, 'The lobby connection closed.');
   if (ctx.state.token === null) {
     failSession(ctx, opened ? closedEarly() : connectionFailed(ctx.config.server));
     return;
   }
-  scheduleReconnect(ctx);
+  scheduleReconnect(ctx, () => failSession(ctx, connectionLost()));
 };
 
 const connectSession = (ctx: SessionCtx): void => {

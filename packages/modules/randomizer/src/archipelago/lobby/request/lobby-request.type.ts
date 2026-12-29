@@ -1,5 +1,5 @@
 /* @layer core @kind types */
-import type { ClientMessage, ProtocolMessage } from '@drizztdourden08/archipelia-lobby-protocol';
+import type { PlayClientMessage, PlayServerMessage, ProtocolMessage } from '@drizztdourden08/archipelia-lobby-protocol';
 import type { CreateSocket } from '../../socket/socket-link.type';
 import type { LobbyFailure } from '../failure';
 
@@ -11,11 +11,12 @@ type LobbyRequestDeps = {
 
 type ProtocolOffer = { name: string; versions: number[] };
 
-interface LobbyRequestSpec<R> {
+interface LobbyRequestSpec<R, In extends ProtocolMessage | PlayServerMessage = ProtocolMessage> {
   server: string;
   deps: LobbyRequestDeps;
-  build: (seq: number, protocol: ProtocolOffer) => ClientMessage;
-  pick: (message: ProtocolMessage) => R | null;
+  version?: number;
+  build: (seq: number, protocol: ProtocolOffer) => ProtocolMessage | PlayClientMessage;
+  pick: (message: In) => R | null;
   failed: (failure: LobbyFailure) => R;
 }
 

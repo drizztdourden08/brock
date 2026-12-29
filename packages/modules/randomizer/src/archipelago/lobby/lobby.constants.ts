@@ -1,4 +1,8 @@
 /* @layer core @kind constants */
+import { PLAY_PROTOCOL_VERSION, PROTOCOL_VERSION } from '@drizztdourden08/archipelia-lobby-protocol';
+
+const V1_PROTOCOL_VERSIONS = [PROTOCOL_VERSION];
+const PLAY_PROTOCOL_VERSIONS = [PLAY_PROTOCOL_VERSION];
 const LOBBY_SDK = { name: '@drizztdourden08/archipelia-lobby-protocol', version: '1.1.0' };
 const DEFAULT_CAPABILITIES = ['slots.yaml', 'worlds.upload'];
 
@@ -14,4 +18,6 @@ export {
   INFO_TIMEOUT_MS,
   LOBBY_SDK,
   MAX_RECONNECTS,
+  PLAY_PROTOCOL_VERSIONS,
+  V1_PROTOCOL_VERSIONS,
 };

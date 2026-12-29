@@ -1,4 +1,6 @@
 /* @layer core @kind types */
+import type { FileGet } from '@drizztdourden08/archipelia-lobby-protocol';
+
 type LinkDownload = {
   fileId: string;
   parts: { offset: number; bytes: Uint8Array }[];
@@ -6,4 +8,9 @@ type LinkDownload = {
   reject: (error: Error) => void;
 };
 
-export type { LinkDownload };
+type DownloadCtx = {
+  link: { nextSeq: () => number; send: (message: FileGet) => void } | null;
+  downloads: Map<number, LinkDownload>;
+};
+
+export type { DownloadCtx, LinkDownload };

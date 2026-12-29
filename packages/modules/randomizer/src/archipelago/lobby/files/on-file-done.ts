@@ -1,10 +1,10 @@
 /* @layer core @kind logic */
 import type { FileDone } from '@drizztdourden08/archipelia-lobby-protocol';
 import { sha256Hex } from '../crypto/sha256-hex';
-import type { SessionCtx } from '../session/session-context.type';
+import type { DownloadCtx } from './download.type';
 import { joinParts } from './join-parts';
 
-const onFileDone = async (ctx: SessionCtx, message: FileDone): Promise<void> => {
+const onFileDone = async (ctx: DownloadCtx, message: FileDone): Promise<void> => {
   const seq = message.re;
   const download = seq === undefined ? undefined : ctx.downloads.get(seq);
   if (seq === undefined || download === undefined) return;

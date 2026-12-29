@@ -1,11 +1,15 @@
 /* @layer core @kind logic */
-import type { ServerMessage } from '@drizztdourden08/archipelia-lobby-protocol';
+import type { PlayServerMessage, PlayUploadKind, ServerMessage } from '@drizztdourden08/archipelia-lobby-protocol';
 import { finishUpload } from './finish-upload';
 import { handleUploadError } from './handle-upload-error';
 import { sendChunks } from './send-chunks';
 import type { UploadState, UploaderDeps } from './uploader.type';
 
-const handleUploadMessage = (deps: UploaderDeps, state: UploadState, message: ServerMessage): boolean => {
+const handleUploadMessage = <K extends PlayUploadKind>(
+  deps: UploaderDeps<K>,
+  state: UploadState<K>,
+  message: ServerMessage | PlayServerMessage,
+): boolean => {
   const target = state.current;
   if (target === null) return false;
   if (message.type === 'error') return handleUploadError(deps, state, target, message);

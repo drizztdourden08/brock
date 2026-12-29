@@ -1,13 +1,14 @@
 /* @layer core @kind logic */
+import type { PlayUploadKind } from '@drizztdourden08/archipelia-lobby-protocol';
 import { bytesToBase64 } from '../crypto/bytes-to-base64';
 import type { CurrentUpload, UploadState, UploaderDeps } from './uploader.type';
 
 const pause = (): Promise<void> => new Promise((resolve) => { setTimeout(resolve, 0); });
 
-const sendChunks = async (
-  deps: UploaderDeps,
-  state: UploadState,
-  target: CurrentUpload,
+const sendChunks = async <K extends PlayUploadKind>(
+  deps: UploaderDeps<K>,
+  state: UploadState<K>,
+  target: CurrentUpload<K>,
   from: number,
 ): Promise<void> => {
   const { bytes, sha256, size } = target.file;

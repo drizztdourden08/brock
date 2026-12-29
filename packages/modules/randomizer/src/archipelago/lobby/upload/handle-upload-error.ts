@@ -1,14 +1,14 @@
 /* @layer core @kind logic */
-import type { ErrorMessage } from '@drizztdourden08/archipelia-lobby-protocol';
+import type { ErrorMessage, PlayUploadKind } from '@drizztdourden08/archipelia-lobby-protocol';
 import { problemOfError } from '../failure';
 import { HASH_MISMATCH_RETRIES } from '../lobby.constants';
 import { beginUpload } from './begin-upload';
 import type { CurrentUpload, UploadState, UploaderDeps } from './uploader.type';
 
-const handleUploadError = (
-  deps: UploaderDeps,
-  state: UploadState,
-  target: CurrentUpload,
+const handleUploadError = <K extends PlayUploadKind>(
+  deps: UploaderDeps<K>,
+  state: UploadState<K>,
+  target: CurrentUpload<K>,
   message: ErrorMessage,
 ): boolean => {
   const mismatch = message.code === 'upload-hash-mismatch';

@@ -1,7 +1,8 @@
 /* @layer core @kind test */
 import { afterEach, describe, expect, it, vi } from 'vitest';
+import type { PlayState } from '../src/archipelago/lobby';
 import { RUN_HASH, createRace, readyToStart, until } from './play-race.fixture';
-import type { Hooks } from './play-socket.fixture';
+import type { Hooks, Json } from './play-socket.fixture';
 
 const startedRace = async (hooks: Hooks = {}) => {
   const race = createRace(hooks);
@@ -13,8 +14,11 @@ const startedRace = async (hooks: Hooks = {}) => {
   return { race, host };
 };
 
-const progressValues = (sent: { [key: string]: unknown }[]): unknown[] =>
-  sent.filter((message) => message.kind === 'progress').map((message) => message.progress);
+const ofKind = (sent: Json[], kind: string): Json[] => sent.filter((message) => message.kind === kind);
+
+const progressValues = (sent: Json[]): unknown[] => ofKind(sent, 'progress').map((message) => message.progress);
+
+const hasTime = (timeMs: number) => (state: PlayState): boolean => state.standings.some((row) => row.timeMs === timeMs);
 
 describe('race reports', { tags: ['critical'] }, () => {
   afterEach(() => {
@@ -44,7 +48,7 @@ describe('race reports', { tags: ['critical'] }, () => {
     expect(host.state.status).toBe('reconnecting');
     expect(host.report.finished({ timeMs: 500, runHash: RUN_HASH })).toBe(true);
     await vi.advanceTimersByTimeAsync(1000);
-    await until(host, (state) => state.standings.some((row) => row.timeMs === 500));
+    await until(host, hasTime(500));
     expect(race.sockets.sent('hello').at(-1)?.resume).toBe(token);
     expect(host.state.result).toEqual({ kind: 'finished', timeMs: 500, runHash: RUN_HASH });
     host.close();
@@ -55,12 +59,12 @@ describe('race reports', { tags: ['critical'] }, () => {
     const { race, host } = await startedRace({ intercept: (message) => message.kind === 'finished' && swallow });
     vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
     host.report.finished({ timeMs: 700, runHash: RUN_HASH });
-    await vi.waitFor(() => expect(race.sockets.sent('race.report').filter((message) => message.kind === 'finished')).toHaveLength(1));
+    await vi.waitFor(() => expect(ofKind(race.sockets.sent('race.report'), 'finished')).toHaveLength(1));
     swallow = false;
     race.sockets.last().drop();
     await vi.advanceTimersByTimeAsync(1000);
-    await until(host, (state) => state.standings.some((row) => row.timeMs === 700));
-    const sent = race.sockets.sent('race.report').filter((message) => message.kind === 'finished');
+    await until(host, hasTime(700));
+    const sent = ofKind(race.sockets.sent('race.report'), 'finished');
     expect(sent).toHaveLength(2);
     expect(sent[1]?.at).toBe(sent[0]?.at);
     host.close();
@@ -86,7 +90,7 @@ describe('a build challenge', { tags: ['standard'] }, () => {
   };
 
   it('is answered with the hash of the port', async () => {
-    const { race, guest } = await joined(async () => ({ hash: RUN_HASH }));
+    const { race, guest } = await joined(() => Promise.resolve({ hash: RUN_HASH }));
     expect(race.sockets.sent('hello')[0]?.capabilities).toEqual(['race.v1', 'build.v1']);
     race.sockets.last().inject(CHALLENGE);
     await vi.waitFor(() => expect(race.sockets.sent('build.answer')[0]).toMatchObject({ re: 'b1', hash: RUN_HASH }));

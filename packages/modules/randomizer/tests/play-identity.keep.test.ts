@@ -4,8 +4,11 @@ import { createLobbyIdentity } from '../src/archipelago/lobby';
 
 const memoryStore = (initial: JsonWebKey | null = null) => {
   let stored = initial;
-  const write = vi.fn(async (key: JsonWebKey) => { stored = key; });
-  return { read: async () => stored, write };
+  const write = vi.fn((key: JsonWebKey) => {
+    stored = key;
+    return Promise.resolve();
+  });
+  return { read: () => Promise.resolve(stored), write };
 };
 
 describe('the lobby identity', { tags: ['critical'] }, () => {

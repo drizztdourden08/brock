@@ -8,7 +8,11 @@ const SKEW_MS = 60_000;
 
 const newIdentity = (): Promise<LobbyIdentity> => {
   let stored: JsonWebKey | null = null;
-  return createLobbyIdentity({ read: async () => stored, write: async (key) => { stored = key; } });
+  const write = (key: JsonWebKey): Promise<void> => {
+    stored = key;
+    return Promise.resolve();
+  };
+  return createLobbyIdentity({ read: () => Promise.resolve(stored), write });
 };
 
 describe('a host runs a race', { tags: ['critical'] }, () => {
@@ -115,7 +119,7 @@ describe('a setup the app cannot play', { tags: ['standard'] }, () => {
   it('blocks ready and sends nothing', async () => {
     const race = createRace();
     const lobby = await race.open();
-    const checkSetup = async () => ({ message: 'The facts differ.' });
+    const checkSetup = () => Promise.resolve({ message: 'The facts differ.' });
     const guest = race.join(lobby, 'Guest', {}, { checkSetup });
     await until(guest, (state) => state.setupCheck.status === 'failed');
     expect(guest.setReady(true)).toBe(false);

@@ -27,7 +27,7 @@ describe('setup data', { tags: ['standard'] }, () => {
       },
     });
     const lobby = await race.open();
-    const checkSetup = vi.fn(async () => null);
+    const checkSetup = vi.fn(() => Promise.resolve(null));
     const guest = race.join(lobby, 'Guest', {}, { checkSetup });
     await until(guest, readyToStart);
     expect(checkSetup).toHaveBeenCalledWith(expect.objectContaining({ play: 'race' }), DATA);

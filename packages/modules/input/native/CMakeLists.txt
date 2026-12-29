@@ -86,16 +86,22 @@ if(APPLE)
   )
 elseif(UNIX)
   set_target_properties(${PROJECT_NAME} PROPERTIES
-    BUILD_RPATH "$ORIGIN"
+    BUILD_WITH_INSTALL_RPATH TRUE
     INSTALL_RPATH "$ORIGIN"
   )
 endif()
 
 # The shared library must sit next to the .node file (or on PATH) for the
-# loader to resolve it at require() time.
+# loader to resolve it at require() time. Linux asks for it by its soname
+# (libSDL3.so.0), not by the full version its file is built with.
+if(UNIX AND NOT APPLE)
+  set(SDL3_RUNTIME_NAME "$<TARGET_SONAME_FILE_NAME:SDL3::SDL3-shared>")
+else()
+  set(SDL3_RUNTIME_NAME "$<TARGET_FILE_NAME:SDL3::SDL3-shared>")
+endif()
 add_custom_command(TARGET ${PROJECT_NAME} POST_BUILD
   COMMAND ${CMAKE_COMMAND} -E copy_if_different
     "$<TARGET_FILE:SDL3::SDL3-shared>"
-    "$<TARGET_FILE_DIR:${PROJECT_NAME}>"
+    "$<TARGET_FILE_DIR:${PROJECT_NAME}>/${SDL3_RUNTIME_NAME}"
   COMMENT "Copying SDL3 shared library next to sdl3_input.node"
 )

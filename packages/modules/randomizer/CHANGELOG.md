@@ -1,5 +1,17 @@
 # @drizztdourden08/brock-randomizer
 
+## 0.131.0
+
+### Minor Changes
+
+- 84b40d6: A desktop app can answer a lobby `ranges` build challenge without its own hashing code. Pass `hostBuildAnswer()` from `./renderer` as `answerBuild` to `joinPlayLobby`. The main process reads only program files inside the install folder. `createRandomizerMain` takes a `buildProof` option to narrow or extend them. Needs `@drizztdourden08/archipelia-lobby-protocol` 1.6.1.
+
+### Patch Changes
+
+- @drizztdourden08/brock-core@0.131.0
+- @drizztdourden08/brock-electron@0.131.0
+- @drizztdourden08/brock-react@0.131.0
+
 ## 0.130.1
 
 ### Patch Changes

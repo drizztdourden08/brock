@@ -18,6 +18,7 @@ const buildRandomizerHostApi = ({ invoke, subscribe }: BridgeTools): RandomizerH
     onSighting: (listener) => subscribe('randomizer:lan:sighting', listener),
   },
   saveArchipelagoFiles: (request) => invoke('randomizer:archipelago:save-files', request),
+  answerBuildProof: (request) => invoke('randomizer:build-proof:answer', request),
 });
 
 const randomizerPreload: PreloadNamespace = {
@@ -30,4 +31,5 @@ export { randomizerPreload, buildRandomizerHostApi };
 export type { RandomizerHostApi, RandomizerLobbySocketApi } from '../ipc/randomizer-host-api.type';
 export type { FirewallStatus, RandomizerLanApi } from '../ipc/lan-host-api.type';
 export type { LobbySocketEvent } from '../ipc/lobby-socket-event.type';
+export type { BuildProofRequest, BuildProofResult } from '../ipc/build-proof.type';
 export type { SaveArchipelagoFilesRequest, SaveArchipelagoFilesResult } from '../ipc/save-files.type';

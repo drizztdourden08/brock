@@ -18,6 +18,7 @@ export type {
   PlayClock,
   PlayEnd,
   PlayOwnResult,
+  PlayProgress,
   PlaySetupCheck,
   PlayStart,
   PlayState,

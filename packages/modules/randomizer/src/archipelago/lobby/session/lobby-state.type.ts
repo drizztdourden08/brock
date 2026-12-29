@@ -43,6 +43,10 @@ type LobbyStart = { seed: string; engine: EngineRef; room: StartedRoom; slots: S
 
 type LobbyProgress = { phase: LobbyPhase; step: string; fraction: number };
 
+type GenerationFailure = { stage: string; message: string };
+
+type LobbyRoomStatus = { state: RoomState; address: string | null };
+
 type LobbyEnd = 'refused' | 'removed' | 'closed';
 
 type LobbyJoinState = {
@@ -61,9 +65,9 @@ type LobbyJoinState = {
   others: { approved: number; pending: number } | null;
   ready: boolean;
   progress: LobbyProgress | null;
-  generationFailure: { stage: string; message: string } | null;
+  generationFailure: GenerationFailure | null;
   started: LobbyStart | null;
-  room: { state: RoomState; address: string | null } | null;
+  room: LobbyRoomStatus | null;
   problem: LobbyProblem | null;
   failure: LobbyFailure | null;
   reconnecting: boolean;
@@ -72,9 +76,11 @@ type LobbyJoinState = {
 };
 
 export type {
+  GenerationFailure,
   LobbyEnd,
   LobbyJoinState,
   LobbyProgress,
+  LobbyRoomStatus,
   LobbyStart,
   LobbyStatus,
   StartedRoom,

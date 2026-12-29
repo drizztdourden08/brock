@@ -12,6 +12,7 @@ type PlayJoinConfig = {
   displayName: string;
   game: GameRef;
   buildCode: string;
+  archipelago?: { version: string };
   token?: string | null;
   capabilities?: string[];
   androidKey?: boolean;

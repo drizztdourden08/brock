@@ -24,6 +24,12 @@ const PLAY_HANDLERS: PlayHandlers = {
   admission: onPlayAdmission,
   'lobby.state': onPlayLobbyState,
   'lobby.setup': onSetup,
+  'lobby.progress': (ctx, { phase, step, fraction }) =>
+    emitPlayEvent(ctx, { type: 'progress', progress: { phase, step, fraction } }),
+  'lobby.started': (ctx, { seed, engine, room, slots }) =>
+    emitPlayEvent(ctx, { type: 'started', started: { seed, engine, room, slots } }),
+  'lobby.failed': (ctx, { stage, message }) => emitPlayEvent(ctx, { type: 'generation-failed', stage, message }),
+  'room.status': (ctx, { state, address }) => emitPlayEvent(ctx, { type: 'room', state, address: address ?? null }),
   'race.start': onRaceStart,
   'race.standings': (ctx, standings) => emitPlayEvent(ctx, { type: 'standings', standings }),
   'race.results': (ctx, results) => emitPlayEvent(ctx, { type: 'results', results }),

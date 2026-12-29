@@ -14,8 +14,9 @@ import type {
   SharedSetup,
 } from '@drizztdourden08/archipelia-lobby-protocol';
 import type { ConnectionEvent } from '../../session/connection-event.type';
+import type { RoomEvent } from '../../session/room-event.type';
 import type { PlayTable } from '../table/play-table.type';
-import type { PlayClock, PlayOwnResult, PlaySetupCheck } from './play-state.type';
+import type { PlayClock, PlayOwnResult, PlayProgress, PlaySetupCheck } from './play-state.type';
 
 type PlayEvent =
   | { type: 'connected'; url: string }
@@ -37,6 +38,8 @@ type PlayEvent =
   | { type: 'live'; from: string; place: string | null; data: Uint8Array }
   | { type: 'picture'; from: string; at: number; mime: PictureMime; data: Uint8Array; width?: number; height?: number }
   | { type: 'admission'; state: MemberAdmission; reason: string | null }
+  | { type: 'progress'; progress: PlayProgress }
+  | RoomEvent
   | ConnectionEvent;
 
 export type { PlayEvent };

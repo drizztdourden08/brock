@@ -1,8 +1,9 @@
 /* @layer core @kind types */
-import type { LobbyState, MemberAdmission, RoomState, Welcome } from '@drizztdourden08/archipelia-lobby-protocol';
+import type { LobbyState, MemberAdmission, Welcome } from '@drizztdourden08/archipelia-lobby-protocol';
 import type { LobbyInfo } from '../info';
 import type { ConnectionEvent } from './connection-event.type';
-import type { LobbyProgress, LobbyStart, UploadProgress } from './lobby-state.type';
+import type { LobbyProgress, UploadProgress } from './lobby-state.type';
+import type { RoomEvent } from './room-event.type';
 
 type LobbyEvent =
   | { type: 'info'; info: LobbyInfo }
@@ -15,9 +16,7 @@ type LobbyEvent =
   | { type: 'lobby-state'; lobbyState: LobbyState }
   | { type: 'ready'; ready: boolean }
   | { type: 'progress'; progress: LobbyProgress }
-  | { type: 'generation-failed'; stage: string; message: string }
-  | { type: 'started'; started: LobbyStart }
-  | { type: 'room'; state: RoomState; address: string | null }
+  | RoomEvent
   | ConnectionEvent;
 
 export type { LobbyEvent };

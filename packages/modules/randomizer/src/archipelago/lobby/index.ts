@@ -25,9 +25,11 @@ export type { JoinConfig, JoinDeps, SlotInput, SlotsUpdate, WorldInput } from '.
 export type { LobbyEvent } from './session/lobby-event.type';
 export type { LobbyListener, LobbySession } from './session/lobby-session.type';
 export type {
+  GenerationFailure,
   LobbyEnd,
   LobbyJoinState,
   LobbyProgress,
+  LobbyRoomStatus,
   LobbyStart,
   LobbyStatus,
   StartedRoom,
@@ -68,6 +70,7 @@ export type {
   PlayPicture,
   PlayPictureTools,
   PlayPlaceSecret,
+  PlayProgress,
   PlayRaceOptions,
   PlayRelayTools,
   PlayReports,

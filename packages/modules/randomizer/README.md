@@ -50,7 +50,7 @@ The `./preload` subpath adds `window.api.randomizer`: a lobby socket (`open`, `s
 
 ### Races (lobby protocol version 2)
 
-The version 2 client sits beside the version 1 client and needs `@drizztdourden08/archipelia-lobby-protocol` 1.7.0. It runs `self` rooms and the `game` rooms of a `together` lobby. The Archipelago fields of a version 2 hello are not supported.
+The version 2 client sits beside the version 1 client and needs `@drizztdourden08/archipelia-lobby-protocol` 1.7.0. It runs `self` rooms, the `game` rooms of a `together` lobby and the `archipelago` rooms of a race. The worlds and slots of a `together` lobby with an Archipelago room are not supported; use the version 1 client for those.
 
 `openPlayLobby` sends `lobby.open` and answers with the lobby `code`, `joinToken` and `hostToken`, or with a typed failure. `joinPlayLobby` takes the server, the code or join token, the client, the display name, the game, the build code and, for the host, the `hostToken` and any `setupData` bytes. It returns a `PlaySession` with `state`, `subscribe`, `ended`, `setReady`, `report`, `host`, `table`, `relay`, `seek`, `live`, `pictures`, `leave` and `close`. A method that cannot act returns `false` and sends nothing.
 
@@ -71,6 +71,19 @@ The app has a few duties of its own.
 - Save `state.token` to resume the same place, and drop it when `state.forgetToken` is set.
 - Start the game at `state.start.localAt`. It moves when a better clock sample arrives.
 - Set `androidKey` only on a device that can return a key attestation chain.
+
+### Races in Archipelago rooms
+
+Archipelia makes the rooms of a race opened with `room: 'archipelago'`. Pass `archipelago: { version }` to `joinPlayLobby`; the server refuses a player without it or with another version than its own. After the host begins the race, these fields of `state` change, each with an event.
+
+| Field | Event | Holds |
+|---|---|---|
+| `progress` | `progress` | The phase, step and fraction while the rooms are made. |
+| `started` | `started` | The seed, the engine, `room` with the address and the password if there is one, and `slots` with the name of this player's slot. |
+| `room` | `room` | `hosting` or `stopped`, and the address. |
+| `generationFailure` | `generation-failed` | The stage and the message when no room was made. |
+
+`started` arrives before `race-start` and again after a reconnect, so connect to the room only when its address changes. All four are cleared when the lobby opens again. The server reads the checks and the finish from the room.
 
 ### Playing together and hide and seek
 

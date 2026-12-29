@@ -27,6 +27,7 @@ const createPlayContext = (config: PlayJoinConfig, deps: PlayJoinDeps, settle: (
     link: null,
     wire: freshPlayWire(),
     outbox: [],
+    resultReport: null,
     tail: Promise.resolve(),
     counter: Math.floor(now()),
     progress: freshProgressGate(),

@@ -7,6 +7,7 @@ const freshPlayWire = (): PlayWire => ({
   nonce: null,
   proofDue: false,
   chunkBytes: DEFAULT_LIMITS.chunkBytes,
+  bestTrip: Number.POSITIVE_INFINITY,
   pingTimers: [],
 });
 

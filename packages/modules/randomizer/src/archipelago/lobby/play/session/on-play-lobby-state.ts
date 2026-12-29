@@ -9,6 +9,7 @@ import type { PlayCtx } from './play-context.type';
 const onPlayLobbyState = (ctx: PlayCtx, lobbyState: PlayLobbyState): void => {
   if (lobbyState.phase === 'open') {
     clearProgressGate(ctx.progress);
+    ctx.resultReport = null;
     ctx.outbox = ctx.outbox.filter((message) => !isDurable(message));
   }
   emitPlayEvent(ctx, { type: 'lobby-state', lobbyState });

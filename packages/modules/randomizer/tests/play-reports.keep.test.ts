@@ -49,6 +49,22 @@ describe('race reports', { tags: ['critical'] }, () => {
     expect(host.state.result).toEqual({ kind: 'finished', timeMs: 500, runHash: RUN_HASH });
     host.close();
   });
+
+  it('sends a finish again when the connection swallowed it', async () => {
+    let swallow = true;
+    const { race, host } = await startedRace({ intercept: (message) => message.kind === 'finished' && swallow });
+    vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
+    host.report.finished({ timeMs: 700, runHash: RUN_HASH });
+    await vi.waitFor(() => expect(race.sockets.sent('race.report').filter((message) => message.kind === 'finished')).toHaveLength(1));
+    swallow = false;
+    race.sockets.last().drop();
+    await vi.advanceTimersByTimeAsync(1000);
+    await until(host, (state) => state.standings.some((row) => row.timeMs === 700));
+    const sent = race.sockets.sent('race.report').filter((message) => message.kind === 'finished');
+    expect(sent).toHaveLength(2);
+    expect(sent[1]?.at).toBe(sent[0]?.at);
+    host.close();
+  });
 });
 
 const CHALLENGE = {

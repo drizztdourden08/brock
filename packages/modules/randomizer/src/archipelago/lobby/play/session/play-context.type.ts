@@ -1,5 +1,5 @@
 /* @layer core @kind types */
-import type { PlayClientMessage } from '@drizztdourden08/archipelia-lobby-protocol';
+import type { PlayClientMessage, RaceReport } from '@drizztdourden08/archipelia-lobby-protocol';
 import type { ListenerSet } from '../../../client/listener-set.type';
 import type { Reconnector } from '../../../reconnect/reconnector.type';
 import type { CreateSocket } from '../../../socket/socket-link.type';
@@ -18,6 +18,7 @@ type PlayWire = {
   nonce: string | null;
   proofDue: boolean;
   chunkBytes: number;
+  bestTrip: number;
   pingTimers: ReturnType<typeof setTimeout>[];
 };
 
@@ -34,6 +35,7 @@ type PlayCtx = {
   link: LobbyLink<PlayClientMessage> | null;
   wire: PlayWire;
   outbox: OutboxMessage[];
+  resultReport: RaceReport | null;
   tail: Promise<void>;
   counter: number;
   progress: ProgressGate;

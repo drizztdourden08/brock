@@ -31,7 +31,19 @@ describe('a host runs a race', { tags: ['critical'] }, () => {
     expect((await host.ended).end).toBe('left');
   });
 
-  it('returns the refusal when the password is missing or the message is invalid', async () => {
+  it('returns the refusal of a password server and of a closed one', async () => {
+    const codeOf = async (race: ReturnType<typeof createRace>, password?: string) => {
+      const result = await openPlayLobby(openConfig({ password }), { createSocket: race.sockets.createSocket });
+      return result.ok ? null : result.failure.code;
+    };
+    const locked = createRace({}, { mode: 'password', password: 'swordfish', allow: [], deny: [] });
+    expect(await codeOf(locked)).toBe('password-needed');
+    expect(await codeOf(locked, 'trout')).toBe('password-wrong');
+    expect(await codeOf(locked, 'swordfish')).toBeNull();
+    expect(await codeOf(createRace({}, { mode: 'closed', allow: [], deny: [] }))).toBe('open-refused');
+  });
+
+  it('refuses an invalid message before it is sent', async () => {
     const race = createRace();
     const invalid = await openPlayLobby(openConfig({ name: '' }), { createSocket: race.sockets.createSocket });
     expect(invalid.ok ? null : invalid.failure.code).toBe('bad-message');
@@ -90,6 +102,16 @@ describe('a guest races with a skewed clock', { tags: ['critical'] }, () => {
 });
 
 describe('a setup the app cannot play', { tags: ['standard'] }, () => {
+  it('blocks ready when the setup has facts and the app checks none', async () => {
+    const race = createRace();
+    const facts = [{ name: 'rom', value: 'abc' }];
+    const lobby = await race.open({ setup: { ...openConfig().setup, facts } });
+    const guest = race.join(lobby, 'Guest');
+    await until(guest, (state) => state.setupCheck.status === 'failed');
+    expect(guest.setReady(true)).toBe(false);
+    guest.close();
+  });
+
   it('blocks ready and sends nothing', async () => {
     const race = createRace();
     const lobby = await race.open();

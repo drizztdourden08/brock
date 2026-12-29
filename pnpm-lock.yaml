@@ -13,8 +13,8 @@ catalogs:
       specifier: ^0.5.0
       version: 0.5.0
     '@drizztdourden08/archipelia-lobby-protocol':
-      specifier: ^1.5.0
-      version: 1.5.0
+      specifier: ^1.6.0
+      version: 1.6.0
     '@drizztdourden08/tessera':
       specifier: ^0.152.3
       version: 0.152.3
@@ -541,7 +541,7 @@ importers:
         version: 0.5.0
       '@drizztdourden08/archipelia-lobby-protocol':
         specifier: 'catalog:'
-        version: 1.5.0
+        version: 1.6.0
       '@drizztdourden08/brock-core':
         specifier: workspace:*
         version: link:../../core
@@ -980,8 +980,8 @@ packages:
     engines: {node: '>=24'}
     hasBin: true
 
-  '@drizztdourden08/archipelia-lobby-protocol@1.5.0':
-    resolution: {integrity: sha512-QScXWUdbILI5pSGM6MiXK2SicGwG7RxuxbwbH1K4VDbKQwWkMu5Wo8UaKu67vte2N2/TVHFRHuU8I7JmkD36eg==, tarball: https://npm.pkg.github.com/download/@drizztdourden08/archipelia-lobby-protocol/1.5.0/2030318f7154f97990634f38c6b1ebc9916ed175}
+  '@drizztdourden08/archipelia-lobby-protocol@1.6.0':
+    resolution: {integrity: sha512-s/O65sqsU8OFmyj/ss7emkFu1N5Mn4xNZ1ljqp8ciErOEu+75lQ2riUGR/6VNr1F5MFHJDcY85gie0B+0V9Oqg==, tarball: https://npm.pkg.github.com/download/@drizztdourden08/archipelia-lobby-protocol/1.6.0/cd4f189dc85583bfcf8846f5c5ce86bf9dcd2992}
     engines: {node: '>=24'}
 
   '@drizztdourden08/standards@0.14.8':
@@ -5753,7 +5753,7 @@ snapshots:
     dependencies:
       fflate: 0.8.3
 
-  '@drizztdourden08/archipelia-lobby-protocol@1.5.0': {}
+  '@drizztdourden08/archipelia-lobby-protocol@1.6.0': {}
 
   '@drizztdourden08/standards@0.14.8(eslint@10.11.0(jiti@2.7.0))(stylelint@17.15.0(typescript@6.0.3))(typescript@6.0.3)(vitest@4.1.11(@types/node@24.19.0)(happy-dom@20.14.5)(vite@7.3.6(@types/node@24.19.0)(jiti@2.7.0)(lightningcss@1.33.0)(yaml@2.9.1)))':
     dependencies:

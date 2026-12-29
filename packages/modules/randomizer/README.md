@@ -62,7 +62,7 @@ The ports are all optional.
 | `now` | Local clock. `Date.now` is the default. |
 | `maxReconnects` | Attempts after a lost connection. |
 | `identity` | Signs race reports and host tools. |
-| `checkSetup` | Returns a problem when the app cannot play the shared setup. Ready stays blocked until the check passes. |
+| `checkSetup` | Returns a problem when the app cannot play the shared setup. Ready stays blocked until the check passes. A setup with required facts stays blocked when this port is missing. |
 | `answerBuild` | Answers a build challenge. Without it the capability is not offered. |
 
 The app has a few duties of its own.

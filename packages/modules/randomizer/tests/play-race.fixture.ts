@@ -1,4 +1,5 @@
 /* @layer core @kind test */
+import type { AccessSettings } from '@drizztdourden08/archipelia-lobby-protocol';
 import { createRaceServer } from '@drizztdourden08/archipelia-lobby-protocol/testing';
 import { joinPlayLobby, openPlayLobby } from '../src/archipelago/lobby';
 import type {
@@ -25,11 +26,13 @@ const openConfig = (change: Partial<PlayOpenConfig> = {}): PlayOpenConfig => ({
   ...change,
 });
 
-const createRace = (hooks: Hooks = {}) => {
-  const server = createRaceServer({ access: { mode: 'anybody', allow: [], deny: [] } });
+const ANYBODY: AccessSettings = { mode: 'anybody', allow: [], deny: [] };
+
+const createRace = (hooks: Hooks = {}, access: AccessSettings = ANYBODY) => {
+  const server = createRaceServer({ access });
   const sockets = createRaceSockets(server, hooks);
-  const open = async (): Promise<PlayLobbyRef> => {
-    const result = await openPlayLobby(openConfig(), { createSocket: sockets.createSocket });
+  const open = async (change: Partial<PlayOpenConfig> = {}): Promise<PlayLobbyRef> => {
+    const result = await openPlayLobby(openConfig(change), { createSocket: sockets.createSocket });
     if (!result.ok) throw new Error(result.failure.code);
     return result.lobby;
   };

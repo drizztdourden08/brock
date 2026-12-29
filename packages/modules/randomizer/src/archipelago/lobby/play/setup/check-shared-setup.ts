@@ -8,8 +8,10 @@ import { fetchSetupData } from './fetch-setup-data';
 const failed = (key: string): PlaySetupCheck => ({ status: 'failed', problem: { message: msg(key) } });
 
 const checkData = async (ctx: PlayCtx, setup: SharedSetup, data: Uint8Array | null): Promise<PlaySetupCheck> => {
+  const { checkSetup } = ctx.deps;
+  if (checkSetup === undefined) return setup.facts.length === 0 ? { status: 'ok' } : failed('randomizer:lobby.failure.setup-check');
   try {
-    const problem = await ctx.deps.checkSetup?.(setup, data) ?? null;
+    const problem = await checkSetup(setup, data);
     return problem === null ? { status: 'ok' } : { status: 'failed', problem };
   } catch {
     return failed('randomizer:lobby.failure.setup-check');

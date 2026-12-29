@@ -5,8 +5,8 @@ import type { PlayCtx } from '../session/play-context.type';
 
 const onTimePong = (ctx: PlayCtx, message: TimePong): void => {
   const roundTrip = ctx.now() - message.sent;
-  const best = ctx.state.clock;
-  if (roundTrip < 0 || (best !== null && best.roundTrip <= roundTrip)) return;
+  if (roundTrip < 0 || ctx.wire.bestTrip <= roundTrip) return;
+  ctx.wire.bestTrip = roundTrip;
   const offset = Math.round(message.server - (message.sent + roundTrip / 2));
   emitPlayEvent(ctx, { type: 'clock', clock: { offset, roundTrip } });
 };

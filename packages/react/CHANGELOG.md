@@ -1,5 +1,11 @@
 # @drizztdourden08/brock-react
 
+## 0.131.1
+
+### Patch Changes
+
+- @drizztdourden08/brock-core@0.131.1
+
 ## 0.131.0
 
 ### Patch Changes

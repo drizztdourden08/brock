@@ -1,5 +1,14 @@
 # @drizztdourden08/brock-randomizer
 
+## 0.131.1
+
+### Patch Changes
+
+- 7699f9d: The race lobby client type checks in an app whose message keys are typed. The README names `createMainSocket` as the socket a desktop app passes to a race.
+  - @drizztdourden08/brock-core@0.131.1
+  - @drizztdourden08/brock-electron@0.131.1
+  - @drizztdourden08/brock-react@0.131.1
+
 ## 0.131.0
 
 ### Minor Changes

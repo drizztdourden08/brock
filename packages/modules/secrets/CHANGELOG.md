@@ -1,5 +1,13 @@
 # @drizztdourden08/brock-secrets
 
+## 0.130.0
+
+### Patch Changes
+
+- @drizztdourden08/brock-core@0.130.0
+- @drizztdourden08/brock-electron@0.130.0
+- @drizztdourden08/brock-react@0.130.0
+
 ## 0.129.0
 
 ### Patch Changes

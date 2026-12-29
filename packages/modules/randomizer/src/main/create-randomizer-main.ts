@@ -1,5 +1,6 @@
 /* @layer electron-main @kind logic */
 import type { MainModule } from '@drizztdourden08/brock-electron/main';
+import { registerBuildProofHandler } from './build-proof/register-build-proof-handler';
 import { registerLanHandlers } from './lan/register-lan-handlers';
 import { registerLobbySocketHandlers } from './lobby-socket/register-lobby-socket-handlers';
 import type { RandomizerMainOptions } from './main-options.type';
@@ -12,6 +13,7 @@ const createRandomizerMain = (options: RandomizerMainOptions = {}): MainModule =
     registerLobbySocketHandlers(ctx);
     registerSaveFilesHandler(ctx);
     registerLanHandlers(ctx, options.mdns);
+    registerBuildProofHandler(ctx, options.buildProof);
   },
   profileHooks: randomizerMainHooks,
 });

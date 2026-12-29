@@ -1,5 +1,6 @@
 /* @layer renderer-shell @kind barrel */
 export { browseLobbies } from './browse/browse-lobbies';
+export { hostBuildAnswer } from './build/host-build-answer';
 export type { BrowsedEntry } from './browse/browsed-entry.type';
 export { checkLobby } from './check/check-lobby';
 export type { LobbyCheck, LobbyCheckOk } from './check/lobby-check.type';

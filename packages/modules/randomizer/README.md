@@ -50,7 +50,7 @@ The `./preload` subpath adds `window.api.randomizer`: a lobby socket (`open`, `s
 
 ### Races (lobby protocol version 2)
 
-The version 2 client sits beside the version 1 client and needs `@drizztdourden08/archipelia-lobby-protocol` 1.6.0. It runs `self` rooms. The Archipelago fields of a version 2 hello are not supported.
+The version 2 client sits beside the version 1 client and needs `@drizztdourden08/archipelia-lobby-protocol` 1.6.1. It runs `self` rooms. The Archipelago fields of a version 2 hello are not supported.
 
 `openPlayLobby` sends `lobby.open` and answers with the lobby `code`, `joinToken` and `hostToken`, or with a typed failure. `joinPlayLobby` takes the server, the code or join token, the client, the display name, the game, the build code and, for the host, the `hostToken` and any `setupData` bytes. It returns a `PlaySession` with `state`, `subscribe`, `ended`, `setReady`, `report`, `host`, `leave` and `close`. A method that cannot act returns `false` and sends nothing.
 
@@ -63,7 +63,7 @@ The ports are all optional.
 | `maxReconnects` | Attempts after a lost connection. |
 | `identity` | Signs race reports and host tools. |
 | `checkSetup` | Returns a problem when the app cannot play the shared setup. Ready stays blocked until the check passes. A setup with required facts stays blocked when this port is missing. |
-| `answerBuild` | Answers a build challenge. Without it the capability is not offered. |
+| `answerBuild` | Answers a build challenge. Without it the capability is not offered. A desktop app can pass `hostBuildAnswer()`. |
 
 The app has a few duties of its own.
 
@@ -71,3 +71,33 @@ The app has a few duties of its own.
 - Save `state.token` to resume the same place, and drop it when `state.forgetToken` is set.
 - Start the game at `state.start.localAt`. It moves when a better clock sample arrives.
 - Set `androidKey` only on a device that can return a key attestation chain.
+
+### Build proof on desktop
+
+A lobby can ask a build to prove itself with byte ranges of its program files. `hostBuildAnswer` from `./renderer` answers that challenge in the main process, so the app has no hashing code of its own.
+
+```ts
+const session = joinPlayLobby(config, { identity, answerBuild: hostBuildAnswer() });
+```
+
+It returns `undefined` when there is no host, such as in a browser, and then the capability is not offered. It answers only the `ranges` method.
+
+The server chooses the file names and ranges, so the main process treats them as hostile.
+
+- File names are relative to the install folder. That is the folder that holds `resources`, or `Contents` on macOS.
+- By default the program files are everything under `resources`, `locales`, `Frameworks` and `MacOS`, the executable, and top level `.asar`, `.bin`, `.dat`, `.dll`, `.dylib`, `.exe`, `.node`, `.pak` and `.so` files.
+- Absolute paths, drive letters, UNC paths, `..`, control characters, data streams and links that lead outside the install folder are refused. The user data folder is never read.
+- A challenge holds at most 16 ranges of at most 1 MiB each. A range past the end of its file fails.
+- One refused range fails the whole answer. The session then reports the `build-failed` problem.
+- An unpackaged development run has no build proof. It is always refused.
+
+An app narrows or extends the program files with the main module options. `file` is the real path inside the install folder, with forward slashes.
+
+```ts
+createRandomizerMain({
+  buildProof: {
+    allows: (file, isProgramFile) => isProgramFile && !file.startsWith('resources/mods/'),
+    maxTotalBytes: 4_194_304,
+  },
+});
+```

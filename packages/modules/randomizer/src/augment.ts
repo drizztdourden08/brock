@@ -1,5 +1,6 @@
 /* @layer core @kind types */
 import type { LanDiscoverySettings, LanSighting } from './archipelago/lobby';
+import type { BuildProofRequest, BuildProofResult } from './ipc/build-proof.type';
 import type { FirewallStatus } from './ipc/lan-host-api.type';
 import type { LobbySocketEvent } from './ipc/lobby-socket-event.type';
 import type { RandomizerHostApi } from './ipc/randomizer-host-api.type';
@@ -55,6 +56,7 @@ declare module '@drizztdourden08/brock-core/augment' {
     'randomizer:lobby-socket:send': (id: string, data: string) => Promise<void>;
     'randomizer:lobby-socket:close': (id: string) => Promise<void>;
     'randomizer:archipelago:save-files': (request: SaveArchipelagoFilesRequest) => Promise<SaveArchipelagoFilesResult>;
+    'randomizer:build-proof:answer': (request: BuildProofRequest) => Promise<BuildProofResult>;
     'randomizer:lan:start': (settings: LanDiscoverySettings) => Promise<void>;
     'randomizer:lan:stop': () => Promise<void>;
     'randomizer:lan:firewall-status': () => Promise<FirewallStatus>;

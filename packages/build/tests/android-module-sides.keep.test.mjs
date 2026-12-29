@@ -15,6 +15,7 @@ const moduleAt = (id) => {
 };
 const INPUT = moduleAt('input');
 const DISPLAY = moduleAt('display');
+const RANDOMIZER = moduleAt('randomizer');
 const UPDATER = moduleAt('updater');
 
 const scratch = mkdtempSync(join(tmpdir(), 'brock-android-modules-'));
@@ -43,9 +44,10 @@ const capacitorJson = (rootDir, modules) => JSON.parse(capacitorConfig({ rootDir
 
 describe('K1 the module Android sides in the scaffold', { tags: ['critical'] }, () => {
   it('names the modules that ship an Android side by their Gradle project', () => {
-    expect(androidModules([INPUT, DISPLAY, UPDATER])).toEqual([
+    expect(androidModules([INPUT, DISPLAY, RANDOMIZER, UPDATER])).toEqual([
       { id: 'input', project: 'drizztdourden08-brock-input' },
       { id: 'display', project: 'drizztdourden08-brock-display' },
+      { id: 'randomizer', project: 'drizztdourden08-brock-randomizer' },
     ]);
   });
 

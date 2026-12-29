@@ -1,14 +1,19 @@
 /* @layer core @kind types */
 import type {
+  EventRow,
   MemberAdmission,
+  PlaceFound,
   PlayLobbyState,
   PlayWelcome,
   RaceResults,
   RaceStandings,
   RaceStart,
+  RoundResults,
+  RoundState,
   SharedSetup,
 } from '@drizztdourden08/archipelia-lobby-protocol';
 import type { LobbyFailure, LobbyProblem } from '../../failure';
+import type { PlayTable } from '../table/play-table.type';
 import type { PlayClock, PlayOwnResult, PlaySetupCheck } from './play-state.type';
 
 type PlayEvent =
@@ -22,6 +27,12 @@ type PlayEvent =
   | { type: 'standings'; standings: RaceStandings }
   | { type: 'results'; results: RaceResults }
   | { type: 'result'; result: PlayOwnResult }
+  | { type: 'round'; round: RoundState }
+  | { type: 'round-results'; results: RoundResults }
+  | { type: 'place-found'; found: PlaceFound }
+  | { type: 'table'; table: PlayTable }
+  | { type: 'table-event'; event: EventRow }
+  | { type: 'relay'; from: string; to: string | null; data: Uint8Array }
   | { type: 'admission'; state: MemberAdmission; reason: string | null }
   | { type: 'problem'; problem: LobbyProblem }
   | { type: 'reconnecting'; attempt: number; delayMs: number }

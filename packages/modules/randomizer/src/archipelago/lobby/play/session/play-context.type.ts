@@ -20,6 +20,8 @@ type PlayWire = {
   chunkBytes: number;
   bestTrip: number;
   pingTimers: ReturnType<typeof setTimeout>[];
+  relayBytes: number;
+  relayAt: number;
 };
 
 type PlayCtx = {

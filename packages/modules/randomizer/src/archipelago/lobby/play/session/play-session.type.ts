@@ -1,5 +1,8 @@
 /* @layer core @kind types */
 import type { Progress, StandingsVisibility } from '@drizztdourden08/archipelia-lobby-protocol';
+import type { PlayRelayTools } from '../relay/play-relay-tools.type';
+import type { PlaySeekTools } from '../seek/play-seek-tools.type';
+import type { PlayTableTools } from '../table/play-table-tools.type';
 import type { PlayEvent } from './play-event.type';
 import type { PlayState } from './play-state.type';
 
@@ -32,6 +35,9 @@ type PlaySession = {
   setReady: (ready: boolean) => boolean;
   report: PlayReports;
   host: PlayHostTools;
+  table: PlayTableTools;
+  relay: PlayRelayTools;
+  seek: PlaySeekTools;
   leave: () => void;
   close: () => void;
 };

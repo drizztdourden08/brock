@@ -3,6 +3,7 @@ export {
   CODE_ALPHABET as LOBBY_CODE_ALPHABET, DEFAULT_PORT as LOBBY_DEFAULT_PORT, formatLobbyCode,
 } from '@drizztdourden08/archipelia-lobby-protocol';
 export type { BrowsedLobby, ClientInfo as LobbyClientInfo, LobbyRef } from '@drizztdourden08/archipelia-lobby-protocol';
+export type { EventBody, EventRow, PlaceFound, RoundResults, RoundState } from '@drizztdourden08/archipelia-lobby-protocol';
 export { freeSeats, pickSeat } from '@drizztdourden08/archipelia-client-kit';
 export type { HeldSeat, OpenSeats } from '@drizztdourden08/archipelia-client-kit';
 export { lobbyUrlCandidates } from './address/lobby-url-candidates';
@@ -45,11 +46,13 @@ export { createLobbyIdentity, joinPlayLobby, openPlayLobby } from './play';
 export type {
   LobbyIdentity,
   LobbyIdentityStore,
+  PlayAnswer,
   PlayBuildAnswer,
   PlayClock,
   PlayEnd,
   PlayEvent,
   PlayFinish,
+  PlayFound,
   PlayHostTools,
   PlayJoinConfig,
   PlayJoinDeps,
@@ -59,12 +62,19 @@ export type {
   PlayOpenDeps,
   PlayOpenResult,
   PlayOwnResult,
+  PlayPlaceSecret,
   PlayRaceOptions,
+  PlayRelayTools,
   PlayReports,
+  PlayRoundOptions,
+  PlaySeal,
+  PlaySeekTools,
   PlaySession,
   PlaySetupCheck,
   PlaySetupProblem,
   PlayStart,
   PlayState,
   PlayStatus,
+  PlayTable,
+  PlayTableTools,
 } from './play';

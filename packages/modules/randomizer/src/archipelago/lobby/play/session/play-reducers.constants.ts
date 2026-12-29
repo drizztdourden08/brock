@@ -1,5 +1,8 @@
 /* @layer core @kind constants */
 import { localStart } from '../clock/local-start';
+import { reducePlaceFound } from '../seek/reduce-place-found';
+import { reduceRound } from '../seek/reduce-round';
+import { reduceTableEvent } from '../table/reduce-table-event';
 import type { PlayReducers } from './play-reducers.type';
 import { reducePlayAdmission } from './reduce-play-admission';
 import { reducePlayLobbyState } from './reduce-play-lobby-state';
@@ -23,6 +26,12 @@ const PLAY_REDUCERS: PlayReducers = {
   standings: (state, event) => ({ ...state, standings: event.standings.rows }),
   results: (state, event) => ({ ...state, results: event.results }),
   result: (state, event) => ({ ...state, result: event.result }),
+  round: reduceRound,
+  'round-results': (state, event) => ({ ...state, roundResults: event.results, round: null }),
+  'place-found': reducePlaceFound,
+  table: (state, event) => ({ ...state, table: event.table }),
+  'table-event': reduceTableEvent,
+  relay: (state) => state,
   admission: reducePlayAdmission,
   problem: (state, event) => ({ ...state, problem: event.problem }),
   reconnecting: (state) => ({ ...state, status: 'reconnecting' }),

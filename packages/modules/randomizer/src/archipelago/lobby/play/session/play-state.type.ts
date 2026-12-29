@@ -1,15 +1,19 @@
 /* @layer core @kind types */
 import type {
   LobbyKind,
+  PlaceFound,
   PlayLobbyPhase,
   PlayStateMember,
   RaceResults,
+  RoundResults,
+  RoundState,
   SharedSetup,
   StandingRow,
   StandingsVisibility,
 } from '@drizztdourden08/archipelia-lobby-protocol';
 import type { LobbyFailure, LobbyProblem } from '../../failure';
 import type { PlaySetupProblem } from '../join/play-config.type';
+import type { PlayTable } from '../table/play-table.type';
 
 type PlayStatus = 'connecting' | 'joined' | 'reconnecting' | 'ended';
 
@@ -44,6 +48,10 @@ type PlayState = {
   standings: StandingRow[];
   results: RaceResults | null;
   result: PlayOwnResult | null;
+  round: RoundState | null;
+  roundResults: RoundResults | null;
+  foundPlaces: PlaceFound[];
+  table: PlayTable | null;
   problem: LobbyProblem | null;
   failure: LobbyFailure | null;
   end: PlayEnd | null;

@@ -52,7 +52,7 @@ The `./preload` subpath adds `window.api.randomizer`: a lobby socket (`open`, `s
 
 The version 2 client sits beside the version 1 client and needs `@drizztdourden08/archipelia-lobby-protocol` 1.6.1. It runs `self` rooms. The Archipelago fields of a version 2 hello are not supported.
 
-`openPlayLobby` sends `lobby.open` and answers with the lobby `code`, `joinToken` and `hostToken`, or with a typed failure. `joinPlayLobby` takes the server, the code or join token, the client, the display name, the game, the build code and, for the host, the `hostToken` and any `setupData` bytes. It returns a `PlaySession` with `state`, `subscribe`, `ended`, `setReady`, `report`, `host`, `table`, `relay`, `seek`, `leave` and `close`. A method that cannot act returns `false` and sends nothing.
+`openPlayLobby` sends `lobby.open` and answers with the lobby `code`, `joinToken` and `hostToken`, or with a typed failure. `joinPlayLobby` takes the server, the code or join token, the client, the display name, the game, the build code and, for the host, the `hostToken` and any `setupData` bytes. It returns a `PlaySession` with `state`, `subscribe`, `ended`, `setReady`, `report`, `host`, `table`, `relay`, `seek`, `live`, `pictures`, `leave` and `close`. A method that cannot act returns `false` and sends nothing.
 
 The ports are all optional.
 
@@ -80,15 +80,19 @@ The app lists what it uses in `capabilities`. None of these is declared by defau
 |---|---|
 | `events.v1` | The shared event table of the lobby. |
 | `relay.v1` | Messages passed to one player or to every other player. |
+| `live.v1` | Small frames sent many times a second. |
+| `picture.v1` | Small pictures. |
 | `rounds.v1`, `place.secret.v1`, `seek.v1` | Hide and seek. A seek lobby lists all three. |
 
 A seek lobby opens with play `seek`, room `self` and the setup option `placeMode`, which is `seal` or `commit`.
 
-The session has three groups of tools.
+The session has five groups of tools.
 
 - `table.append(kind, body)` adds an event. `table.setKeeper({ keeper, kinds })` is for the host.
 - `relay.send(data, to)` sends bytes to one player, or to every other player without `to`.
 - `seek.begin` and `seek.end` are for the host. A hider uses `seek.seal({ place })` in a sealed round, or `seek.commit` and `seek.reveal` in a commitment round, and answers a claim with `seek.answer({ seeker, found })`. A seeker claims with `seek.found({ hider, place })`. The app keeps the salt. The client stores no secret.
+- `live.send(data, place)` sends a frame. With a `place`, it reaches only the players in that place.
+- `pictures.send({ mime, data, width, height })` sends a PNG, JPEG or WebP picture.
 
 The state holds what the server sent.
 
@@ -96,9 +100,9 @@ The state holds what the server sent.
 - `foundPlaces` holds the places this player found in a sealed round.
 - `table` holds the keeper, the owned kinds and the events in the order of their numbers. `ready` says that the replay of the kept events has ended.
 
-A relayed message arrives as a `relay` event and is kept nowhere.
+A relayed message arrives as a `relay` event, a frame as a `live` event and a picture as a `picture` event. None of them is kept in the state.
 
-A relayed message is at most 48 KB. A player sends at most 32 KB a second, with a burst of one full message. `relay.send` returns `false` over that budget, since the server drops such a message without an answer. A place is at most 256 characters, a salt 16 to 128 characters, an event kind 64 characters and an event body 16 KB of JSON.
+A relayed message is at most 48 KB. A player sends at most 32 KB a second, with a burst of one full message. `relay.send` returns `false` over that budget, since the server drops such a message without an answer. A frame is at most 512 bytes, 30 a second. A picture is at most 20 KB, ten a second. Their tools return `false` over these limits too. A place is at most 256 characters, a salt 16 to 128 characters, an event kind 64 characters and an event body 16 KB of JSON.
 
 `table.append` returns `false` while disconnected. The app sends the event again if it is not in the table after the resume.
 

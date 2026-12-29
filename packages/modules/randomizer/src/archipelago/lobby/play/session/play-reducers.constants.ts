@@ -32,6 +32,8 @@ const PLAY_REDUCERS: PlayReducers = {
   table: (state, event) => ({ ...state, table: event.table }),
   'table-event': reduceTableEvent,
   relay: (state) => state,
+  live: (state) => state,
+  picture: (state) => state,
   admission: reducePlayAdmission,
   problem: (state, event) => ({ ...state, problem: event.problem }),
   reconnecting: (state) => ({ ...state, status: 'reconnecting' }),

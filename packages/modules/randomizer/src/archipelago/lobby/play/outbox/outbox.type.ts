@@ -1,7 +1,9 @@
 /* @layer core @kind types */
 import type {
   EventAppend,
+  LiveSend,
   MemberRemove,
+  PictureSend,
   PlaceCommit,
   PlaceReveal,
   PlaceSeal,
@@ -34,6 +36,8 @@ type OutboxMessage =
   | SeekAnswer
   | EventAppend
   | TableKeeper
-  | RelaySend;
+  | RelaySend
+  | LiveSend
+  | PictureSend;
 
 export type { OutboxMessage };

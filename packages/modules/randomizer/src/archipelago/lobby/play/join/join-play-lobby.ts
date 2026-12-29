@@ -1,4 +1,6 @@
 /* @layer core @kind logic */
+import { createLiveTools } from '../live/create-live-tools';
+import { createPictureTools } from '../picture/create-picture-tools';
 import { createRelayTools } from '../relay/create-relay-tools';
 import { createHostTools } from '../reports/create-host-tools';
 import { createReportTools } from '../reports/create-report-tools';
@@ -28,6 +30,8 @@ const joinPlayLobby = (config: PlayJoinConfig, deps: PlayJoinDeps = {}): PlaySes
     table: createTableTools(ctx),
     relay: createRelayTools(ctx),
     seek: createSeekTools(ctx),
+    live: createLiveTools(ctx),
+    pictures: createPictureTools(ctx),
     leave: () => leavePlaySession(ctx),
     close: () => closePlaySession(ctx),
   };

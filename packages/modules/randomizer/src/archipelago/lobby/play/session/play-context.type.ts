@@ -22,6 +22,8 @@ type PlayWire = {
   pingTimers: ReturnType<typeof setTimeout>[];
   relayBytes: number;
   relayAt: number;
+  liveSentAt: number[];
+  pictureAt: number;
 };
 
 type PlayCtx = {

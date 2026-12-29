@@ -2,6 +2,7 @@
 import type {
   EventRow,
   MemberAdmission,
+  PictureMime,
   PlaceFound,
   PlayLobbyState,
   PlayWelcome,
@@ -33,6 +34,8 @@ type PlayEvent =
   | { type: 'table'; table: PlayTable }
   | { type: 'table-event'; event: EventRow }
   | { type: 'relay'; from: string; to: string | null; data: Uint8Array }
+  | { type: 'live'; from: string; place: string | null; data: Uint8Array }
+  | { type: 'picture'; from: string; at: number; mime: PictureMime; data: Uint8Array; width?: number; height?: number }
   | { type: 'admission'; state: MemberAdmission; reason: string | null }
   | { type: 'problem'; problem: LobbyProblem }
   | { type: 'reconnecting'; attempt: number; delayMs: number }

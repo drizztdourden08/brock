@@ -23,6 +23,8 @@ export type {
   PlayState,
   PlayStatus,
 } from './session/play-state.type';
+export type { PlayLiveTools } from './live/play-live-tools.type';
+export type { PlayPicture, PlayPictureTools } from './picture/play-picture-tools.type';
 export type { PlayRelayTools } from './relay/play-relay-tools.type';
 export type {
   PlayAnswer,

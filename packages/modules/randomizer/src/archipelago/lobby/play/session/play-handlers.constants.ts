@@ -3,6 +3,8 @@ import { onFileChunk } from '../../files/on-file-chunk';
 import { onFileDone } from '../../files/on-file-done';
 import { onBuildChallenge } from '../build/on-build-challenge';
 import { onTimePong } from '../clock/on-time-pong';
+import { onLiveFrame } from '../live/on-live-frame';
+import { onPictureShow } from '../picture/on-picture-show';
 import { onRelayMessage } from '../relay/on-relay-message';
 import { onSetup } from '../setup/on-setup';
 import { onEventEntry } from '../table/on-event-entry';
@@ -32,6 +34,8 @@ const PLAY_HANDLERS: PlayHandlers = {
   'event.table': onEventTable,
   'event.entry': onEventEntry,
   'relay.message': onRelayMessage,
+  'live.frame': onLiveFrame,
+  'picture.show': onPictureShow,
   'time.pong': onTimePong,
   'build.challenge': onBuildChallenge,
   'file.chunk': onFileChunk,

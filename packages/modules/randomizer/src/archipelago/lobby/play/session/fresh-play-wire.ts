@@ -11,6 +11,8 @@ const freshPlayWire = (): PlayWire => ({
   pingTimers: [],
   relayBytes: RELAY_BURST_BYTES,
   relayAt: Number.NEGATIVE_INFINITY,
+  liveSentAt: [],
+  pictureAt: Number.NEGATIVE_INFINITY,
 });
 
 export { freshPlayWire };

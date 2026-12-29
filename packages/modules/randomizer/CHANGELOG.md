@@ -1,5 +1,17 @@
 # @drizztdourden08/brock-randomizer
 
+## 0.132.0
+
+### Minor Changes
+
+- 6116277: `createMainSocket` works on Android. The new `BrockLobbySocket` Capacitor plugin opens the lobby socket natively, without the `Origin` header that an Archipelia server refuses.
+
+### Patch Changes
+
+- @drizztdourden08/brock-core@0.132.0
+- @drizztdourden08/brock-electron@0.132.0
+- @drizztdourden08/brock-react@0.132.0
+
 ## 0.131.1
 
 ### Patch Changes

@@ -58,7 +58,7 @@ The ports are all optional.
 
 | Port | Effect |
 |---|---|
-| `createSocket` | Socket factory. The browser socket is the default. |
+| `createSocket` | Socket factory. The browser socket is the default. A desktop app passes `createMainSocket`. |
 | `now` | Local clock. `Date.now` is the default. |
 | `maxReconnects` | Attempts after a lost connection. |
 | `identity` | Signs race reports and host tools. |
@@ -71,6 +71,17 @@ The app has a few duties of its own.
 - Save `state.token` to resume the same place, and drop it when `state.forgetToken` is set.
 - Start the game at `state.start.localAt`. It moves when a better clock sample arrives.
 - Set `androidKey` only on a device that can return a key attestation chain.
+
+### Sockets on desktop
+
+An Archipelia server refuses a socket that carries an `Origin` header, and the browser socket always sends one. `createMainSocket` from `./renderer` opens the socket in the main process, without that header. Pass it to both calls.
+
+```ts
+const opened = await openPlayLobby(config, { createSocket: createMainSocket });
+const session = joinPlayLobby(joinConfig, { createSocket: createMainSocket });
+```
+
+It needs the `./preload` subpath. Without a host, such as in a browser, it falls back to the browser socket.
 
 ### Build proof on desktop
 

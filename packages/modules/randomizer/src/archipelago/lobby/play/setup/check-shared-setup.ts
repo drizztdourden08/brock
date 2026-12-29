@@ -4,8 +4,9 @@ import { msg } from '@drizztdourden08/brock-core/i18n';
 import type { PlayCtx } from '../session/play-context.type';
 import type { PlaySetupCheck } from '../session/play-state.type';
 import { fetchSetupData } from './fetch-setup-data';
+import type { SetupFailureKey } from './fetch-setup-data.type';
 
-const failed = (key: string): PlaySetupCheck => ({ status: 'failed', problem: { message: msg(key) } });
+const failed = (key: SetupFailureKey): PlaySetupCheck => ({ status: 'failed', problem: { message: msg(key) } });
 
 const checkData = async (ctx: PlayCtx, setup: SharedSetup, data: Uint8Array | null): Promise<PlaySetupCheck> => {
   const { checkSetup } = ctx.deps;

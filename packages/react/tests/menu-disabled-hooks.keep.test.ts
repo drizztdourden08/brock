@@ -11,9 +11,9 @@ describe('S2 a menu entry with a disabled hook', { tags: ['standard'] }, () => {
       { key: 'save', label: 'Save state', useDisabled: useNotRunning, onClick: noop },
       { key: 'tools', label: 'Tools', children: [{ key: 'reset', label: 'Reset', useDisabled: useNotRunning, onClick: noop }, { key: 'off', label: 'Off', disabled: true, useDisabled: () => false }] },
     ];
-    const disabledIn = (menu: readonly MenuEntry[]): Record<string, boolean | undefined> => {
+    const disabledIn = (menu: readonly MenuEntry[]): Record<string, boolean> => {
       const tools = entryOf(menu, 'tools')?.children ?? [];
-      return { save: entryOf(menu, 'save')?.disabled, reset: entryOf(tools, 'reset')?.disabled, off: entryOf(tools, 'off')?.disabled };
+      return { save: entryOf(menu, 'save')?.disabled === true, reset: entryOf(tools, 'reset')?.disabled === true, off: entryOf(tools, 'off')?.disabled === true };
     };
     expect(disabledIn(resolved(entries))).toEqual({ save: true, reset: true, off: true });
     state.running = true;

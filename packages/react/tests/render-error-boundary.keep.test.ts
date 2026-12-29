@@ -6,7 +6,20 @@ import { describe, expect, it, vi } from 'vitest';
 import { ErrorBoundary } from '@drizztdourden08/tessera/composites';
 import type { ErrorBoundaryProps } from '@drizztdourden08/tessera/composites';
 import { RenderErrorBoundary } from '../src/errors/RenderErrorBoundary';
+import type { RenderErrorBoundaryProps } from '../src/errors/RenderErrorBoundary/RenderErrorBoundary.type';
 import { getAppLog } from '../src/log/get-app-log';
+
+const boundaryOf = (props: RenderErrorBoundaryProps): ReactElement<ErrorBoundaryProps> => {
+  const found: ReactElement<ErrorBoundaryProps>[] = [];
+  const Probe = () => {
+    found.push(RenderErrorBoundary(props));
+    return null;
+  };
+  renderToStaticMarkup(createElement(Probe));
+  const [element] = found;
+  if (!element) throw new Error('RenderErrorBoundary was not drawn');
+  return element;
+};
 
 const caughtBy = (element: ReactElement<ErrorBoundaryProps>, error: Error): ErrorBoundary => {
   const boundary = new ErrorBoundary(element.props);
@@ -18,7 +31,7 @@ const caughtBy = (element: ReactElement<ErrorBoundaryProps>, error: Error): Erro
 describe('S1 RenderErrorBoundary', { tags: ['standard'] }, () => {
   it('shows "This page hit an error" as a LoadError box with Retry and the error behind Details, then Reload page, Go home and Report a bug', () => {
     const onHome = vi.fn();
-    const element = RenderErrorBoundary({ scope: 'Screen rooms', onHome, children: 'Rooms' }) as ReactElement<ErrorBoundaryProps>;
+    const element = boundaryOf({ scope: 'Screen rooms', onHome, children: 'Rooms' });
     const html = renderToStaticMarkup(createElement(() => caughtBy(element, new Error('boom')).render()));
     expect(html).toContain('This page hit an error');
     expect(html).toContain('boom');
@@ -27,7 +40,7 @@ describe('S1 RenderErrorBoundary', { tags: ['standard'] }, () => {
   });
 
   it('draws the part again on Retry, and logs it', () => {
-    const element = RenderErrorBoundary({ scope: 'Screen rooms', children: 'Rooms' }) as ReactElement<ErrorBoundaryProps>;
+    const element = boundaryOf({ scope: 'Screen rooms', children: 'Rooms' });
     const boundary = caughtBy(element, new Error('boom'));
     boundary.setState = (next) => { boundary.state = { ...boundary.state, ...(next as object) }; };
     boundary.retry();
@@ -36,7 +49,7 @@ describe('S1 RenderErrorBoundary', { tags: ['standard'] }, () => {
   });
 
   it('logs the error with its scope and the component that threw to the log bus', () => {
-    const element = RenderErrorBoundary({ scope: 'Screen rooms', children: 'Rooms' }) as ReactElement<ErrorBoundaryProps>;
+    const element = boundaryOf({ scope: 'Screen rooms', children: 'Rooms' });
     caughtBy(element, new Error('cannot read rooms'));
     const last = getAppLog().getEntries().at(-1);
     expect(last).toMatchObject({ level: 'error' });

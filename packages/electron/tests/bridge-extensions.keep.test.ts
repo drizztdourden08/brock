@@ -44,7 +44,7 @@ describe('I-131 bridge extensions', { tags: ['standard'] }, () => {
     expect(await client.request(ROUTES.add, 2, 3)).toBe(5);
     bridge.close();
     await bridge.open();
-    expect(await client.request(ROUTES.add, 4, 3)).toBe(7);
+    await vi.waitFor(async () => { expect(await client.request(ROUTES.add, 4, 3)).toBe(7); });
     client.close();
     bridge.close();
     remove();

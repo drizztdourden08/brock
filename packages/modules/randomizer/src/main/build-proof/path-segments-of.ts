@@ -10,9 +10,10 @@ const isPlainSegment = (segment: string): boolean => (
   segment !== '' && !segment.endsWith('.') && !segment.endsWith(' ')
 );
 
-// A colon covers drive letters and alternate data streams. An empty first segment covers absolute and UNC paths.
+const namesDriveOrStream = (file: string): boolean => file.includes(':');
+
 const pathSegmentsOf = (file: string): string[] => {
-  if (file.length > MAX_FILE_NAME_LENGTH || file.includes(':') || hasControlCharacter(file)) {
+  if (file.length > MAX_FILE_NAME_LENGTH || namesDriveOrStream(file) || hasControlCharacter(file)) {
     throw new BuildProofRefusal('a file name is not allowed');
   }
   const segments = file.split(/[\\/]/);

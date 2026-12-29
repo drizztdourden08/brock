@@ -6,10 +6,11 @@ import { answerBuildProof } from './answer-build-proof';
 import type { BuildInstall, BuildProofOptions } from './build-proof.type';
 import { originalBuildFiles } from './original-build-files';
 
-// The parent of the resources folder is the install folder on Windows and Linux, and Contents on macOS.
+const folderHoldingResources = (): string => dirname(process.resourcesPath);
+
 const installOfApp = (): BuildInstall => ({
   packaged: app.isPackaged,
-  root: app.isPackaged ? dirname(process.resourcesPath) : app.getAppPath(),
+  root: app.isPackaged ? folderHoldingResources() : app.getAppPath(),
   userData: app.getPath('userData'),
   executable: app.getPath('exe'),
 });

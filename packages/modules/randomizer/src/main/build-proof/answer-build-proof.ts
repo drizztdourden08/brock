@@ -14,8 +14,7 @@ const readRangeWith = (deps: BuildProofDeps) => async ({ file, offset, length }:
   return bytes;
 };
 
-// A file system error names an absolute path, so only a refusal gives its own reason.
-const reasonOf = (error: unknown): string => (
+const reasonWithoutPaths = (error: unknown): string => (
   error instanceof BuildProofRefusal ? error.message : 'a program file cannot be read'
 );
 
@@ -25,7 +24,7 @@ const answerBuildProof = async (request: BuildProofRequest, deps: BuildProofDeps
     checkRequest(request, deps.maxTotalBytes);
     return { ok: true, hash: await rangesProofOf(request, readRangeWith(deps)) };
   } catch (error) {
-    return { ok: false, reason: reasonOf(error) };
+    return { ok: false, reason: reasonWithoutPaths(error) };
   }
 };
 

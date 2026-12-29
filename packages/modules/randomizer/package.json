@@ -30,6 +30,8 @@
     "./package.json": "./package.json"
   },
   "files": [
+    "android/build.gradle",
+    "android/src",
     "src",
     "NOTICE.md",
     "LICENSE-world",
@@ -64,6 +66,14 @@
     "main": "./src/main/index.ts",
     "preload": "./src/preload/index.ts",
     "renderer": "./src/renderer/index.ts",
-    "locales": "./src/locales"
+    "locales": "./src/locales",
+    "packExclude": [
+      "android/**"
+    ]
+  },
+  "capacitor": {
+    "android": {
+      "src": "android"
+    }
   }
 }

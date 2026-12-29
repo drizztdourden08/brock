@@ -4,7 +4,7 @@ import type { ArchipelagoSocket, CreateSocket } from '../../../archipelago';
 import type { LobbySocketHandlers } from './lobby-socket-handlers.type';
 import { registerLobbySocket } from './lobby-socket-hub';
 import { CONNECTION_FAILED_CODE } from './create-main-socket.constants';
-import { randomizerApi } from './randomizer-api';
+import { lobbySocketApi } from './lobby-socket-api';
 
 let counter = 0;
 
@@ -13,9 +13,8 @@ const quietly = (pending: Promise<void>): void => {
 };
 
 const createMainSocket: CreateSocket = (url) => {
-  const host = randomizerApi();
-  if (host === null) return createBrowserSocket(url);
-  const api = host.lobbySocket;
+  const api = lobbySocketApi();
+  if (api === null) return createBrowserSocket(url);
   counter += 1;
   const id = `lobby-${String(counter)}-${crypto.randomUUID()}`;
   const handlers: LobbySocketHandlers = {};

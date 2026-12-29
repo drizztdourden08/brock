@@ -83,6 +83,13 @@ const session = joinPlayLobby(joinConfig, { createSocket: createMainSocket });
 
 It needs the `./preload` subpath. Without a host, such as in a browser, it falls back to the browser socket.
 
+### Sockets on Android
+
+A WebView sends an `Origin` header too. On Android `createMainSocket` opens the socket with the `BrockLobbySocket` Capacitor plugin that ships in this package (`android/`), so the same call works and the app needs no code. `cap sync`, which `<app> mobile build` runs, puts the plugin in the app's Gradle project.
+
+- A `wss://` address works as is. Android refuses a `ws://` address, such as a server on the local network, until the app allows cleartext traffic in its manifest or its network security config.
+- Reloading the page or closing the app closes its sockets.
+
 ### Build proof on desktop
 
 A lobby can ask a build to prove itself with byte ranges of its program files. `hostBuildAnswer` from `./renderer` answers that challenge in the main process, so the app has no hashing code of its own.

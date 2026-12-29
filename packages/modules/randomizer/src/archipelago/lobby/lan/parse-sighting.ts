@@ -26,7 +26,8 @@ const parseSighting = (sighting: LanSighting): ParsedSighting => {
   const parsed = parseBeacon(bytes);
   if (!parsed.ok) return { ok: false };
   const { name, id, protocol, ap, open, port } = parsed.record;
-  const server = { id, name, address: sighting.address, port, protocol, archipelagoVersion: ap, open, compatible: parsed.compatible };
+  const compatible = parsed.compatible && ap !== undefined;
+  const server = { id, name, address: sighting.address, port, protocol, archipelagoVersion: ap, open, compatible };
   return { ok: true, server, source: 'beacon' };
 };
 

@@ -12,7 +12,7 @@ type LanServer = {
   address: string;
   port: number;
   protocol: number;
-  archipelagoVersion: string;
+  archipelagoVersion?: string;
   open: boolean;
   compatible: boolean;
   via: LanSource[];

@@ -50,7 +50,7 @@ The `./preload` subpath adds `window.api.randomizer`: a lobby socket (`open`, `s
 
 ### Races (lobby protocol version 2)
 
-The version 2 client sits beside the version 1 client and needs `@drizztdourden08/archipelia-lobby-protocol` 1.6.1. It runs `self` rooms. The Archipelago fields of a version 2 hello are not supported.
+The version 2 client sits beside the version 1 client and needs `@drizztdourden08/archipelia-lobby-protocol` 1.6.1. It runs `self` rooms and the `game` rooms of a `together` lobby. The Archipelago fields of a version 2 hello are not supported.
 
 `openPlayLobby` sends `lobby.open` and answers with the lobby `code`, `joinToken` and `hostToken`, or with a typed failure. `joinPlayLobby` takes the server, the code or join token, the client, the display name, the game, the build code and, for the host, the `hostToken` and any `setupData` bytes. It returns a `PlaySession` with `state`, `subscribe`, `ended`, `setReady`, `report`, `host`, `table`, `relay`, `seek`, `live`, `pictures`, `leave` and `close`. A method that cannot act returns `false` and sends nothing.
 

@@ -16,7 +16,7 @@ const windowsArgs = (paths, libusbVersion) => {
  */
 const sdl3ConfigureArgs = (sourceDir, { paths, pins }) => {
   const args = ['-S', sourceDir, '-B', paths.sdlBuildDir, '-DCMAKE_BUILD_TYPE=Release', '-DSDL_SHARED=ON', '-DSDL_STATIC=OFF', '-DSDL_HIDAPI_LIBUSB=ON', `-DCMAKE_INSTALL_PREFIX=${paths.installDir}`];
-  if (process.platform === 'linux') args.push('-DSDL_UNIX_CONSOLE_BUILD=ON', '-DSDL_LIBUDEV=ON', '-UHAVE_LIBUDEV_HEADER');
+  if (process.platform === 'linux') args.push('-DSDL_UNIX_CONSOLE_BUILD=ON', '-DSDL_X11=OFF', '-DSDL_WAYLAND=OFF', '-DSDL_LIBUDEV=ON', '-UHAVE_LIBUDEV_HEADER');
   if (process.platform === 'win32') args.push(...windowsArgs(paths, pins.libusbVersion));
   return args;
 };

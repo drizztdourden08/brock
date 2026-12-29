@@ -14,7 +14,7 @@
   },
   "packageManager": "pnpm@10.17.0",
   "scripts": {
-    "typecheck": "tsc --noEmit",
+    "typecheck": "node packages/build/src/i18n/write-repo-messages.mjs && tsc --noEmit",
     "lint": "pnpm typecheck && brock lint && stylelint \"packages/**/*.css\" \"templates/**/*.css\" && brock prose && brock knip && jscpd .",
     "lint:all": "pnpm typecheck && brock lint --all && stylelint \"packages/**/*.css\" \"templates/**/*.css\" && brock prose && brock knip && jscpd .",
     "lint:md": "markdownlint-cli2",

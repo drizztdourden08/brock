@@ -1,7 +1,7 @@
 /* @layer core @kind types */
 import type { LobbyState, MemberAdmission, RoomState, Welcome } from '@drizztdourden08/archipelia-lobby-protocol';
-import type { LobbyFailure, LobbyProblem } from '../failure';
 import type { LobbyInfo } from '../info';
+import type { ConnectionEvent } from './connection-event.type';
 import type { LobbyProgress, LobbyStart, UploadProgress } from './lobby-state.type';
 
 type LobbyEvent =
@@ -18,9 +18,6 @@ type LobbyEvent =
   | { type: 'generation-failed'; stage: string; message: string }
   | { type: 'started'; started: LobbyStart }
   | { type: 'room'; state: RoomState; address: string | null }
-  | { type: 'problem'; problem: LobbyProblem }
-  | { type: 'reconnecting'; attempt: number; delayMs: number }
-  | { type: 'failed'; failure: LobbyFailure }
-  | { type: 'closed'; reason: 'left' | 'caller' };
+  | ConnectionEvent;
 
 export type { LobbyEvent };

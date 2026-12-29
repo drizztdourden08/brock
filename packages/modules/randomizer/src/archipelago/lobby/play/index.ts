@@ -23,3 +23,16 @@ export type {
   PlayState,
   PlayStatus,
 } from './session/play-state.type';
+export type { PlayLiveTools } from './live/play-live-tools.type';
+export type { PlayPicture, PlayPictureTools } from './picture/play-picture-tools.type';
+export type { PlayRelayTools } from './relay/play-relay-tools.type';
+export type {
+  PlayAnswer,
+  PlayFound,
+  PlayPlaceSecret,
+  PlayRoundOptions,
+  PlaySeal,
+  PlaySeekTools,
+} from './seek/play-seek-tools.type';
+export type { PlayTableTools } from './table/play-table-tools.type';
+export type { PlayTable } from './table/play-table.type';

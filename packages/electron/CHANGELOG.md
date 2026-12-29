@@ -1,5 +1,12 @@
 # @drizztdourden08/brock-electron
 
+## 0.129.0
+
+### Patch Changes
+
+- Updated dependencies [61c9a4f]
+  - @drizztdourden08/brock-core@0.129.0
+
 ## 0.128.0
 
 ### Minor Changes

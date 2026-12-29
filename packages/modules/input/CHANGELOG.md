@@ -1,5 +1,25 @@
 # @drizztdourden08/brock-input
 
+## 0.129.0
+
+### Minor Changes
+
+- dbef208: `PadOverlay` takes `directionNames`, the words for up, right, down and left in its callouts. `usePadOverlay` gives them in `overlay.directionNames`, from the new `input:overlay.direction.*` messages, and the Controllers page shows them in the language of the app.
+- b670a8e: `PadOverlay` can draw a controller without the names around it: pass `names={false}` and it fills its box. An app can now feed that drawing from a connected controller with `usePadOverlay`, or from a reading of its own with `padToOverlayState`.
+
+### Patch Changes
+
+- 3864da4: On Linux, the controller addon (1.3.1) no longer takes every USB controller away from the system. The controller library is now built with udev, and a source build stops when `libudev-dev` is missing.
+- 3b33b4f: The drawing of a PlayStation controller now shows its mute button, with its name, and lights it when pressed.
+- 055ce78: In the controller diagnostics, Back and Cancel now work while the controller is being read, and a reading that ends late no longer moves the wizard on.
+- Updated dependencies [50d388c]
+- Updated dependencies [055ce78]
+- Updated dependencies [61c9a4f]
+  - @drizztdourden08/brock-react@0.129.0
+  - @drizztdourden08/brock-core@0.129.0
+  - @drizztdourden08/brock-electron@0.129.0
+  - @drizztdourden08/build-cache@0.129.0
+
 ## 0.128.0
 
 ### Patch Changes

@@ -1,5 +1,20 @@
 # @drizztdourden08/brock-display
 
+## 0.129.0
+
+### Minor Changes
+
+- a13c378: `AspectRatioControl` fits a narrow screen: a choice with too little room becomes a drop-down, and the custom ratio fields wrap. Its options are now Tessera's `SettingsOption`, so a label is a string.
+
+### Patch Changes
+
+- Updated dependencies [50d388c]
+- Updated dependencies [055ce78]
+- Updated dependencies [61c9a4f]
+  - @drizztdourden08/brock-react@0.129.0
+  - @drizztdourden08/brock-core@0.129.0
+  - @drizztdourden08/brock-electron@0.129.0
+
 ## 0.128.0
 
 ### Patch Changes

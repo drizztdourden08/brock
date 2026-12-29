@@ -1,5 +1,22 @@
 # @drizztdourden08/brock-msu
 
+## 0.129.0
+
+### Minor Changes
+
+- 61c9a4f: A long music track starts sooner on a phone. The `FileStore` has an optional `urlOf(path)`, which Capacitor answers, and a large file there is read from that address instead of as base64 over the bridge. The msu engine and session take `locateTrack`, and `locateTrackFile` makes one from a file store, so a long track plays from its address without being read first.
+
+### Patch Changes
+
+- a13c378: The README says that streaming a long track needs `blob:` in the `media-src` of the app's Content Security Policy.
+- Updated dependencies [50d388c]
+- Updated dependencies [055ce78]
+- Updated dependencies [61c9a4f]
+  - @drizztdourden08/brock-react@0.129.0
+  - @drizztdourden08/brock-core@0.129.0
+  - @drizztdourden08/brock-tools@0.129.0
+  - @drizztdourden08/brock-electron@0.129.0
+
 ## 0.128.0
 
 ### Patch Changes

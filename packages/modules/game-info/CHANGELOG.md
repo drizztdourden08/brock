@@ -1,5 +1,15 @@
 # @drizztdourden08/brock-game-info
 
+## 0.129.0
+
+### Patch Changes
+
+- Updated dependencies [50d388c]
+- Updated dependencies [055ce78]
+- Updated dependencies [61c9a4f]
+  - @drizztdourden08/brock-react@0.129.0
+  - @drizztdourden08/brock-core@0.129.0
+
 ## 0.128.0
 
 ### Patch Changes

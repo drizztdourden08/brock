@@ -1,5 +1,24 @@
 # @drizztdourden08/brock-randomizer
 
+## 0.129.0
+
+### Minor Changes
+
+- 94c8e45: An inventory slot can name each level of its item: give `tierLabels` in the order of `tiers`. The caption, the tooltip and the image text then show that name without the number.
+
+### Patch Changes
+
+- 50d388c: The Checks and Inventory widgets now show their Pop out button when the game registers after the app starts. A module whose widget options change after start calls the new `refreshWidgets()`.
+- 56df093: Hint notices pass their `{status}` value, and the unsupported version error no longer passes an `items` value its text does not use. Both broke the typecheck of an app that types its message keys.
+- 2c0860b: Streamer mode now hides other players' names in the player lists, the recent activity and the log.
+- 05e56cc: In the tracker inventory, items you do not have yet are now dimmed, every picture is the same size, and the slots line up in a grid that uses the full width.
+- Updated dependencies [50d388c]
+- Updated dependencies [055ce78]
+- Updated dependencies [61c9a4f]
+  - @drizztdourden08/brock-react@0.129.0
+  - @drizztdourden08/brock-core@0.129.0
+  - @drizztdourden08/brock-electron@0.129.0
+
 ## 0.128.0
 
 ### Patch Changes

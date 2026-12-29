@@ -1,5 +1,19 @@
 # @drizztdourden08/brock-build
 
+## 0.129.0
+
+### Minor Changes
+
+- 0c6c646: An app can build more renderer pages: list the HTML files in `build.pages` of `brock.config.ts`, such as `['src/stream/index.html']`. `electron.vite.config.ts` stays the managed one, so `brock sync` and `brock package` keep the pages.
+
+### Patch Changes
+
+- Updated dependencies [61c9a4f]
+  - @drizztdourden08/brock-core@0.129.0
+  - @drizztdourden08/brock-lint-config@0.129.0
+  - @drizztdourden08/brock-thread@0.129.0
+  - @drizztdourden08/build-cache@0.129.0
+
 ## 0.128.0
 
 ### Patch Changes

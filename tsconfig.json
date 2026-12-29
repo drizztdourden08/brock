@@ -13,6 +13,7 @@
   },
   "include": [
     "packages/*/src/**/*",
+    "packages/react/.brock/messages.type.ts",
     "packages/*/tests/**/*",
     "packages/*/stories/**/*",
     "packages/modules/*/src/**/*",

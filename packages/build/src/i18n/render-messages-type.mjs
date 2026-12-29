@@ -63,4 +63,4 @@ const renderMessagesTypeFiles = (rootDir) => {
   return [{ path: MESSAGES_TYPE_OUTPUT, content: renderMessagesType(uniqueRows(messageRows(files))) }];
 };
 
-export { renderMessagesType, renderMessagesTypeFiles };
+export { messageRows, renderMessagesType, renderMessagesTypeFiles };

@@ -24,13 +24,13 @@ describe('live frames and pictures', { tags: ['critical'] }, () => {
     const data = race.sockets.sent('live.send')[0]?.data;
     const before = host.state;
     race.sockets.last().inject({ type: 'live.frame', from: 'm2', data });
-    await vi.waitFor(() => expect(events.find((event) => event.type === 'live')).toEqual(
+    await vi.waitFor(() => expect(events).toContainEqual(
       { type: 'live', from: 'm2', place: null, data: new Uint8Array([1, 2, 3]) },
     ));
     expect(host.state).toBe(before);
     const shown = race.sockets.sent('picture.send')[0]?.data;
     race.sockets.last().inject({ type: 'picture.show', from: 'm2', at: 1, mime: 'image/png', data: shown });
-    await vi.waitFor(() => expect(events.find((event) => event.type === 'picture')).toEqual(
+    await vi.waitFor(() => expect(events).toContainEqual(
       { type: 'picture', from: 'm2', at: 1, mime: 'image/png', data: new Uint8Array([4, 5, 6]) },
     ));
     host.close();

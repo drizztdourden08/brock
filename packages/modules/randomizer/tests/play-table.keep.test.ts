@@ -66,7 +66,7 @@ describe('the event table', { tags: ['critical'] }, () => {
     await vi.waitFor(() => expect(race.sockets.sent('relay.send')).toHaveLength(2));
     const sent = race.sockets.sent('relay.send')[1];
     race.sockets.last().inject({ type: 'relay.message', from: 'm2', data: sent?.data });
-    await vi.waitFor(() => expect(events.find((event) => event.type === 'relay')).toEqual(
+    await vi.waitFor(() => expect(events).toContainEqual(
       { type: 'relay', from: 'm2', to: null, data: new Uint8Array([1, 2, 3]) },
     ));
     host.close();

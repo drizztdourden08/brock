@@ -22,7 +22,8 @@ jobs:
           - os: windows-latest
             platformArch: win32-x64
             libusb: libusb-1.0.dll
-          - os: ubuntu-latest
+          # The oldest Ubuntu runner: the glibc of this image is the oldest one the addon loads on.
+          - os: ubuntu-22.04
             platformArch: linux-x64
             libusb: libusb-1.0.so.0
           - os: macos-latest
@@ -61,6 +62,17 @@ jobs:
           test -f "$DIR/sdl3_input.node" || { echo "::error::sdl3_input.node missing from $DIR"; ls -la "$DIR"; exit 1; }
           test -f "$DIR/${{ matrix.libusb }}" || { echo "::error::${{ matrix.libusb }} missing from $DIR, so SDL was built without libusb"; ls -la "$DIR"; exit 1; }
 
+      - name: Check the glibc the Linux files need
+        if: runner.os == 'Linux'
+        env:
+          MAX_GLIBC: GLIBC_2.35
+        run: |
+          DIR="packages/modules/input/native/prebuilds/${{ matrix.platformArch }}"
+          NEEDED=$(grep -ahoE 'GLIBC_[0-9]+\.[0-9]+' "$DIR"/* | sort -Vu | tail -1)
+          echo "The Linux files need $NEEDED, the limit is $MAX_GLIBC."
+          test -n "$NEEDED" || { echo "::error::no glibc version found in $DIR"; exit 1; }
+          test "$(printf '%s\n' "$NEEDED" "$MAX_GLIBC" | sort -V | tail -1)" = "$MAX_GLIBC" || { echo "::error::the Linux files need $NEEDED, newer than $MAX_GLIBC"; exit 1; }
+
       - name: Package the prebuild
         shell: bash
         run: |
@@ -77,8 +89,29 @@ jobs:
           name: sdl3-addon-${{ matrix.platformArch }}
           path: out/*
 
-  release:
+  load-linux:
     needs: build
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-22.04, ubuntu-24.04]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: actions/download-artifact@v4
+        with:
+          name: sdl3-addon-linux-x64
+          path: out
+      - name: Load the addon
+        run: |
+          mkdir addon
+          tar xzf out/*.tar.gz -C addon
+          node -e "console.log(Object.keys(require('./addon/sdl3_input.node')).join(' '))"
+
+  release:
+    needs: [build, load-linux]
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4

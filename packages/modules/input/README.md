@@ -21,7 +21,7 @@ node node_modules/@drizztdourden08/brock-input/bin/ensure-addon.mjs --strict
 
 In a script, `ensureAddon` and `addonReady(result)` come from `@drizztdourden08/brock-input/ensure-addon`.
 
-A prebuild is `sdl3-input-<version>-<key>-<platform>-<arch>.tar.gz` on the `sdl3-addon-v<version>` release of the brock repo, with a `.sha256` beside it. `<key>` hashes the addon, SDL3 and libusb versions, so a moved pin finds no asset and falls back to a source build. `.github/workflows/sdl3-addon.yml` builds the prebuilds for win32-x64, linux-x64 and darwin-arm64 and uploads them. It runs by hand and on a change under `native/` on `main`. Raise `version` in `native/package.json` when the C++ or the way SDL is built changes.
+A prebuild is `sdl3-input-<version>-<key>-<platform>-<arch>.tar.gz` on the `sdl3-addon-v<version>` release of the brock repo, with a `.sha256` beside it. `<key>` hashes the addon, SDL3 and libusb versions, so a moved pin finds no asset and falls back to a source build. `.github/workflows/sdl3-addon.yml` builds the prebuilds for win32-x64, linux-x64 and darwin-arm64 and uploads them. It runs by hand and on a change under `native/` on `main`. The Linux files are built on Ubuntu 22.04 and need glibc 2.35 or newer. The workflow stops when a file asks for more, and it loads the addon on Ubuntu 22.04 and 24.04 before the upload. Raise `version` in `native/package.json` when the C++ or the way SDL is built changes.
 
 To build from source in the brock checkout:
 

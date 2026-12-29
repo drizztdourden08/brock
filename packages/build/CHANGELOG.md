@@ -1,5 +1,14 @@
 # @drizztdourden08/brock-build
 
+## 0.130.0
+
+### Patch Changes
+
+- @drizztdourden08/brock-core@0.130.0
+- @drizztdourden08/brock-lint-config@0.130.0
+- @drizztdourden08/brock-thread@0.130.0
+- @drizztdourden08/build-cache@0.130.0
+
 ## 0.129.0
 
 ### Minor Changes

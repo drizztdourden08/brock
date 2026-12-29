@@ -1,5 +1,11 @@
 # @drizztdourden08/brock-thread
 
+## 0.134.0
+
+### Patch Changes
+
+- @drizztdourden08/build-cache@0.134.0
+
 ## 0.133.0
 
 ### Patch Changes

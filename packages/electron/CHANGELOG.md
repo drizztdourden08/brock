@@ -1,5 +1,11 @@
 # @drizztdourden08/brock-electron
 
+## 0.134.0
+
+### Patch Changes
+
+- @drizztdourden08/brock-core@0.134.0
+
 ## 0.133.0
 
 ### Patch Changes

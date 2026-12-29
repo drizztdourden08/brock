@@ -1,5 +1,11 @@
 # @drizztdourden08/create-brock
 
+## 0.134.0
+
+### Patch Changes
+
+- @drizztdourden08/brock-build@0.134.0
+
 ## 0.133.0
 
 ### Patch Changes

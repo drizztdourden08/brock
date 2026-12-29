@@ -1,5 +1,17 @@
 # @drizztdourden08/brock-randomizer
 
+## 0.134.0
+
+### Minor Changes
+
+- 731cec7: The version 2 lobby client can join a race whose Archipelago rooms are hosted by Archipelia. `joinPlayLobby` takes `archipelago: { version }` and sends it in the hello. The session hands on the room address, slot and password as `state.started`, later room changes as `state.room`, the progress of the generation as `state.progress` and a failed one as `state.generationFailure`.
+
+### Patch Changes
+
+- @drizztdourden08/brock-core@0.134.0
+- @drizztdourden08/brock-electron@0.134.0
+- @drizztdourden08/brock-react@0.134.0
+
 ## 0.133.0
 
 ### Minor Changes

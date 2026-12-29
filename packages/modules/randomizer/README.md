@@ -93,7 +93,7 @@ Two more setup options apply to a sealed round.
 
 The session has five groups of tools.
 
-- `table.append(kind, body)` adds an event. `table.setKeeper({ keeper, kinds })` is for the host.
+- `table.append(kind, body)` adds an event. `table.setKeeper({ keeper, kinds })` is for the host. The host keeps every kind of event at first, so it calls `table.setKeeper` before other players can add events. A player who adds an event of a kept kind gets the problem `not-keeper`.
 - `relay.send(data, to)` sends bytes to one player, or to every other player without `to`.
 - `seek.begin` and `seek.end` are for the host. A hider uses `seek.seal({ place, x, y, done })` in a sealed round, or `seek.commit` and `seek.reveal` in a commitment round, and answers a claim with `seek.answer({ seeker, found })`. A seeker claims with `seek.found({ hider, place, x, y })`. The app keeps the salt. The client stores no secret.
 - `live.send(data, place)` sends a frame. With a `place`, it reaches only the players in that place.

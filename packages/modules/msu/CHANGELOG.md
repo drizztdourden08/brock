@@ -1,5 +1,14 @@
 # @drizztdourden08/brock-msu
 
+## 0.131.0
+
+### Patch Changes
+
+- @drizztdourden08/brock-core@0.131.0
+- @drizztdourden08/brock-electron@0.131.0
+- @drizztdourden08/brock-tools@0.131.0
+- @drizztdourden08/brock-react@0.131.0
+
 ## 0.130.1
 
 ### Patch Changes

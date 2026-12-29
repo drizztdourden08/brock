@@ -1,5 +1,18 @@
 # @drizztdourden08/brock-react
 
+## 0.129.0
+
+### Minor Changes
+
+- 50d388c: The Checks and Inventory widgets now show their Pop out button when the game registers after the app starts. A module whose widget options change after start calls the new `refreshWidgets()`.
+- 055ce78: Brock needs Tessera 0.152.3. A long value in a stat tile, such as a seed, wraps inside its own tile. On a phone, a closed side panel no longer leaves a shadow at the edge of the screen, and scrolling lists are no longer cut on the right.
+- 61c9a4f: A long music track starts sooner on a phone. The `FileStore` has an optional `urlOf(path)`, which Capacitor answers, and a large file there is read from that address instead of as base64 over the bridge. The msu engine and session take `locateTrack`, and `locateTrackFile` makes one from a file store, so a long track plays from its address without being read first.
+
+### Patch Changes
+
+- Updated dependencies [61c9a4f]
+  - @drizztdourden08/brock-core@0.129.0
+
 ## 0.128.0
 
 ### Patch Changes

@@ -47,13 +47,19 @@ const useDiagnosticsWizardState = (props: UseDiagnosticsWizardStateProps) => {
     selectedChooser, liveDeviceEntry, capturedLayout: layoutCapture.layout,
   });
 
-  const { steps, stepIndex, stepLabels, goNext, goBack } = useWizardNavigation({ hasByteCapability, hasChooser, step, setStep });
+  const { steps, stepIndex, stepLabels, goNext, goBack: goToPrevious } = useWizardNavigation({ hasByteCapability, hasChooser, step, setStep });
 
   const confirmChoice = useCallback(async () => {
     if (!deviceKey) return;
     const captured = await layoutCapture.capture(deviceKey);
     if (captured) goNext();
   }, [deviceKey, layoutCapture, goNext]);
+
+  const { abandon } = layoutCapture;
+  const goBack = useCallback(() => {
+    abandon();
+    goToPrevious();
+  }, [abandon, goToPrevious]);
 
   const restart = useCallback(() => {
     setStep('intro');
@@ -72,7 +78,7 @@ const useDiagnosticsWizardState = (props: UseDiagnosticsWizardStateProps) => {
     releaseStatus, restoreStatus: restoreTransition.status, activeSdlId,
     byteCapture: results.byteCapture, handleByteCaptureComplete: results.handleByteCaptureComplete,
     positionalRecords: results.positionalRecords, handleRecordsChange: results.handleRecordsChange,
-    goNext, goBack, restart, finishAndClose: results.finishAndClose,
+    goNext, goBack, abandon, restart, finishAndClose: results.finishAndClose,
     confirmChoice, layoutStage: layoutCapture.stage, capturedLayout: layoutCapture.layout, capturedProfile,
   };
 };

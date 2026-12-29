@@ -11,7 +11,7 @@ import { useText } from '@drizztdourden08/brock-react';
 
 const useDiagnosticsWizardApi = (input: DiagnosticsApiInput): WizardApi<DiagnosticsValues> => {
   const { wizard, capturedCount, summaryActions, finishLook, onByteCaptureNext, onFinish } = input;
-  const { step, steps, deviceKey, setDeviceKey, goBack } = wizard;
+  const { step, steps, deviceKey, setDeviceKey, goBack, abandon } = wizard;
 
   const text = useText();
   const defs = useMemo(
@@ -42,9 +42,9 @@ const useDiagnosticsWizardApi = (input: DiagnosticsApiInput): WizardApi<Diagnost
       invalid, hint: invalid, canGoTo: () => false,
       values, visited, errors: NO_ERRORS, dirty: false, busy,
       setValue, update, setError: () => undefined,
-      goNext, goBack, goTo: () => undefined, finish, reset: () => undefined,
+      goNext, goBack, goTo: () => undefined, finish, abandon, reset: () => undefined,
     };
-  }, [defs, current, index, invalid, busy, values, visited, setValue, update, goNext, goBack, finish]);
+  }, [defs, current, index, invalid, busy, values, visited, setValue, update, goNext, goBack, finish, abandon]);
 };
 
 export { useDiagnosticsWizardApi };

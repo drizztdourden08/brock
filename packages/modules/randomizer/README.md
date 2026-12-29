@@ -86,11 +86,16 @@ The app lists what it uses in `capabilities`. None of these is declared by defau
 
 A seek lobby opens with play `seek`, room `self` and the setup option `placeMode`, which is `seal` or `commit`.
 
+Two more setup options apply to a sealed round.
+
+- `hiderMoves` lets a hider seal a new place while the seekers search. It is off by default.
+- `findRange` is the largest difference in `x` and in `y` that still counts as a find. The place must match too. Without it, the places must be equal.
+
 The session has five groups of tools.
 
 - `table.append(kind, body)` adds an event. `table.setKeeper({ keeper, kinds })` is for the host.
 - `relay.send(data, to)` sends bytes to one player, or to every other player without `to`.
-- `seek.begin` and `seek.end` are for the host. A hider uses `seek.seal({ place })` in a sealed round, or `seek.commit` and `seek.reveal` in a commitment round, and answers a claim with `seek.answer({ seeker, found })`. A seeker claims with `seek.found({ hider, place })`. The app keeps the salt. The client stores no secret.
+- `seek.begin` and `seek.end` are for the host. A hider uses `seek.seal({ place, x, y, done })` in a sealed round, or `seek.commit` and `seek.reveal` in a commitment round, and answers a claim with `seek.answer({ seeker, found })`. A seeker claims with `seek.found({ hider, place, x, y })`. The app keeps the salt. The client stores no secret.
 - `live.send(data, place)` sends a frame. With a `place`, it reaches only the players in that place.
 - `pictures.send({ mime, data, width, height })` sends a PNG, JPEG or WebP picture.
 
@@ -103,6 +108,8 @@ The state holds what the server sent.
 A relayed message arrives as a `relay` event, a frame as a `live` event and a picture as a `picture` event. None of them is kept in the state.
 
 A relayed message is at most 48 KB. A player sends at most 32 KB a second, with a burst of one full message. `relay.send` returns `false` over that budget, since the server drops such a message without an answer. A frame is at most 512 bytes, 30 a second. A picture is at most 20 KB, ten a second. Their tools return `false` over these limits too. A place is at most 256 characters, a salt 16 to 128 characters, an event kind 64 characters and an event body 16 KB of JSON.
+
+Hiding ends early once the last seal of every hider had `done` set. A seeker claims at most once every 2 seconds. The server answers a faster claim with the problem `too-soon`, and the app can claim again after that time. During a round, a player changes the `place` of its live frames at most once every 2 seconds. The server drops the frames that name a new place sooner.
 
 `table.append` returns `false` while disconnected. The app sends the event again if it is not in the table after the resume.
 

@@ -37,6 +37,7 @@ describe('the event table', { tags: ['critical'] }, () => {
   it('signs a round message and leaves an append and a relay unsigned', async () => {
     const identity = await createLobbyIdentity({ read: () => Promise.resolve(null), write: () => Promise.resolve() });
     const { race, host } = await joined({ identity });
+    expect(host.table.append('found', { at: 'é'.repeat(8192) })).toBe(false);
     expect(host.table.append('found', { at: 'cave' })).toBe(true);
     expect(host.relay.send(new Uint8Array([1, 2, 3]))).toBe(true);
     expect(host.seek.end()).toBe(true);

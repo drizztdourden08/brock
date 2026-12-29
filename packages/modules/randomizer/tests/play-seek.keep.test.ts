@@ -41,6 +41,20 @@ describe('hide and seek', { tags: ['critical'] }, () => {
     host.close();
   });
 
+  it('sends the coordinates and the done flag, and refuses a broken number', async () => {
+    const { race, host } = await joined();
+    race.sockets.last().inject(round(1));
+    await until(host, (state) => state.round !== null);
+    expect(host.seek.seal({ place: 'cave', x: Number.NaN, y: 1 })).toBe(false);
+    expect(host.seek.seal({ place: 'cave', x: 4, y: -2.5, done: true })).toBe(true);
+    expect(host.seek.found({ hider: 'm1', place: 'cave', x: 0, y: 0 })).toBe(true);
+    await vi.waitFor(() => expect(race.sockets.sent('seek.found')).toHaveLength(1));
+    expect(race.sockets.sent('place.seal')).toHaveLength(1);
+    expect(race.sockets.sent('place.seal')[0]).toMatchObject({ place: 'cave', x: 4, y: -2.5, done: true });
+    expect(race.sockets.sent('seek.found')[0]).toMatchObject({ place: 'cave', x: 0, y: 0 });
+    host.close();
+  });
+
   it('forgets the found places on the next round', async () => {
     const { race, host } = await joined();
     race.sockets.last().inject(round(1));

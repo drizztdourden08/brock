@@ -1,11 +1,13 @@
 /* @layer core @kind types */
 type PlayRoundOptions = { hiders?: string[]; hideMs: number; seekMs?: number };
 
-type PlaySeal = { place: string };
+type PlayPoint = { x?: number; y?: number };
+
+type PlaySeal = PlayPoint & { place: string; done?: boolean };
 
 type PlayPlaceSecret = { place: string; salt: string };
 
-type PlayFound = { hider: string; place?: string };
+type PlayFound = PlayPoint & { hider: string; place?: string };
 
 type PlayAnswer = { seeker: string; found: boolean };
 
@@ -19,4 +21,4 @@ type PlaySeekTools = {
   answer: (answer: PlayAnswer) => boolean;
 };
 
-export type { PlayAnswer, PlayFound, PlayPlaceSecret, PlayRoundOptions, PlaySeal, PlaySeekTools };
+export type { PlayAnswer, PlayFound, PlayPlaceSecret, PlayPoint, PlayRoundOptions, PlaySeal, PlaySeekTools };

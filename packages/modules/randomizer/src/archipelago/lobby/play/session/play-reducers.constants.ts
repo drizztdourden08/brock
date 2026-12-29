@@ -6,6 +6,7 @@ import { reduceTableEvent } from '../table/reduce-table-event';
 import type { PlayReducers } from './play-reducers.type';
 import { reducePlayAdmission } from './reduce-play-admission';
 import { reducePlayLobbyState } from './reduce-play-lobby-state';
+import { reducePlayStarted } from './reduce-play-started';
 import { reducePlayWelcome } from './reduce-play-welcome';
 
 const PLAY_REDUCERS: PlayReducers = {
@@ -23,6 +24,10 @@ const PLAY_REDUCERS: PlayReducers = {
     const { at, countdownMs, visibility } = event.start;
     return { ...state, start: localStart({ at, localAt: at, countdownMs, visibility }, state.clock) };
   },
+  progress: (state, event) => ({ ...state, progress: event.progress, generationFailure: null }),
+  'generation-failed': (state, { stage, message }) => ({ ...state, progress: null, generationFailure: { stage, message } }),
+  started: reducePlayStarted,
+  room: (state, event) => ({ ...state, room: { state: event.state, address: event.address } }),
   standings: (state, event) => ({ ...state, standings: event.standings.rows }),
   results: (state, event) => ({ ...state, results: event.results }),
   result: (state, event) => ({ ...state, result: event.result }),

@@ -20,6 +20,7 @@ const buildPlayHello = (ctx: PlayCtx, seq: number): PlayHello => {
     buildCode: config.buildCode,
     capabilities: playCapabilities(config, deps),
   };
+  if (config.archipelago !== undefined) hello.archipelago = config.archipelago;
   if (config.hostToken !== undefined) hello.host = config.hostToken;
   if (deps.identity !== undefined) hello.identity = { alg: 'ed25519', publicKey: deps.identity.publicKey };
   return hello;

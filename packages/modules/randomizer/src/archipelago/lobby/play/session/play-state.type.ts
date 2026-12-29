@@ -3,6 +3,7 @@ import type {
   LobbyKind,
   PlaceFound,
   PlayLobbyPhase,
+  PlayLobbyProgress,
   PlayStateMember,
   RaceResults,
   RoundResults,
@@ -12,6 +13,7 @@ import type {
   StandingsVisibility,
 } from '@drizztdourden08/archipelia-lobby-protocol';
 import type { LobbyFailure, LobbyProblem } from '../../failure';
+import type { GenerationFailure, LobbyRoomStatus, LobbyStart } from '../../session/lobby-state.type';
 import type { PlaySetupProblem } from '../join/play-config.type';
 import type { PlayTable } from '../table/play-table.type';
 
@@ -31,6 +33,8 @@ type PlaySetupCheck =
 
 type PlayOwnResult = { kind: 'finished'; timeMs: number; runHash: string } | { kind: 'forfeit' };
 
+type PlayProgress = Omit<PlayLobbyProgress, 'type'>;
+
 type PlayState = {
   status: PlayStatus;
   token: string | null;
@@ -45,6 +49,10 @@ type PlayState = {
   setupCheck: PlaySetupCheck;
   clock: PlayClock | null;
   start: PlayStart | null;
+  progress: PlayProgress | null;
+  generationFailure: GenerationFailure | null;
+  started: LobbyStart | null;
+  room: LobbyRoomStatus | null;
   standings: StandingRow[];
   results: RaceResults | null;
   result: PlayOwnResult | null;
@@ -58,4 +66,4 @@ type PlayState = {
   forgetToken: boolean;
 };
 
-export type { PlayClock, PlayEnd, PlayOwnResult, PlaySetupCheck, PlayStart, PlayState, PlayStatus };
+export type { PlayClock, PlayEnd, PlayOwnResult, PlayProgress, PlaySetupCheck, PlayStart, PlayState, PlayStatus };

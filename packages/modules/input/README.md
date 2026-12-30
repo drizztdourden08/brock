@@ -124,6 +124,8 @@ A device is keyed by `vid:pid` in lowercase hex, `057e:2009` style. A second dev
 
 On Windows a Bluetooth Xbox pad has two faces. SDL opens it through XInput as `045e:02ff`, and the HID listing shows its real id, `045e:0b13` for a Series pad. The addon pairs the two through the Windows device container, so the pad lists once, under its XInput key.
 
+A GameCube adapter in PC mode (`0079:1843`, `0079:1844` and `0079:1846`) shows a controller for each of its four ports, used or not. The addon opens a port only when a pad reports from it, and closes it one second after the pad is pulled out. An empty port reports exact rest values, with both triggers at zero. A pad that rests at the same exact values shows up at its first input and goes away after a second at rest. An adapter with no pad is left out of the device list. SDL offers rumble in PC mode only for adapter firmware 0x7 or newer. In Wii U mode (`057e:0337`) the adapter tells SDL which ports are in use, and rumble needs its second USB cable.
+
 ## Install
 
 ```sh

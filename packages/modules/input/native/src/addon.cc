@@ -119,6 +119,7 @@ Napi::Value EnumerateHid(const Napi::CallbackInfo& info) {
     object.Set("path", devices[i].path);
     object.Set("busType", devices[i].busType);
     object.Set("xinput", devices[i].xinput);
+    object.Set("adapterPort", devices[i].adapterPort);
     result.Set(i, object);
   }
   return result;

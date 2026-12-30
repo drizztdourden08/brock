@@ -51,6 +51,12 @@ describe('K1 the device snapshot', { tags: ['critical'] }, () => {
     expect(keysOf([pad], [xboxFace(true)])).toEqual(['045e:0b13 ready']);
   });
 
+  it('leaves out a GameCube adapter with no pad in it', () => {
+    const adapter = { vendorId: 0x0079, productId: 0x1846, product: 'GameCube adapter', busType: 'usb' as const };
+    expect(keysOf([], [{ ...adapter, adapterPort: true }])).toEqual([]);
+    expect(keysOf([], [{ ...adapter, adapterPort: false }])).toEqual(['0079:1846 unavailable']);
+  });
+
   it('keeps the xinput mark out of an unavailable entry', () => {
     const [entry] = buildDeviceSnapshot(new Map(), [xboxFace(true)]);
     expect(entry).not.toHaveProperty('xinput');

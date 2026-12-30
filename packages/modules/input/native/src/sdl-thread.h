@@ -21,13 +21,15 @@
 #include <unordered_set>
 #include <vector>
 
+#include "adapter-port.h"
 #include "sdl-joystick-types.h"
 #include "sdl-raw-capture.h"
 
 // One event for the JS callback. Plain data built on the SDL thread; the JS
 // object is built later inside the ThreadSafeFunction callback in addon.cc.
 struct GamepadEvent {
-  enum class Kind { kAdded, kRemoved, kState, kError };
+  // kListing says that EnumerateHid would answer differently now.
+  enum class Kind { kAdded, kRemoved, kState, kError, kListing };
 
   Kind kind = Kind::kError;
   int32_t id = 0;
@@ -103,6 +105,9 @@ struct HidDeviceInfo {
   // it open as an XInput device under another product id. See
   // hid-xinput-faces.h.
   bool xinput = false;
+  // True for a port of a GameCube adapter that SDL has open. It is a
+  // controller only while a pad is plugged in, see adapter-port.h.
+  bool adapterPort = false;
 };
 
 // Emitted after ApplyReleaseGamepads/ApplyRestoreGamepads finish, so the
@@ -218,6 +223,16 @@ class SdlThread {
   void CloseJoystick(SDL_JoystickID id);
   void RebuildJoysticksSnapshot();
 
+  // GameCube adapter ports: watched from JOYSTICK_ADDED to JOYSTICK_REMOVED,
+  // opened as a joystick and a gamepad only while a pad is plugged in.
+  bool WatchAdapterPort(SDL_JoystickID id);
+  void UnwatchAdapterPort(SDL_JoystickID id);
+  void UnwatchAdapterPorts();
+  void PollAdapterPorts();
+  void PublishAdapterPaths();
+  void EmitListing();
+  bool IsWatchedAdapterPath(const std::string& path);
+
   // Joystick-level capture: applied on the SDL thread from PumpCommands,
   // flushed on SDL_EVENT_JOYSTICK_UPDATE_COMPLETE like FlushDirtyState.
   void ApplyJoystickCaptureStart(const SdlCommand& command);
@@ -260,6 +275,12 @@ class SdlThread {
   std::vector<JoystickInfo> joysticksSnapshot_;
 
   JoystickCaptureState joystickCapture_;
+
+  // adapterPorts_ is SDL-thread-confined. adapterPaths_ is the cross-thread
+  // mirror EnumerateHid() reads, under its own mutex.
+  std::unordered_map<SDL_JoystickID, AdapterPort> adapterPorts_;
+  std::mutex adapterPathsMutex_;
+  std::unordered_set<std::string> adapterPaths_;
 };
 
 // Loads libusb from beside this addon so SDL's later by-name request resolves.

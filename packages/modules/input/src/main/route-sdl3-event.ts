@@ -19,6 +19,11 @@ const routeRemoved = (input: RouteInput, sdlId: number): void => {
   emitSnapshot(input);
 };
 
+const routeListing = (input: RouteInput): void => {
+  input.registry.refreshListed();
+  emitSnapshot(input);
+};
+
 const routeState = ({ emit, registry }: RouteInput, sdlId: number, buttons: boolean[], axes: number[]): void => {
   const deviceKey = registry.keyFor(sdlId);
   if (deviceKey) emit('input:state', deviceKey, buttons, axes);
@@ -33,6 +38,7 @@ const routeSdl3Event = (input: RouteInput, event: Sdl3Event): void => {
     case 'error': log(`input: SDL3 ${event.message}`, 'warn'); break;
     case 'raw': emit('input:raw', { vendorId: event.vendorId, productId: event.productId, reportId: event.reportId, bytes: event.bytes }); break;
     case 'joystick': emit('input:joystick', { id: event.id, buttons: event.buttons, axes: event.axes, hats: event.hats }); break;
+    case 'listing': routeListing(input); break;
     case 'gamepad-hold': emit('input:holdChanged', event.held); break;
   }
 };

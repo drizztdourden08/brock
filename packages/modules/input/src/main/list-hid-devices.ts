@@ -14,6 +14,7 @@ const listHidDevices = (addon: Sdl3Input): HidListedDevice[] => {
       product: device.productString || 'Unknown controller',
       busType: device.busType,
       xinput: device.xinput === true,
+      adapterPort: device.adapterPort === true,
     });
   }
   return [...seen.values()];

@@ -20,7 +20,7 @@ The `worldSchema` of a world definition is a version tag the game owns, such as 
 
 `createWorldKit<K>()` returns the rule builders, the rule combinators, `always`, `never` and `mainFill` bound to your world keys, so `kit.has('sword')` is checked against `K['holding']` with no type argument.
 
-A rule may only open things. The fill goes on from states it already walked, so holding or placing more items must never close a region or a location. An `if` rule is safe when its condition reads an option or a seed value.
+A rule may only open things. The fill goes on from states it already walked, so holding or placing more items must never close a region or a location. An `if` rule is safe when its condition reads an option or a seed value. It may also ask what is held or where an item was placed, as long as the first branch asks for no more than the second: "four keys if the big key is here, else five" only opens.
 
 Licence notes are in `NOTICE.md` and `LICENSE-world`.
 

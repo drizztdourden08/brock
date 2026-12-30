@@ -34,6 +34,7 @@ import { armSplashScreenshotFlag } from './splash-screenshot-flag';
 import { armReviewFlag } from './review-flag';
 import { pinReviewRendering } from '../review/baselines/pin-review-rendering';
 import { pinHeadlessRendering } from '../window/pin-headless-rendering';
+import { restUnseenPainting } from '../window/rest-unseen-painting';
 import { installAppLifecycle } from './app-lifecycle';
 import { registerHandlerGroups } from './register-handlers';
 import { widgetHandlers } from '../widgets/widget-handlers';
@@ -122,6 +123,7 @@ const bootstrapApp = (product: ProductConfig, options: BootstrapOptions = {}): v
   registerPrivilegedSchemes(schemes);
   app.commandLine.appendSwitch('disable-features', 'CalculateNativeWinOcclusion');
   pinHeadlessRendering(flags);
+  restUnseenPainting();
   pinReviewRendering(flags);
 
   installMainI18n(createMainI18n(options.locales), offeredTags(options.locales));

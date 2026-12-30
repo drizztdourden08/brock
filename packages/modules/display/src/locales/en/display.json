@@ -57,5 +57,8 @@
   "ratio.calculated": "Calculated: {w}:{h}",
   "ratio.calculatedCapped": "Calculated: {w}:{h} (capped by the app limit)",
   "ratio.width": "Ratio width",
-  "ratio.height": "Ratio height"
+  "ratio.height": "Ratio height",
+  "ratio.error.whole": "Use whole numbers of 1 or more",
+  "ratio.error.tall": "Too tall (max {max, number}:1 portrait)",
+  "ratio.error.wide": "Too wide (max {max, number}:1)"
 }

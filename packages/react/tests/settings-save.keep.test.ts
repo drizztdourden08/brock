@@ -1,7 +1,9 @@
 /* @layer renderer-shell @kind test */
 import { describe, expect, it, vi } from 'vitest';
+import { createI18n } from '@drizztdourden08/brock-core/i18n';
 import type { ToastInput } from '@drizztdourden08/tessera/composites';
 import { watchSaveFailures } from '../src/app/BrockApp/behavior/watch-save-failures';
+import { BROCK_REACT_LAYERS } from '../src/i18n/brock-react-layers.constants';
 import { createSettingsStore } from '../src/stores/create-settings-store';
 
 const raised = vi.hoisted((): ToastInput[] => []);
@@ -51,6 +53,20 @@ describe('K3 settings saves', { tags: ['standard'] }, () => {
     shown?.action?.onSelect();
     await vi.waitFor(() => expect(store.getState().saveStatus).toBe('saved'));
     expect(save).toHaveBeenCalledTimes(2);
+    stop();
+  });
+
+  it('writes the notice in the language of the app', async () => {
+    raised.splice(0);
+    const messages = { 'settings.saveFailed': 'Réglages non enregistrés : {error}.', 'subtitle.retry': 'Réessayer' };
+    const i18n = createI18n({ base: 'en', layers: BROCK_REACT_LAYERS, load: () => Promise.resolve([{ locale: 'fr', namespace: 'brock-shell', messages }]) });
+    await i18n.setLocale('fr');
+    const store = storeWith(() => Promise.reject(new Error('disk full')));
+    const stop = watchSaveFailures(store, i18n.text);
+    await store.getState().hydrate('p1');
+    store.getState().patch({ volume: 0.3 });
+    await store.flush();
+    expect(raised[0]).toMatchObject({ message: 'Réglages non enregistrés : disk full.', action: { label: 'Réessayer' } });
     stop();
   });
 });

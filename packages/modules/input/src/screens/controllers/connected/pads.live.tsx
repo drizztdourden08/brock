@@ -9,7 +9,7 @@ import { padLivePages } from '../../../views/ControllerPage';
 
 const meta: LiveMeta = {
   icon: 'gamepad-2',
-  empty: 'No controllers',
+  empty: msg('input:pads.none'),
   order: 0,
   keywords: [msg('input:page.pads.keywords')],
 };

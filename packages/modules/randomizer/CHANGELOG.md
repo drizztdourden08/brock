@@ -1,5 +1,18 @@
 # @drizztdourden08/brock-randomizer
 
+## 0.135.0
+
+### Minor Changes
+
+- f9ad019: An app can give its own lobby socket to the Archipelia form with `ArchipeliaGame.lobbySocketFor`, and its own sentence for a server that was not reached with `ArchipeliaGame.unreachableText`.
+
+### Patch Changes
+
+- Updated dependencies [8dcbbe1]
+  - @drizztdourden08/brock-react@0.135.0
+  - @drizztdourden08/brock-core@0.135.0
+  - @drizztdourden08/brock-electron@0.135.0
+
 ## 0.134.3
 
 ### Patch Changes

@@ -11,6 +11,7 @@ vi.mock('@drizztdourden08/brock-react', () => ({
   getPlatform: () => {
     throw new Error('a joined roll writes no placement');
   },
+  loadProfile: () => Promise.resolve(null),
 }));
 
 const LOBBY = 'lobby' as string as RandomizerModeId;

@@ -7,7 +7,9 @@ import { writeMembership } from '../membership/write-membership';
 import { useLobbyStatusStore } from '../store/useLobbyStatusStore';
 import { followRoom } from './follow-room';
 import type { Watched } from './lobby-watch.type';
+import { missedEvents } from './missed-events';
 import { promoteProfile } from './promote-profile';
+import { queueProfileChange } from './queue-profile-change';
 
 const watched = new Map<string, Watched>();
 
@@ -37,12 +39,15 @@ const adopt = (profileId: string, session: LobbySession, membership: ArchipeliaM
       store.setMember(profileId, current);
       void writeMembership(profileId, current);
     }
-    if (step.promote !== null) void promoteProfile(profileId, step.promote, current.server);
-    if (step.room !== null) void followRoom(profileId, step.room, current.server);
+    const { promote, room } = step;
+    const { server } = current;
+    if (promote !== null) void queueProfileChange(profileId, () => promoteProfile(profileId, promote, server));
+    if (room !== null) void queueProfileChange(profileId, () => followRoom(profileId, room, server));
     if (!LIVE_KINDS.includes(current.state.kind)) release(profileId);
   };
   watched.set(profileId, { session, stop: session.subscribe(apply) });
   store.setLive(profileId, liveOf(session.state));
+  for (const event of missedEvents(session.state, membership)) apply(event, session.state);
 };
 
 const forget = (profileId: string): void => {

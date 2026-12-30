@@ -7,7 +7,7 @@ import { unsupportedVersionText } from '../builds/unsupported-version-text';
 import { clientInfoOf } from '../client-info/client-info-of';
 import { archipeliaOf } from '../game/archipelia-of';
 import { formLabelsOf } from '../game/form-labels-of';
-import { createMainSocket } from '../socket/create-main-socket';
+import { lobbySocketOf } from '../socket/lobby-socket-of';
 import { loadBuildsIndex } from '../world-package/load-builds-index';
 import { worldBundleFor } from '../world-package/world-bundle-for';
 import { FORM_ERRORS, noBuildsIndexText } from './form-error.constants';
@@ -18,7 +18,7 @@ const errorOf = (text: Text, code: string): LobbyCheck => ({ kind: 'error', text
 
 const checkLobby = async (server: string, ref: LobbyRef): Promise<LobbyCheck> => {
   const labels = formLabelsOf();
-  const result = await lobbyInfo(server, ref, { createSocket: createMainSocket });
+  const result = await lobbyInfo(server, ref, { createSocket: lobbySocketOf(ref) });
   if (!result.ok) return errorOf(formErrorOf(result.failure, server, labels, ref), result.failure.code);
   const { lobby } = result.info;
   const index = await loadBuildsIndex();

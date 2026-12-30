@@ -32,6 +32,13 @@ const fakeFilesystem = () => {
       mkdir: (options: { path: string; directory: string }) => { disk.set(key(options), { data: '', directory: true }); return Promise.resolve(); },
       rmdir: (options: { path: string; directory: string }) => { disk.delete(key(options)); return Promise.resolve(); },
       deleteFile: (options: { path: string; directory: string }) => { disk.delete(key(options)); return Promise.resolve(); },
+      rename: ({ from, to, directory, toDirectory }: { from: string; to: string; directory: string; toDirectory: string }) => {
+        const found = disk.get(`${directory}:${from}`);
+        if (!found) return missing();
+        disk.delete(`${directory}:${from}`);
+        disk.set(`${toDirectory}:${to}`, found);
+        return Promise.resolve();
+      },
       getUri: () => Promise.resolve({ uri: 'file:///data/user/0/app/files' }),
     },
   };

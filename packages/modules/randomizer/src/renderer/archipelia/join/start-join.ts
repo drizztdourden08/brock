@@ -5,7 +5,7 @@ import { joinLobby } from '../../../archipelago/lobby';
 import { pickBuild } from '../builds/pick-build';
 import { clientInfoOf } from '../client-info/client-info-of';
 import { archipeliaOf } from '../game/archipelia-of';
-import { createMainSocket } from '../socket/create-main-socket';
+import { lobbySocketOf } from '../socket/lobby-socket-of';
 import { loadBuildsIndex } from '../world-package/load-builds-index';
 import { worldBundleFor } from '../world-package/world-bundle-for';
 import { worldPackageFor } from '../world-package/world-package-for';
@@ -21,7 +21,7 @@ const startJoin = async (input: StartJoinInput): Promise<StartJoinResult> => {
   const client = await clientInfoOf(bundle !== null);
   try {
     const { slotName, yaml } = archipeliaOf().archipelia.playerFile(config, client.version);
-    return { session: joinLobby(joinConfigOf({ server, lobby, ap, slotName, yaml, build, bytes: new Uint8Array(bytes), bundle, client, seat, token }), { createSocket: createMainSocket }) };
+    return { session: joinLobby(joinConfigOf({ server, lobby, ap, slotName, yaml, build, bytes: new Uint8Array(bytes), bundle, client, seat, token }), { createSocket: lobbySocketOf(lobby) }) };
   } catch (failure) {
     if (isKitError(failure)) return { error: failure.message };
     throw failure;

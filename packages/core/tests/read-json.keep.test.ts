@@ -7,7 +7,8 @@ const textStore = (initial: Record<string, string>): { files: FileStore; disk: M
   const disk = new Map(Object.entries(initial));
   const files = {
     readText: (path: string) => Promise.resolve(disk.get(path) ?? null),
-    writeText: (path: string, data: string) => Promise.resolve(void disk.set(path, data)),
+    readBytes: (path: string) => Promise.resolve(disk.has(path) ? new TextEncoder().encode(disk.get(path)) : null),
+    writeBytes: (path: string, data: Uint8Array) => Promise.resolve(void disk.set(path, new TextDecoder().decode(data))),
     remove: (path: string) => Promise.resolve(void disk.delete(path)),
   } as Partial<FileStore> as FileStore;
   return { files, disk };
@@ -27,6 +28,28 @@ describe('K5 readJson on broken text', { tags: ['critical'] }, () => {
     expect(disk.has('config.json')).toBe(false);
     const kept = [...disk.entries()].filter(([name]) => name.startsWith('config.json.corrupt-'));
     expect(kept.map(([, text]) => text)).toEqual(['{"theme": "da']);
+  });
+
+  it('leaves an empty file where it is', async () => {
+    vi.spyOn(console, 'error').mockImplementation(() => undefined);
+    const { files, disk } = textStore({ 'config.json': '' });
+    expect(await readJson(files, 'config.json', 7)).toBe(7);
+    expect([...disk.entries()]).toEqual([['config.json', '']]);
+  });
+
+  it('uses the file when a second read finds it whole', async () => {
+    const { files, disk } = textStore({ 'config.json': '{"a":1}' });
+    files.readText = () => Promise.resolve('');
+    expect(await readJson(files, 'config.json', null)).toEqual({ a: 1 });
+    expect([...disk.keys()]).toEqual(['config.json']);
+  });
+
+  it('keeps the file when its copy does not hold the same bytes', async () => {
+    vi.spyOn(console, 'error').mockImplementation(() => undefined);
+    const { files, disk } = textStore({ 'config.json': '{"a' });
+    files.writeBytes = (path) => Promise.resolve(void disk.set(path, ''));
+    expect(await readJson(files, 'config.json', 7)).toBe(7);
+    expect(disk.get('config.json')).toBe('{"a');
   });
 
   it('stays quiet for a missing file and for good JSON', async () => {

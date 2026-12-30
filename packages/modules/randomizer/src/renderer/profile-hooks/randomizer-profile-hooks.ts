@@ -17,7 +17,7 @@ const randomizerProfileHooks: ProfileStoreHooks = {
     if (!config) return;
     await mergeFrozenSettings(files, profile.id, config.frozenSettings);
     const game = useRandomizerGameStore.getState().game;
-    if (game) await settlePendingRoll(game, profile.id, config);
+    if (game) await settlePendingRoll(game, profile, config);
   },
 };
 

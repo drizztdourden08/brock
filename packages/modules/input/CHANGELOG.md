@@ -1,5 +1,15 @@
 # @drizztdourden08/brock-input
 
+## 0.134.3
+
+### Patch Changes
+
+- 5a515b7: The empty ports of a GameCube adapter in PC mode no longer count as controllers (SDL3 addon 1.3.3).
+  - @drizztdourden08/brock-core@0.134.3
+  - @drizztdourden08/brock-electron@0.134.3
+  - @drizztdourden08/brock-react@0.134.3
+  - @drizztdourden08/build-cache@0.134.3
+
 ## 0.134.2
 
 ### Patch Changes

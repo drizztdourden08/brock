@@ -77,6 +77,18 @@ describe('the lobby socket of the app', { tags: ['critical'] }, () => {
     expect(main.urls.length).toBeGreaterThanOrEqual(2);
   });
 
+  it('lets the app say why the server was not reached', async () => {
+    register();
+    const { game } = useRandomizerGameStore.getState();
+    const archipelia = game?.archipelago?.archipelia;
+    if (archipelia === undefined) throw new Error('no game');
+    let own: string | null = 'This is not the host of this lobby.';
+    archipelia.unreachableText = () => own;
+    expect(await checkLobby(SERVER, CODE)).toMatchObject({ kind: 'error', text: 'This is not the host of this lobby.' });
+    own = null;
+    expect(await checkLobby(SERVER, CODE)).not.toMatchObject({ text: 'This is not the host of this lobby.' });
+  });
+
   it('searches without a registered game', async () => {
     expect(await browseLobbies([SERVER])).toEqual([]);
     expect(main.urls[0]).toContain(SERVER);

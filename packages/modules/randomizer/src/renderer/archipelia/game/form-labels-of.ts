@@ -4,7 +4,7 @@ import { archipeliaOf } from './archipelia-of';
 
 const formLabelsOf = (): FormLabels => {
   const { archipelia, game } = archipeliaOf();
-  return { game, shortName: archipelia.client.shortName };
+  return { game, shortName: archipelia.client.shortName, unreachableText: (server) => archipelia.unreachableText?.(server) ?? null };
 };
 
 export { formLabelsOf };

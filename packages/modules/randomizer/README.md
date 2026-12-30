@@ -46,7 +46,7 @@ A game gives an `ArchipelagoGame` as `RandomizerGame.archipelago`. The client is
 
 ## Archipelia
 
-A game that joins Archipelia gives an `ArchipeliaGame` as `ArchipelagoGame.archipelia`: the apworld module name, the world version, the client identity, a `playerFile` builder and three optional hooks. `./archipelago` then carries the lobby client, the world export, the id lookups and the player YAML. `./renderer` carries the membership, watch, join and browse helpers.
+A game that joins Archipelia gives an `ArchipeliaGame` as `ArchipelagoGame.archipelia`: the apworld module name, the world version, the client identity, a `playerFile` builder and four optional hooks. `./archipelago` then carries the lobby client, the world export, the id lookups and the player YAML. `./renderer` carries the membership, watch, join and browse helpers.
 
 The `./preload` subpath adds `window.api.randomizer`: a lobby socket (`open`, `send`, `close`, `onEvent`) and `saveArchipelagoFiles`. The main module registers the four channels behind it. An app that adds this module also lists `@drizztdourden08/archipelia-lobby-protocol` in its own package.json for the main bundle.
 
@@ -55,6 +55,8 @@ The profile form, the lobby search and a resumed lobby open their socket with `c
 ```ts
 archipelia: { ...rest, lobbySocketFor: (code) => (url) => openOwnSocket(url, code) },
 ```
+
+When the lobby server cannot be reached, the form says so in its own words. `ArchipeliaGame.unreachableText` gives another sentence, for example the reason why the app's socket closed. It gets the server address. With `null` the form keeps its own words.
 
 ### Races (lobby protocol version 2)
 

@@ -1,5 +1,13 @@
 # @drizztdourden08/brock-react
 
+## 0.135.0
+
+### Patch Changes
+
+- 8dcbbe1: On a phone, a file is written beside the old one and swapped in when it is whole, so a read during a write or an app killed in the middle never finds an empty or half file. A JSON file that does not parse is read a second time first, is moved aside only once its copy holds the same bytes, and an empty one stays in place.
+- Updated dependencies [8dcbbe1]
+  - @drizztdourden08/brock-core@0.135.0
+
 ## 0.134.3
 
 ### Patch Changes

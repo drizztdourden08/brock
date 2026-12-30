@@ -1,5 +1,14 @@
 # @drizztdourden08/brock-randomizer
 
+## 0.134.2
+
+### Patch Changes
+
+- 9c3932c: The randomizer engine makes a seed several times faster. The seeds stay the same. The fill keeps the states it already walked and goes on from the nearest one, so a rule must never take access away when more items are held or placed.
+  - @drizztdourden08/brock-core@0.134.2
+  - @drizztdourden08/brock-electron@0.134.2
+  - @drizztdourden08/brock-react@0.134.2
+
 ## 0.134.1
 
 ### Patch Changes

@@ -1,10 +1,10 @@
 /* @layer renderer-shell @kind logic */
 import { lobbyBrowse } from '../../../archipelago/lobby';
-import { createMainSocket } from '../socket/create-main-socket';
+import { lobbySocketOf } from '../socket/lobby-socket-of';
 import type { BrowsedEntry } from './browsed-entry.type';
 
 const entriesOf = async (server: string): Promise<BrowsedEntry[]> => {
-  const result = await lobbyBrowse(server, { createSocket: createMainSocket });
+  const result = await lobbyBrowse(server, { createSocket: lobbySocketOf(null) });
   return result.ok ? result.lobbies.map((lobby) => ({ server, lobby })) : [];
 };
 

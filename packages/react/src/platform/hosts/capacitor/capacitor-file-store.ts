@@ -7,16 +7,14 @@ import { readInChunks } from './read-in-chunks';
 import { writeInChunks } from './write-in-chunks';
 import { capacitorPlugins } from './capacitor-plugins';
 import { FILE_CHUNK_BYTES, UTF8 } from './capacitor.constants';
-import type { FilesystemPlugin } from './capacitor-plugins.type';
+import type { FilesystemPlugin, FsEntry } from './capacitor-plugins.type';
 import { dataTarget as at } from './data-target';
-
-const orNull = async <T>(work: Promise<T>): Promise<T | null> => {
-  try {
-    return await work;
-  } catch {
-    return null;
-  }
-};
+import { dropNext } from './drop-next';
+import { createFileTurns } from './file-turns';
+import { orNull } from './or-null';
+import { shownNames } from './shown-names';
+import { readSwapped } from './read-swapped';
+import { writeSwapped } from './write-swapped';
 
 const required = (): FilesystemPlugin => {
   const files = capacitorPlugins.files();
@@ -38,31 +36,62 @@ const readLarge = async (files: FilesystemPlugin, path: string): Promise<Uint8Ar
   return bytes ?? (files.readFileInChunks ? orNull(readInChunks(files, path, size)) : null);
 };
 
-const createCapacitorFileStore = (): FileStore => ({
-  readBytes: async (path) => {
-    const files = required();
-    return (await readLarge(files, path)) ?? readWhole(files, path);
-  },
-  readText: async (path) => {
-    const read = await orNull(required().readFile({ ...at(path), encoding: UTF8 }));
-    return read ? textOf(read.data) : null;
-  },
-  urlOf: (path) => fileUrl(required(), path),
-  writeBytes: async (path, data) => { await writeInChunks(required(), path, data); },
-  writeText: async (path, data) => { await required().writeFile({ ...at(path), data, encoding: UTF8, recursive: true }); },
-  list: async (dir) => ((await orNull(required().readdir(at(dir))))?.files ?? []).map((entry) => entry.name),
-  remove: async (path) => {
-    const files = required();
-    const entry = await orNull(files.stat(at(path)));
-    if (entry?.type === 'directory') await files.rmdir({ ...at(path), recursive: true });
-    else if (entry) await files.deleteFile(at(path));
-  },
-  exists: async (path) => (await orNull(required().stat(at(path)))) !== null,
-  mkdir: async (dir) => { await orNull(required().mkdir({ ...at(dir), recursive: true })); },
-  stat: async (path): Promise<FileStat | null> => {
-    const entry = await orNull(required().stat(at(path)));
-    return entry ? { bytes: entry.size ?? 0, isDirectory: entry.type === 'directory', mtimeMs: entry.mtime ?? 0 } : null;
-  },
-});
+const textAt = async (files: FilesystemPlugin, path: string): Promise<string | null> => {
+  const read = await orNull(files.readFile({ ...at(path), encoding: UTF8 }));
+  return read ? textOf(read.data) : null;
+};
+
+const bytesAt = async (files: FilesystemPlugin, path: string): Promise<Uint8Array | null> =>
+  (await readLarge(files, path)) ?? readWhole(files, path);
+
+const removeAt = async (files: FilesystemPlugin, path: string): Promise<void> => {
+  await dropNext(files, path);
+  const entry = await orNull(files.stat(at(path)));
+  if (entry?.type === 'directory') await files.rmdir({ ...at(path), recursive: true });
+  else if (entry) await files.deleteFile(at(path));
+};
+
+const createSwappedFiles = () => {
+  const inTurn = createFileTurns();
+  const reading = <T>(path: string, read: (files: FilesystemPlugin, path: string) => Promise<T | null>): Promise<T | null> =>
+    inTurn(path, () => {
+      const files = required();
+      return readSwapped(files, path, () => read(files, path));
+    });
+  return {
+    reading,
+    writing: async (path: string, write: (files: FilesystemPlugin, part: string) => Promise<unknown>): Promise<void> => {
+      const files = required();
+      await inTurn(path, () => writeSwapped(files, path, (part) => write(files, part)));
+    },
+    removing: async (path: string): Promise<void> => {
+      const files = required();
+      await inTurn(path, () => removeAt(files, path));
+    },
+    entryAt: (path: string): Promise<FsEntry | null> => reading(path, (files) => orNull(files.stat(at(path)))),
+  };
+};
+
+const createCapacitorFileStore = (): FileStore => {
+  const { reading, writing, removing, entryAt } = createSwappedFiles();
+  return {
+    readBytes: (path) => reading(path, bytesAt),
+    readText: (path) => reading(path, textAt),
+    urlOf: async (path) => {
+      await entryAt(path);
+      return fileUrl(required(), path);
+    },
+    writeBytes: (path, data) => writing(path, (files, part) => writeInChunks(files, part, data)),
+    writeText: (path, data) => writing(path, (files, part) => files.writeFile({ ...at(part), data, encoding: UTF8, recursive: true })),
+    list: async (dir) => shownNames((await orNull(required().readdir(at(dir))))?.files ?? []),
+    remove: removing,
+    exists: async (path) => (await entryAt(path)) !== null,
+    mkdir: async (dir) => { await orNull(required().mkdir({ ...at(dir), recursive: true })); },
+    stat: async (path): Promise<FileStat | null> => {
+      const entry = await entryAt(path);
+      return entry ? { bytes: entry.size ?? 0, isDirectory: entry.type === 'directory', mtimeMs: entry.mtime ?? 0 } : null;
+    },
+  };
+};
 
 export { createCapacitorFileStore };

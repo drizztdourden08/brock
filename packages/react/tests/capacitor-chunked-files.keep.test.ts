@@ -9,6 +9,7 @@ const onDisk = () => {
   const plugin = {
     writeFile: vi.fn((options: { data: string }) => { parts.splice(0, parts.length, Buffer.from(options.data, 'base64')); return Promise.resolve({}); }),
     appendFile: vi.fn((options: { data: string }) => { parts.push(Buffer.from(options.data, 'base64')); return Promise.resolve({}); }),
+    rename: () => Promise.resolve(),
     stat: () => Promise.resolve({ name: 'big.pcm', type: 'file', size: size() }),
     readFileInChunks: vi.fn((_options: unknown, callback: (chunk: { data: string }) => void) => {
       parts.forEach((part) => { callback({ data: part.toString('base64') }); });

@@ -2,6 +2,7 @@
 import type { DataDomainDef, DomainUsage } from '@drizztdourden08/brock-core';
 import { DATA_DIRECTORY } from './capacitor.constants';
 import type { FilesystemPlugin, FsEntry } from './capacitor-plugins.type';
+import { shownNames } from './shown-names';
 
 const entriesOf = async (files: FilesystemPlugin, path: string): Promise<FsEntry[]> => {
   try {
@@ -20,7 +21,7 @@ const bytesUnder = async (files: FilesystemPlugin, path: string): Promise<number
 const measureCapacitorDomain = async (files: FilesystemPlugin, def: DataDomainDef): Promise<DomainUsage> => ({
   domain: def.domain,
   label: def.label,
-  count: (await entriesOf(files, def.dir)).length,
+  count: shownNames(await entriesOf(files, def.dir)).length,
   bytes: await bytesUnder(files, def.dir),
 });
 

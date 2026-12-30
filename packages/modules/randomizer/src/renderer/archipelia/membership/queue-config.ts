@@ -1,14 +1,6 @@
 /* @layer renderer-shell @kind logic */
-const tails = new Map<string, Promise<unknown>>();
+import { createTurns } from '@drizztdourden08/brock-core';
 
-const queueConfig = <T>(id: string, task: () => Promise<T>): Promise<T> => {
-  const run = (tails.get(id) ?? Promise.resolve()).then(task);
-  const tail = run.catch(() => undefined);
-  tails.set(id, tail);
-  void tail.then(() => {
-    if (tails.get(id) === tail) tails.delete(id);
-  });
-  return run;
-};
+const queueConfig = createTurns();
 
 export { queueConfig };

@@ -4,6 +4,7 @@ import type { FileStore } from '../../platform/ports/file-store.type';
 import type { ProfileStore, ProfileStoreHooks } from './profile-store.type';
 import { readJson } from '../read-json';
 import { writeJson } from '../write-json';
+import { createTurns } from '../create-turns';
 import { newId } from '../id';
 import { updateAppState } from '../update-app-state';
 import { profileDir } from './profile-dir';
@@ -21,6 +22,8 @@ const applyPatch = (profile: Profile, patch: ProfilePatch, patchable: readonly s
 };
 
 const createProfileStore = (files: FileStore, hooks: ProfileStoreHooks = {}): ProfileStore => {
+  const inTurn = createTurns();
+
   const load = async (id: string): Promise<Profile | null> => readJson<Profile | null>(files, profileFile(id), null);
 
   const list = async (): Promise<Profile[]> => {
@@ -45,13 +48,13 @@ const createProfileStore = (files: FileStore, hooks: ProfileStoreHooks = {}): Pr
     return profile;
   };
 
-  const update = async (id: string, patch: ProfilePatch): Promise<Profile | null> => {
+  const update = (id: string, patch: ProfilePatch): Promise<Profile | null> => inTurn(id, async () => {
     const profile = await load(id);
     if (!profile) return null;
     applyPatch(profile, patch, hooks.patchable ?? []);
     await writeJson(files, profileFile(id), profile);
     return profile;
-  };
+  });
 
   const remove = async (id: string): Promise<void> => {
     await files.remove(profileDir(id));
@@ -62,10 +65,10 @@ const createProfileStore = (files: FileStore, hooks: ProfileStoreHooks = {}): Pr
     await updateAppState(files, (state) => ({ ...state, lastProfileId: id }));
   };
 
-  const touch = async (id: string): Promise<void> => {
+  const touch = (id: string): Promise<void> => inTurn(id, async () => {
     const profile = await load(id);
     if (profile) await writeJson(files, profileFile(id), { ...profile, lastPlayed: Date.now() });
-  };
+  });
 
   const readConfig = async (id: string): Promise<Record<string, unknown> | null> =>
     readJson<Record<string, unknown> | null>(files, configFile(id), null);

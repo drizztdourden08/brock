@@ -1,5 +1,13 @@
 # @drizztdourden08/brock-i18n
 
+## 0.134.2
+
+### Patch Changes
+
+- @drizztdourden08/brock-core@0.134.2
+- @drizztdourden08/brock-electron@0.134.2
+- @drizztdourden08/brock-react@0.134.2
+
 ## 0.134.1
 
 ### Patch Changes

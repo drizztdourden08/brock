@@ -15,6 +15,13 @@ interface FsTarget {
   directory: string;
 }
 
+interface FsMove {
+  from: string;
+  to: string;
+  directory: string;
+  toDirectory: string;
+}
+
 type FsChunkCallback = (chunk: { data: string | Blob } | null, error?: unknown) => void;
 
 interface FilesystemPlugin {
@@ -28,6 +35,7 @@ interface FilesystemPlugin {
   mkdir: (options: FsTarget & { recursive?: boolean }) => Promise<void>;
   rmdir: (options: FsTarget & { recursive?: boolean }) => Promise<void>;
   deleteFile: (options: FsTarget) => Promise<void>;
+  rename: (options: FsMove) => Promise<unknown>;
   getUri: (options: FsTarget) => Promise<{ uri: string }>;
 }
 
@@ -52,4 +60,4 @@ interface CapacitorCore {
   convertFileSrc?: (path: string) => string;
 }
 
-export type { AppPlugin, CapacitorCore, FilesystemPlugin, FsChunkCallback, FsEntry, FsTarget, HapticsPlugin, KeepAwakePlugin };
+export type { AppPlugin, CapacitorCore, FilesystemPlugin, FsChunkCallback, FsEntry, FsMove, FsTarget, HapticsPlugin, KeepAwakePlugin };

@@ -107,6 +107,7 @@ void SdlThread::Run() {
     // Non-blocking (0ms), so a raw capture in progress never delays this
     // loop's ~16ms cadence.
     PollRawCapture();
+    PollAdapterPorts();
   }
   // Drain anything queued in the instant before shuttingDown_ was observed
   // so a blocked AddMapping/AddMappingsFromFile caller isn't left hanging.
@@ -114,6 +115,7 @@ void SdlThread::Run() {
 
   running_.store(false, std::memory_order_release);
   ApplyHidCaptureClose();
+  UnwatchAdapterPorts();
   for (auto& [id, gamepad] : gamepads_) {
     (void)id;
     SDL_CloseGamepad(gamepad);
@@ -133,7 +135,10 @@ void SdlThread::Run() {
 void SdlThread::HandleEvent(const SDL_Event& event) {
   switch (event.type) {
     case SDL_EVENT_GAMEPAD_ADDED:
-      OpenGamepad(event.gdevice.which);
+      // A watched adapter port opens from PollAdapterPorts.
+      if (adapterPorts_.count(event.gdevice.which) == 0) {
+        OpenGamepad(event.gdevice.which);
+      }
       break;
     case SDL_EVENT_GAMEPAD_REMOVED:
       CloseGamepad(event.gdevice.which);
@@ -149,9 +154,12 @@ void SdlThread::HandleEvent(const SDL_Event& event) {
       FlushDirtyState();
       break;
     case SDL_EVENT_JOYSTICK_ADDED:
-      OpenJoystick(event.jdevice.which);
+      if (!WatchAdapterPort(event.jdevice.which)) {
+        OpenJoystick(event.jdevice.which);
+      }
       break;
     case SDL_EVENT_JOYSTICK_REMOVED:
+      UnwatchAdapterPort(event.jdevice.which);
       CloseJoystick(event.jdevice.which);
       break;
     case SDL_EVENT_JOYSTICK_AXIS_MOTION:

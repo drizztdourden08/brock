@@ -44,6 +44,8 @@ add_library(${PROJECT_NAME} SHARED
   src/sdl-thread-raw-capture.cc
   src/sdl-thread-joystick.cc
   src/sdl-thread-joystick-capture.cc
+  src/adapter-port.cc
+  src/sdl-thread-adapter-ports.cc
   # Needed for the Windows delay-load hook that lets the addon resolve
   # node.exe/electron.exe symbols at runtime.
   ${CMAKE_JS_SRC}

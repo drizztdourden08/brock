@@ -51,6 +51,10 @@ interface Sdl3JoystickEvent {
   hats: number[];
 }
 
+interface Sdl3ListingEvent {
+  type: 'listing';
+}
+
 interface Sdl3GamepadHoldEvent {
   type: 'gamepad-hold';
   held: boolean;
@@ -63,7 +67,8 @@ type Sdl3Event =
   | Sdl3ErrorEvent
   | Sdl3RawEvent
   | Sdl3JoystickEvent
-  | Sdl3GamepadHoldEvent;
+  | Sdl3GamepadHoldEvent
+  | Sdl3ListingEvent;
 
 type Sdl3EventCallback = (event: Sdl3Event) => void;
 
@@ -75,6 +80,7 @@ interface Sdl3HidDevice {
   path: string;
   busType: 'usb' | 'bluetooth' | 'unknown';
   xinput?: boolean;
+  adapterPort?: boolean;
 }
 
 type Sdl3RawCaptureResult = { success: true } | { success: false; reason: RawCaptureFailureReason; message?: string };

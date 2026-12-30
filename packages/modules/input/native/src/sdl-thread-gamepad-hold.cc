@@ -21,6 +21,8 @@ void SdlThread::ApplyReleaseGamepads() {
     return;
   }
 
+  UnwatchAdapterPorts();
+
   std::vector<SDL_JoystickID> ids;
   ids.reserve(gamepads_.size());
   for (auto& [id, gamepad] : gamepads_) {

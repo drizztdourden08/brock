@@ -96,6 +96,7 @@ std::vector<HidDeviceInfo> SdlThread::EnumerateHid() {
     info.path = d->path != nullptr ? d->path : "";
     info.busType = BusTypeToString(d->bus_type);
     info.xinput = xinputFaces.Has(d->path);
+    info.adapterPort = IsWatchedAdapterPath(info.path);
     devices.push_back(std::move(info));
   }
   SDL_hid_free_enumeration(first);

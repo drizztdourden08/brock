@@ -21,7 +21,7 @@ const readyEntry = (device: LiveDevice, listed: readonly HidListedDevice[]): Dev
   };
 };
 
-const unavailableEntry = ({ xinput: _xinput, ...device }: HidListedDevice): DeviceEntry => ({
+const unavailableEntry = ({ xinput: _xinput, adapterPort: _adapterPort, ...device }: HidListedDevice): DeviceEntry => ({
   ...device,
   deviceKey: toVidPid(device.vendorId, device.productId),
   status: 'unavailable',
@@ -34,7 +34,7 @@ const unclaimedListings = (devices: readonly LiveDevice[], listed: readonly HidL
     .length;
   const unclaimed: HidListedDevice[] = [];
   for (const device of listed) {
-    if (claimed.has(toVidPid(device.vendorId, device.productId))) continue;
+    if (device.adapterPort === true || claimed.has(toVidPid(device.vendorId, device.productId))) continue;
     if (device.xinput === true && freeXInputPads > 0) {
       freeXInputPads -= 1;
       continue;

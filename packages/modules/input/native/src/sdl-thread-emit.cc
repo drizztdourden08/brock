@@ -64,6 +64,9 @@ void SdlThread::Emit(GamepadEvent* event) {
             object.Set("type", "error");
             object.Set("message", data->message);
             break;
+          case GamepadEvent::Kind::kListing:
+            object.Set("type", "listing");
+            break;
         }
         callback.Call({object});
         delete data;

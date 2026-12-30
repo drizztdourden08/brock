@@ -44,6 +44,7 @@ interface HidListedDevice {
   product: string;
   busType: ControllerBusType;
   xinput?: boolean;
+  adapterPort?: boolean;
 }
 
 interface DeviceEntry {

@@ -9,7 +9,6 @@ const updateReachableRegions = <K extends WorldKeys>(
   if (!state.staleReachability) return;
   state.staleReachability = false;
   const reachable = state.reachableRegions;
-  reachable.clear();
   if (world.regions.has(world.start)) reachable.add(world.start);
   let changed = true;
   while (changed) {

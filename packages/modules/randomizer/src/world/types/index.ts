@@ -28,6 +28,7 @@ export type { SchemaSet } from './schema-set.type';
 export type { FillRestrictiveInput } from './fill-restrictive-input.type';
 export type { SwapRun } from './swap-run.type';
 export type { AssumedState } from './assumed-state.type';
+export type { AssumedStep } from './assumed-step.type';
 export type { PlacementSphere } from './placement-sphere.type';
 export type { PlacementSweep } from './placement-sweep.type';
 export type { FillBuild } from './fill-build.type';

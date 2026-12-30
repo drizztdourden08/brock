@@ -1,4 +1,5 @@
 /* @layer core @kind types */
+import type { CreateSocket } from '../archipelago';
 import type { LobbyClientIdentity } from '../archipelago/lobby';
 import type { RandomizerProfileConfig } from '../augment';
 
@@ -8,6 +9,7 @@ type ArchipeliaGame = {
   client: LobbyClientIdentity;
   playerFile(config: RandomizerProfileConfig, appVersion: string): { slotName: string; yaml: string };
   assetUrl?(path: string): string;
+  lobbySocketFor?(code: string | null): CreateSocket;
   isLobbyProfile?(config: RandomizerProfileConfig): boolean;
 };
 

@@ -1,5 +1,15 @@
 # @drizztdourden08/brock-build
 
+## 0.135.1
+
+### Patch Changes
+
+- Updated dependencies [0c644dc]
+  - @drizztdourden08/brock-core@0.135.1
+  - @drizztdourden08/brock-lint-config@0.135.1
+  - @drizztdourden08/brock-thread@0.135.1
+  - @drizztdourden08/build-cache@0.135.1
+
 ## 0.135.0
 
 ### Patch Changes

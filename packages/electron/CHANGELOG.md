@@ -1,5 +1,13 @@
 # @drizztdourden08/brock-electron
 
+## 0.135.1
+
+### Patch Changes
+
+- c523811: A hidden launch no longer copies every finished frame into the main process. Nothing read those copies, and they could make the main process swing by gigabytes. The page still draws at full speed, and screenshots still show the whole current page.
+- Updated dependencies [0c644dc]
+  - @drizztdourden08/brock-core@0.135.1
+
 ## 0.135.0
 
 ### Patch Changes

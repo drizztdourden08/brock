@@ -2,8 +2,11 @@
 import { updateReachableRegions } from './update-reachable-regions';
 import type { CollectionState, World, WorldKeys } from '../types';
 
-const createCollectionState = <K extends WorldKeys>(world: World<K>): CollectionState<World<K>> => {
-  const progItems = new Map<K['holding'], number>();
+const createCollectionState = <K extends WorldKeys>(
+  world: World<K>, from?: CollectionState<World<K>>,
+): CollectionState<World<K>> => {
+  const progItems = new Map<K['holding'], number>(from?.progItems);
+  let lostItem = false;
   const hooks = world.collection;
   const add = (item: K['holding'], delta: number): void => {
     const next = (progItems.get(item) ?? 0) + delta;
@@ -16,7 +19,7 @@ const createCollectionState = <K extends WorldKeys>(world: World<K>): Collection
   const state: CollectionState<World<K>> = {
     world,
     progItems,
-    reachableRegions: new Set<K['region']>(),
+    reachableRegions: new Set<K['region']>(from?.staleReachability === false ? from.reachableRegions : []),
     staleReachability: true,
     count: (item) => progItems.get(item) ?? 0,
     has: (item, count = 1) => (progItems.get(item) ?? 0) >= count && usable(item),
@@ -33,9 +36,12 @@ const createCollectionState = <K extends WorldKeys>(world: World<K>): Collection
       const expanded = expansionOf(item);
       if (expanded !== null) add(expanded, -1);
       add(item, -1);
+      lostItem = true;
       state.staleReachability = true;
     },
     canReachRegion: (region) => {
+      if (lostItem) state.reachableRegions.clear();
+      lostItem = false;
       updateReachableRegions(state, world);
       return state.reachableRegions.has(region);
     },

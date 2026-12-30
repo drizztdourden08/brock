@@ -23,7 +23,7 @@ describe('validateCustomRatio', { tags: ['critical'] }, () => {
   it('rejects ratios taller than the portrait floor', () => {
     const r = validateCustomRatio(1, 2, LIMITS);
     expect(r.valid).toBe(false);
-    expect(r.error).toMatch(/tall/i);
+    expect(r.error).toEqual({ key: 'display:ratio.error.tall', values: { max: 1.88 } });
   });
 
   it('rejects ratios wider than the max', () => {

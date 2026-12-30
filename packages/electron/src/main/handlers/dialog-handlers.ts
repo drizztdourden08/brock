@@ -4,12 +4,14 @@ import type { FileFilter, OpenDialogOptions } from 'electron';
 import { readFile, writeFile } from 'fs/promises';
 import { basename } from 'path';
 import type { HandlerGroup } from '../types/main-context.type';
+import { mainI18n } from '../i18n/main-i18n';
+import { anyFileFilter } from '../files/any-file-filter';
 import { toArrayBuffer } from '../files/to-array-buffer';
 
 const filtersFor = (extensions: string[]): FileFilter[] =>
   extensions.length
-    ? [{ name: 'Files', extensions }, { name: 'All Files', extensions: ['*'] }]
-    : [{ name: 'All Files', extensions: ['*'] }];
+    ? [{ name: mainI18n().t('brock-main:dialog.filter.files'), extensions }, anyFileFilter()]
+    : [anyFileFilter()];
 
 const dialogHandlers: HandlerGroup = {
   id: 'dialog',

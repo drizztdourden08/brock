@@ -10,6 +10,8 @@
   "edit.selectAll": "Select All",
   "dialog.ok": "OK",
   "dialog.cancel": "Cancel",
+  "dialog.filter.all": "All Files",
+  "dialog.filter.files": "Files",
   "boot.modules": "Starting modules",
   "boot.window": "Restoring the window",
   "boot.interface": "Loading the interface",
@@ -31,5 +33,6 @@
   "folder.question": "Allow {name} to read and write the folder {folder}?",
   "folder.allow": "Allow",
   "folder.deny": "Not now",
-  "storage.export.pickFolder": "Choose where the export folder goes"
+  "storage.export.pickFolder": "Choose where the export folder goes",
+  "storage.filter.zip": "Zip archive"
 }

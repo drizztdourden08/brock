@@ -14,7 +14,7 @@ const RatioPairFields = (props: RatioPairFieldsProps) => {
         <Text className="aspect-ratio-control__detected">:</Text>
         <NumberInput buttons="sides" aria-label={text(msg('display:ratio.height'))} min={1} step={1} value={h} disabled={disabled} onChange={onHeight} />
       </Box>
-      {!check.valid && <Text className="aspect-ratio-control__capped">{check.error}</Text>}
+      {check.error !== undefined && <Text className="aspect-ratio-control__capped">{text(check.error)}</Text>}
     </Box>
   );
 };

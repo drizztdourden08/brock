@@ -1,4 +1,6 @@
 /* @layer core @kind types */
+import type { Text } from '@drizztdourden08/brock-core/i18n';
+
 interface RatioLimits {
   min: number;
   max: number;
@@ -7,7 +9,7 @@ interface RatioLimits {
 interface RatioCheck {
   valid: boolean;
   ratio: number;
-  error?: string;
+  error?: Text;
 }
 
 interface RatioReadout {

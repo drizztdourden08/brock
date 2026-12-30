@@ -33,6 +33,8 @@
   "profiles.never": "Never",
   "profiles.title.empty": "Create a profile to get started",
   "profiles.title.some": "Pick a profile, or create another",
+  "settings.saveFailed": "Settings not saved: {error}.",
+  "settings.saveFailedUnknown": "Settings not saved: unknown error.",
   "subtitle.activeProfile": "Active profile",
   "subtitle.notSaved": "Not saved",
   "subtitle.retry": "Retry",

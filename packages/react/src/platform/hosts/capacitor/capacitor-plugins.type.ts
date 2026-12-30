@@ -60,4 +60,4 @@ interface CapacitorCore {
   convertFileSrc?: (path: string) => string;
 }
 
-export type { AppPlugin, CapacitorCore, FilesystemPlugin, FsChunkCallback, FsEntry, FsMove, FsTarget, HapticsPlugin, KeepAwakePlugin };
+export type { AppPlugin, CapacitorCore, FilesystemPlugin, FsChunkCallback, FsEntry, FsTarget, HapticsPlugin, KeepAwakePlugin };

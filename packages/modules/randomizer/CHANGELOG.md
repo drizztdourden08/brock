@@ -1,5 +1,16 @@
 # @drizztdourden08/brock-randomizer
 
+## 0.135.1
+
+### Patch Changes
+
+- 0c644dc: A lobby that starts its room while the profile is still being made is joined at once. The app used to stay on "Approved" until its next start. A refusal or a failed generation in that moment is kept as well, and selecting a profile no longer undoes a change written to it at the same time.
+- Updated dependencies [c523811]
+- Updated dependencies [0c644dc]
+  - @drizztdourden08/brock-electron@0.135.1
+  - @drizztdourden08/brock-core@0.135.1
+  - @drizztdourden08/brock-react@0.135.1
+
 ## 0.135.0
 
 ### Minor Changes

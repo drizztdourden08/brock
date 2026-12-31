@@ -6,7 +6,7 @@ import { describe, expect, it, vi } from 'vitest';
 import type { MainContext } from '@drizztdourden08/brock-electron/main';
 import type { Sdl3Input } from '../src/main/sdl3.type';
 import { createMappingDb } from '../src/main/mapping-db';
-import { guidsOfFile } from '../src/mapping/mapping-sources';
+import { entriesOfFile } from '../src/mapping/entries-of-file';
 import { parseMapping } from '../src/mapping/parse-mapping';
 import { UNAVAILABLE_ADDON } from '../src/main/sdl3.constants';
 
@@ -49,9 +49,10 @@ describe('K1 the source of a mapping', { tags: ['standard'] }, () => {
 
   it('reads the guids of a database file for one platform', () => {
     const text = `# comment\n${BUNDLED}\n${OTHER_PLATFORM}\n\njunk\n`;
-    expect([...guidsOfFile(text, 'win32')]).toEqual(['03008fe54c050000e60c000000006800']);
-    expect([...guidsOfFile(text, 'linux')]).toEqual(['03000000790000001c18000000006800']);
-    expect(guidsOfFile(null, 'win32').size).toBe(0);
+    const guids = (platform: string) => entriesOfFile(text, platform).map((entry) => entry.guid);
+    expect(guids('win32')).toEqual(['03008fe54c050000e60c000000006800']);
+    expect(guids('linux')).toEqual(['03000000790000001c18000000006800']);
+    expect(entriesOfFile(null, 'win32')).toEqual([]);
   });
 
   it.runIf(process.platform === 'win32')('marks a mapping as builtin, bundled or user', async () => {

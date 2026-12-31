@@ -12,7 +12,7 @@ vi.mock('../src/main/create-input-runtime', () => ({
     status: () => ({ available: true, sdlVersion: '3.x' }),
     source: { start: sourceStart, stop: vi.fn() },
     haptics: { cancelAll: vi.fn() },
-    mappings: { load: () => Promise.resolve() },
+    mappings: { load: () => Promise.resolve(), report: vi.fn() },
   }),
 }));
 

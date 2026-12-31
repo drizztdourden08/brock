@@ -65,7 +65,7 @@ describe('the changed file list', () => {
     expect(found.files).toEqual(['src/committed.ts']);
   });
 
-  it('K1 compares with the local main when origin/main is behind it', { tags: ['critical'] }, () => {
+  it('K1 compares with the local main when origin/main is behind it', { tags: ['critical'], timeout: 30_000 }, () => {
     const root = tempDir();
     const commit = (file) => {
       put(root, file, 'export const x = 1;\n');

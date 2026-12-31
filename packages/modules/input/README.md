@@ -98,7 +98,7 @@ What Android does not do:
 
 | Path under `Data/` | Holds |
 |---|---|
-| `input/gamecontrollerdb.txt` | Mapping lines the user added. It loads after the bundled database, so a line here wins for its GUID. |
+| `input/gamecontrollerdb.txt` | Mapping lines the user added. It loads after the bundled database, so a line here wins for its GUID. A line without a `platform:` field counts for every platform. |
 | `input/stick-calibration.json` | `{ [deviceKey]: { left, right, updatedAt } }` |
 | `input/trigger-calibration.json` | `{ ["<deviceKey>:<axisIndex>"]: { base, max, deadzone } }` |
 

@@ -48,7 +48,7 @@ const windowOptions = (setup: WindowSetup, plan: WindowPlan): BrowserWindowConst
     paintWhenInitiallyHidden: true,
     webPreferences: {
       preload: paths.preload,
-      sandbox: false,
+      sandbox: config.sandbox === true,
       contextIsolation: true,
       nodeIntegration: false,
       backgroundThrottling: false,

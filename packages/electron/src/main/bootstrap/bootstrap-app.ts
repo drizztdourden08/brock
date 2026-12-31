@@ -80,6 +80,7 @@ const onReady = async ({ ctx, options, dataDirs, schemes, setup }: ReadyInput): 
       icon: setup.icon,
       pagePath: setup.paths.splash,
       preloadPath: setup.paths.splashPreload,
+      sandbox: config.sandbox === true,
     });
     logBoot('splash opened');
   }
@@ -116,7 +117,7 @@ const bootstrapApp = (product: ProductConfig, options: BootstrapOptions = {}): v
   });
   const instance = parseInstanceConfig();
   allowExternalProtocols(options);
-  const paths = resolvePaths(options.paths);
+  const paths = resolvePaths(options.paths, product.window.sandbox);
   const icon = resolveWindowIcon(paths.renderer, instance.name);
   applyAppIdentity(instance.name, { appId: product.appId, iconPath: icon });
   const schemes = [...product.schemes, ...modules.flatMap((m) => m.schemes ?? [])];

@@ -25,7 +25,7 @@ const recordOf = (grant: CatalogGrant, installedName: string): InstalledRecord =
 
 const fetchVerified = async (grant: CatalogGrant, job: JobHandle) => {
   job.step('download');
-  const downloaded = await downloadToFile(grant.url, { signal: job.signal, onProgress: (done) => job.progress(done / grant.bytes) });
+  const downloaded = await downloadToFile(grant.url, { signal: job.signal, bytes: grant.bytes, onProgress: (done) => job.progress(done / grant.bytes) });
   job.setCancellable(false);
   job.step('verify');
   try {

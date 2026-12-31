@@ -8,6 +8,7 @@ interface Downloaded {
 
 interface DownloadOptions {
   signal: AbortSignal;
+  bytes?: number;
   onProgress: (done: number) => void;
   fetch?: typeof fetch;
 }

@@ -18,7 +18,7 @@ const widgetWindowSetup = (setup: WindowSetup, plan: WindowPlan): WidgetWindowSe
       backgroundColor: product.window.backgroundColor,
       webPreferences: {
         preload: paths.preload,
-        sandbox: false,
+        sandbox: product.window.sandbox === true,
         contextIsolation: true,
         nodeIntegration: false,
         backgroundThrottling: false,

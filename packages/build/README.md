@@ -569,6 +569,12 @@ Set it to `false` to turn it off.
 product: { /* ... */ window: { titleBar: { controls: { fullscreen: false, pin: false } } }, widgets: { mainLabel: 'Board', keepFocusWithApp: false } },
 ```
 
+`product.window.sandbox: true` runs the app window, the widget windows and the splash in Chromium's
+system sandbox (off by default). `brock build` and `brock dev` then write each preload as one CommonJS
+file, `preload.cjs` and `splash-preload.cjs`, with its packages inside. The build fails, and names the
+file, when a preload loads anything but `electron`, `events`, `timers` or `url`, or when the two
+preloads share a chunk.
+
 `targets` takes platform ids (`windows`, `macos`, `linux`, `android`, `web`; `ios` is
 reserved) and bundles: `desktop` is Windows, macOS and Linux, `mobile` is Android today and
 iOS once it is supported, with no config change. `web: { manifest: false }` drops the web app

@@ -38,6 +38,7 @@ interface WindowConfig {
   backgroundColor: string;
   splash: SplashConfig;
   titleBar: TitleBarConfig;
+  sandbox?: boolean;
 }
 
 type WindowInput = Partial<Omit<WindowConfig, 'titleBar'>> & { titleBar?: { controls?: Partial<TitleBarControls>; mobile?: boolean } };

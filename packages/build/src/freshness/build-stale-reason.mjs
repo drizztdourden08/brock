@@ -40,7 +40,7 @@ const workspacePackagesUsed = (appDir) => {
   return [...found];
 };
 
-const outputsOf = ({ server, windowless }) => [...(windowless ? [] : BUILD_OUTPUTS), ...(server ? [DIST_SERVER] : [])];
+const outputsOf = ({ server, windowless }) => [...(windowless ? [] : BUILD_OUTPUTS), ...(server ? [[DIST_SERVER]] : [])];
 
 const builtAt = (appDir, { server, windowless }) => {
   const stamps = [...(windowless ? [] : [DIST_RENDERER]), ...(server ? [DIST_SERVER] : [])];
@@ -53,8 +53,8 @@ const builtAt = (appDir, { server, windowless }) => {
  */
 const buildStaleReason = (appDir) => {
   const shape = appShape(appDir);
-  const missing = outputsOf(shape).find((output) => !existsSync(join(appDir, output)));
-  if (missing) return `${missing} is missing`;
+  const missing = outputsOf(shape).find((names) => !names.some((name) => existsSync(join(appDir, name))));
+  if (missing) return `${missing[0]} is missing`;
   const half = shape.windowless ? null : halfBuildReason(appDir);
   if (half) return half;
   const built = builtAt(appDir, shape);

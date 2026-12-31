@@ -1,5 +1,5 @@
 /* @layer renderer-shell @kind component */
-import { useMemo } from 'react';
+import { useState } from 'react';
 import { mergeModules } from '../../modules/merge-modules';
 import { I18nProvider } from '../../i18n/I18nProvider';
 import { useAppI18n } from '../../i18n/useAppI18n';
@@ -10,8 +10,8 @@ import './BrockApp.css';
 
 const BrockApp = <S extends object>(props: BrockAppProps<S>) => {
   const { modules = NO_MODULES, locales, product } = props;
-  const merged = useMemo(() => mergeModules(modules), [modules]);
-  const i18n = useAppI18n(locales, merged.messages, merged.i18n, product);
+  const [start] = useState(() => mergeModules(modules));
+  const i18n = useAppI18n(locales, start.messages, start.i18n, product);
   if (!i18n) return null;
   return (
     <I18nProvider i18n={i18n}>

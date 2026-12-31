@@ -2,7 +2,6 @@
 import { useMemo } from 'react';
 import { composeProfileHooks } from '@drizztdourden08/brock-core';
 import { TesseraProvider } from '@drizztdourden08/tessera/primitives';
-import { mergeModules } from '../../../modules/merge-modules';
 import { NO_TITLE_BAR_ITEMS } from '../../../title-bar/title-bar.constants';
 import { NO_TOURS } from '../../../tours/tours.constants';
 import { useAllToolbars } from '../../../toolbars/useAllToolbars';
@@ -15,6 +14,7 @@ import { SettingsStoreContext } from '../../../stores/settings-context';
 import { Announcer } from '../../../announce/Announcer';
 import { BrockContext } from '../../brock-context';
 import type { BrockContextValue } from '../../brock-context.type';
+import { useAppModules } from '../behavior/useAppModules';
 import { useAppScreens } from '../behavior/useAppScreens';
 import { useTesseraSetup } from '../behavior/useTesseraSetup';
 import { useHostBoot } from '../behavior/useHostBoot';
@@ -30,7 +30,7 @@ import { widgetWindowId } from '../../../widgets/widget-window-id';
 import { NO_WIDGETS } from '../../../widgets/widget.constants';
 import { NO_KITS } from '../../../widgets/kits/widget-kit.constants';
 import { ModuleProviders } from './ModuleProviders';
-import { NO_MODULES, NO_SHORTCUTS, NO_TABS } from '../BrockApp.constants';
+import { NO_SHORTCUTS, NO_TABS } from '../BrockApp.constants';
 import { NO_BOOT_TASKS } from '../../../boot/boot.constants';
 import { useRendererLogging } from '../../../log/useRendererLogging';
 import type { BrockAppProps } from '../BrockApp.type';
@@ -40,11 +40,11 @@ import { useControlSources } from '../behavior/useControlSources';
 
 const BrockAppBody = <S extends object>(props: BrockAppProps<S>) => {
   const {
-    product, settings, modules = NO_MODULES, bootTasks = NO_BOOT_TASKS, widgets = NO_WIDGETS, widgetKits = NO_KITS, widgetLayout, widgetContext, widgetDisabled, layout = 'menu',
+    product, settings, bootTasks = NO_BOOT_TASKS, widgets = NO_WIDGETS, widgetKits = NO_KITS, widgetLayout, widgetContext, widgetDisabled, layout = 'menu',
     screenGroups, profileHooks, profiles, dataDomains, beforeQuit, onBeforeQuit, review, titleBar = NO_TITLE_BAR_ITEMS, titleBarMenu, tours = NO_TOURS, bugReport, sessionLog, showFlags, volume, developerTools, restoreNavigation, menuBar,
   } = props;
 
-  const merged = useMemo(() => mergeModules(modules), [modules]);
+  const merged = useAppModules(props);
   const poppedId = useMemo(widgetWindowId, []);
   const overrides = useTesseraSetup(product);
   const composedHooks = useMemo(() => composeProfileHooks([...merged.profileHooks, profileHooks]), [merged.profileHooks, profileHooks]);

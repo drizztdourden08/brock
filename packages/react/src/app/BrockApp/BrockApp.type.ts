@@ -5,6 +5,7 @@ import type { MenuEntry, MenuEntryDef, MenuItem } from '../../menu/menu.type';
 import type { MenuConfig, MenuIssue, MenuOverrideRecord } from '../../menu/menu-config.type';
 import type { WindowTitleBarAction } from '@drizztdourden08/tessera/composites';
 import type { EscapeStack } from '@drizztdourden08/tessera/primitives';
+import type { OnModuleProblem } from '../../modules/module-problem.type';
 import type { ModuleBucket, RendererModule } from '../../modules/renderer-module.type';
 import type { RendererBootTask } from '../../boot/renderer-boot.type';
 import type { BeforeQuit, OnBeforeQuit } from '../../quit/quit.type';
@@ -60,6 +61,7 @@ interface BrockAppProps<S extends object> {
   screens?: ScreenDef[];
   screenTree?: ScreenTree;
   modules?: RendererModule[];
+  onModuleProblem?: OnModuleProblem;
   bootTasks?: RendererBootTask[];
   widgets?: readonly WidgetDef[];
   widgetKits?: readonly WidgetKitDef[];

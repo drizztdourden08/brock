@@ -15,6 +15,7 @@ import { buildCachePlugin } from '@drizztdourden08/build-cache/vite';
 import { devOnlyPlugin } from './dev-only/dev-only-plugin.mjs';
 import { esmShimPlacement } from './build-options/esm-shim-placement.mjs';
 import { mainProcessGuard } from './build-options/main-process-guard.mjs';
+import { preloadBuild } from './build-options/preload-build.mjs';
 import { findWorkspaceRoot } from './workspace.mjs';
 import { declaredExternalsPlugin } from './declared-externals.mjs';
 import { devServerPort } from './dev-server-port.mjs';
@@ -118,6 +119,8 @@ const splashPreloadEntry = (rootDir) => {
   }
 };
 
+const preloadEntries = (rootDir) => ({ preload: resolve(rootDir, 'electron/preload.ts'), ...splashPreloadEntry(rootDir) });
+
 /**
  * @param {string} rootDir The app root (the folder holding brock.config.ts)
  * @param {import('electron-vite').UserConfig} [overrides] Merged over the base config
@@ -152,10 +155,8 @@ const defineBrockViteConfig = async (rootDir, overrides = {}) => {
       plugins: [mainProcessGuard({ rootDir, bundle: 'preload bundle', options: mainProcess }), buildReusePlugin({ rootDir, target: 'preload' }), esmShimPlacement()],
       resolve: { alias, dedupe: SHARED_SINGLETONS },
       build: {
-        externalizeDeps,
         outDir: resolve(rootDir, 'dist/preload'),
-        rollupOptions,
-        lib: { entry: { preload: resolve(rootDir, 'electron/preload.ts'), ...splashPreloadEntry(rootDir) } },
+        ...preloadBuild({ sandboxed: product.window?.sandbox === true, externalizeDeps, rollupOptions, entry: preloadEntries(rootDir) }),
       },
     },
     renderer: {

@@ -10,6 +10,7 @@ interface SplashSetup {
   icon: string | undefined;
   pagePath: string;
   preloadPath: string;
+  sandbox: boolean;
 }
 
 export type { SplashSetup };

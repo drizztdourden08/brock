@@ -11,6 +11,7 @@ const CONNECTION_TEXT = {
   check: msg('randomizer:connection.check'),
   checking: msg('randomizer:connection.checking'),
   reachable: msg('randomizer:connection.reachable'),
+  slotAccepted: msg('randomizer:connection.slotAccepted'),
 } as const;
 
 const CONNECTION_TEXT_FIELDS: readonly ConnectionTextField[] = ['host', 'port', 'slotName'];

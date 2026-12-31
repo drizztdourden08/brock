@@ -13,7 +13,7 @@ const answerConnect = (
   const { room } = wires;
   if ((room.password ?? null) !== packet.password) {
     pushTo(wires, socket, [{ cmd: 'ConnectionRefused', errors: ['InvalidPassword'] }]);
-  } else if (packet.tags.includes('Tracker')) {
+  } else if (packet.tags.includes('Tracker') && !packet.slot_data) {
     if (wires.live === socket) wires.live = null;
     const reply = answerTracker(room.tracked ?? {}, room.players, packet);
     if (reply.cmd === 'Connected') wires.trackerNames.set(socket, packet.name);

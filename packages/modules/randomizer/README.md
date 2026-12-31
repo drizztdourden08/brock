@@ -39,10 +39,16 @@ An `InventorySlot` lists the levels of an item in `tiers`. `tierLabels` names th
 
 | Export | Holds |
 |---|---|
-| Types | `ArchipelagoSocket`, `OnlineHost`, `OnlineConnection`, `ReceivedItem`, `ScoutedLocation`, `ScoutedInput`, `SlotReading`, `ArchipelagoClient`, `DataPackageCache`, `NetworkStatus`, `RoomMessage`, `ProbeResult` and the Archipelago packet types. |
+| Types | `ArchipelagoSocket`, `OnlineHost`, `OnlineConnection`, `ReceivedItem`, `ScoutedLocation`, `ScoutedInput`, `SlotReading`, `ArchipelagoClient`, `DataPackageCache`, `NetworkStatus`, `RoomMessage`, `ProbeResult`, `ProbeSlot` and the Archipelago packet types. |
 | `ARCHIPELAGO_PROTOCOL_VERSION` | The protocol version sent when the game gives none. |
 
 A game gives an `ArchipelagoGame` as `RandomizerGame.archipelago`. The client is pure TypeScript and talks to the game only through `OnlineHost`.
+
+'Check server' in the profile form joins the room with the slot name and the password, and hands the slot data to `ArchipelagoGame.slot`. A game refuses with `{ kind: 'version', message }`, and the form shows that message beside the button. So `slot` only reads: it runs before a session exists. The check joins as a tracker without items, so the room does not count it as a player. Without a slot name it only asks whether the server answers and has the game.
+
+The start of an online profile asks the same question. A room or a game that refuses the slot stops the start, and `gateRandomizerBoot` returns the reason in `detail`. A server that does not answer does not stop it, because the session keeps trying to connect.
+
+`probeServer` does the same for a game's own code: give it `game` and a `ProbeSlot` as `slot`.
 
 ## Archipelia
 

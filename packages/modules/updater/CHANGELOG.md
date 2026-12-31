@@ -1,5 +1,13 @@
 # @drizztdourden08/brock-updater
 
+## 0.137.0
+
+### Patch Changes
+
+- @drizztdourden08/brock-core@0.137.0
+- @drizztdourden08/brock-electron@0.137.0
+- @drizztdourden08/brock-react@0.137.0
+
 ## 0.136.0
 
 ### Patch Changes

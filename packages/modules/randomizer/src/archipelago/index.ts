@@ -55,7 +55,7 @@ export type { MessageKind, RoomMessage } from './messages/message-log.type';
 export type { ConnectionState, NetworkPlayer, NetworkStatus } from './network/network-status.type';
 export { createNetworkMonitor } from './network/network-monitor';
 export type { NetworkMonitor, NetworkMonitorDeps } from './network/network-monitor.type';
-export type { ProbeConfig, ProbeResult } from './probe/probe.type';
+export type { ProbeConfig, ProbeResult, ProbeSlot } from './probe/probe.type';
 export { createBrowserSocket } from './socket/browser-socket';
 export { openSocketLink } from './socket/socket-link';
 export type { CreateSocket, SocketLink, SocketLinkHandlers } from './socket/socket-link.type';

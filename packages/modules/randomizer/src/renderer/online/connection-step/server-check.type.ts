@@ -1,11 +1,20 @@
 /* @layer renderer-shell @kind types */
 import type { Text } from '@drizztdourden08/brock-core/i18n';
-type ServerCheckPhase = 'idle' | 'checking' | 'done';
+
+interface ServerAnswer {
+  ok: boolean;
+  message: Text;
+}
+
+interface CheckedForm {
+  form: string;
+  answer: ServerAnswer | null;
+}
 
 interface ServerCheck {
-  phase: ServerCheckPhase;
-  message: Text | null;
+  checking: boolean;
+  answer: ServerAnswer | null;
   check(): void;
 }
 
-export type { ServerCheck, ServerCheckPhase };
+export type { CheckedForm, ServerCheck };

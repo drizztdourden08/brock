@@ -1,35 +1,33 @@
 /* @layer renderer-shell @kind hook */
 import { useCallback, useState } from 'react';
-import type { Text } from '@drizztdourden08/brock-core/i18n';
-import { probeServer, serverAddressError } from '../../../../archipelago';
-import type { ProbeConfig } from '../../../../archipelago';
+import { probeServer, serverAddressError, slotNameError } from '../../../../archipelago';
 import { useRandomizerGame } from '../../../game-registry/behavior/useRandomizerGame';
 import { CONNECTION_TEXT } from '../ServerFields/ServerFields.constants';
-import { connectionAddress } from '../connection-address';
 import type { ConnectionForm } from '../connection-form.type';
-import type { ServerCheck, ServerCheckPhase } from '../server-check.type';
+import { probeConfigOf } from '../probe-config-of';
+import type { CheckedForm, ServerCheck } from '../server-check.type';
 
 const useServerCheck = (form: ConnectionForm): ServerCheck => {
   const archipelago = useRandomizerGame()?.archipelago;
-  const [phase, setPhase] = useState<ServerCheckPhase>('idle');
-  const [message, setMessage] = useState<Text | null>(null);
+  const [checked, setChecked] = useState<CheckedForm | null>(null);
+  const formKey = JSON.stringify(form);
+  const current = checked?.form === formKey ? checked : null;
   const check = useCallback(() => {
-    const problem = serverAddressError({ host: form.host, port: form.port });
+    const { host, port, slotName } = form;
+    const problem = serverAddressError({ host, port }) ?? (slotName === '' ? null : slotNameError(slotName));
     if (problem !== null) {
-      setMessage(problem);
+      setChecked({ form: formKey, answer: { ok: false, message: problem } });
       return;
     }
-    const config: ProbeConfig = { url: connectionAddress(form) };
-    if (archipelago) config.game = archipelago.name;
-    const make = archipelago?.createSocket?.bind(archipelago);
-    if (make) config.createSocket = make;
-    setPhase('checking');
+    const config = probeConfigOf(form, archipelago);
+    setChecked({ form: formKey, answer: null });
     void probeServer(config).then((result) => {
-      setMessage(result.ok ? CONNECTION_TEXT.reachable : result.reason);
-      setPhase('done');
+      const accepted = config.slot === undefined ? CONNECTION_TEXT.reachable : CONNECTION_TEXT.slotAccepted;
+      const answer = { ok: result.ok, message: result.ok ? accepted : result.reason };
+      setChecked((last) => (last?.form === formKey ? { form: formKey, answer } : last));
     });
-  }, [form, archipelago]);
-  return { phase, message, check };
+  }, [form, formKey, archipelago]);
+  return { checking: current !== null && current.answer === null, answer: current?.answer ?? null, check };
 };
 
 export { useServerCheck };

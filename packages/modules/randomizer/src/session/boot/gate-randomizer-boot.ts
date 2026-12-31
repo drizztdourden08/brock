@@ -21,6 +21,7 @@ const gateRandomizerBoot = async (profileId: string, config: RandomizerProfileCo
   if (pending === null) {
     return blockedResult(msg(factory.placementBacked ? 'randomizer:boot.no-seed' : 'randomizer:boot.not-prepared'));
   }
+  if ('blocked' in pending) return blockedResult(pending.blocked);
   pendingBoot.set(pending);
   return { ok: true };
 };

@@ -4,9 +4,10 @@ import { parseServerPackets } from '../handshake/parse-server-packets';
 import type { ArchipelagoSocket } from '../protocol/socket.type';
 import { createBrowserSocket } from '../socket/browser-socket';
 import { PROBE_TIMEOUT_MS } from './probe.constants';
+import { noAnswerReason } from './no-answer-reason';
 import type { AttemptResult } from './probe-attempt.type';
+import { createProbeReader } from './probe-reader';
 import type { ProbeConfig, ProbeResult } from './probe.type';
-import { roomInfoResult } from './room-info-result';
 
 const closeQuietly = (socket: ArchipelagoSocket): void => {
   try {
@@ -18,11 +19,12 @@ const closeQuietly = (socket: ArchipelagoSocket): void => {
 
 const probeOnce = (url: string, config: ProbeConfig): Promise<AttemptResult> =>
   new Promise((resolve) => {
-    const { game, createSocket = createBrowserSocket } = config;
+    const { createSocket = createBrowserSocket } = config;
     let settled = false;
     let opened = false;
     let timer: ReturnType<typeof setTimeout> | null = null;
     let socket: ArchipelagoSocket;
+    const reader = createProbeReader(url, config, (packet) => socket.send(JSON.stringify([packet])));
 
     const finish = (result: ProbeResult): void => {
       if (settled) return;
@@ -39,10 +41,7 @@ const probeOnce = (url: string, config: ProbeConfig): Promise<AttemptResult> =>
       resolve({ result: { ok: false, reason: msg('randomizer:probe.invalid-url', { detail }) }, opened });
       return;
     }
-    timer = setTimeout(
-      () => finish({ ok: false, reason: msg('randomizer:probe.timed-out', { seconds: String(PROBE_TIMEOUT_MS / 1000) }) }),
-      PROBE_TIMEOUT_MS,
-    );
+    timer = setTimeout(() => finish({ ok: false, reason: noAnswerReason('timed-out', reader.askedSlot) }), PROBE_TIMEOUT_MS);
 
     socket.onOpen(() => {
       opened = true;
@@ -50,10 +49,11 @@ const probeOnce = (url: string, config: ProbeConfig): Promise<AttemptResult> =>
     socket.onMessage((text) => {
       for (const packet of parseServerPackets(text)) {
         opened = true;
-        if (packet.cmd === 'RoomInfo') finish(roomInfoResult(packet, url, game));
+        const result = reader.read(packet);
+        if (result !== null) finish(result);
       }
     });
-    socket.onClose(() => finish({ ok: false, reason: msg('randomizer:probe.closed') }));
+    socket.onClose(() => finish({ ok: false, reason: noAnswerReason('closed', reader.askedSlot) }));
   });
 
 export { probeOnce };

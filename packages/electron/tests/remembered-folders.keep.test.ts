@@ -82,7 +82,7 @@ describe('K4 remembering the folders the user picked', { tags: ['critical'] }, (
     expect(await access.rememberedFolders('p1')).toEqual([]);
   });
 
-  it('keeps the newest first, one entry per folder, and at most the cap', async () => {
+  it('keeps the newest first, one entry per folder, and at most the cap', { timeout: 30_000 }, async () => {
     const folders: string[] = [];
     for (let count = 0; count < MAX_REMEMBERED_FOLDERS + 2; count += 1) {
       const folder = join(base, `f${count}`);

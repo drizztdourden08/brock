@@ -2,7 +2,7 @@
 import type { ReactNode } from 'react';
 import type { AppLogBus } from '../../../../log/app-log.type';
 import type { MenuEntryDef } from '../../../../menu/menu.type';
-import type { TitleBarActionSource } from '../../../../modules/renderer-module.type';
+import type { TitleBarSources } from '../../../../title-bar/title-bar-sources.type';
 import type { SearchAction } from '../../../../search/search.type';
 import type { ScreenRailGroup } from '../../../../shell/ScreenRail/ScreenRail.type';
 import type { SettingsStore } from '../../../../stores/settings-store.type';
@@ -24,7 +24,7 @@ interface AppShellProps<S extends object> {
   log: AppLogBus;
   moduleIds?: readonly string[];
   moduleMenu: readonly MenuEntryDef[];
-  titleBarActions?: readonly TitleBarActionSource[];
+  titleBarActions: TitleBarSources;
   searchActions?: readonly SearchAction[];
   widgets?: readonly WidgetDef[];
   widgetKits?: readonly WidgetKitDef[];

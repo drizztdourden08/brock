@@ -5,17 +5,16 @@ import { buildSearchIndex } from '../../search/build-search-index';
 import { entrySeed } from '../../search/seeds/entry-seed';
 import type { IndexEntry } from '../../search/search.type';
 import { bucketHub } from './bucket-hub';
+import { moduleBucketProblems } from './module-bucket-problems';
 import type { ScreenTree } from './screen-tree.type';
+import { treeIds } from './tree-ids';
 
 const problemsOf = (tree: ScreenTree, buckets: readonly ModuleBucket[]): string[] => {
-  const taken = new Set([...tree.config.buckets.map((bucket) => bucket.id), ...tree.screens.map((screen) => screen.id), ...(tree.base ? [tree.base.id] : [])]);
-  return buckets.flatMap(({ bucket, entries }) => {
-    const known = taken.has(bucket.id);
-    taken.add(bucket.id);
-    return [
-      ...(known ? [`the module bucket "${bucket.id}" has the id of a bucket or screen that is already declared`] : []),
-      ...entries.filter((entry) => entry.bucket !== bucket.id).map((entry) => `the entry "${entry.id}" of the module bucket "${bucket.id}" names the bucket "${entry.bucket}"`),
-    ];
+  const taken = new Set(treeIds(tree));
+  return buckets.flatMap((added) => {
+    const problems = moduleBucketProblems(added, taken);
+    taken.add(added.bucket.id);
+    return problems;
   });
 };
 

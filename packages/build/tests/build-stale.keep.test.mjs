@@ -1,5 +1,5 @@
 /* @layer tooling-scripts @kind test */
-import { mkdirSync, mkdtempSync, readdirSync, rmSync, statSync, utimesSync, writeFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, readdirSync, renameSync, rmSync, statSync, utimesSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { afterEach, describe, expect, it } from 'vitest';
@@ -59,6 +59,12 @@ describe('K1 buildStaleReason', { tags: ['critical'] }, () => {
     const half = builtApp(tempRoot());
     age(join(half, 'dist/electron/main.js'), 5);
     expect(buildStaleReason(half)).toMatch(/dev launch rebuilt main/);
+  });
+
+  it('takes the preload of a sandboxed build for the same output', () => {
+    const root = builtApp(tempRoot());
+    renameSync(join(root, 'dist/preload/preload.mjs'), join(root, 'dist/preload/preload.cjs'));
+    expect(buildStaleReason(root)).toBeNull();
   });
 
   it('names the source that changed since the last build', () => {

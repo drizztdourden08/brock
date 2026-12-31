@@ -9,7 +9,7 @@ import { replaySplash } from './replay-splash';
 import { splashBounds } from './splash-bounds';
 import type { SplashSetup } from './splash-setup.type';
 
-const openSplash = ({ plan, size, title, version, backgroundColor, icon, pagePath, preloadPath }: SplashSetup): BrowserWindow => {
+const openSplash = ({ plan, size, title, version, backgroundColor, icon, pagePath, preloadPath, sandbox }: SplashSetup): BrowserWindow => {
   const splash = new BrowserWindow({
     ...splashBounds(plan, size),
     title,
@@ -27,7 +27,7 @@ const openSplash = ({ plan, size, title, version, backgroundColor, icon, pagePat
     skipTaskbar: plan.headless,
     show: false,
     backgroundColor,
-    webPreferences: { preload: preloadPath, sandbox: false, contextIsolation: true, nodeIntegration: false, backgroundThrottling: false, offscreen: plan.headless },
+    webPreferences: { preload: preloadPath, sandbox, contextIsolation: true, nodeIntegration: false, backgroundThrottling: false, offscreen: plan.headless },
   });
   bootState.splash = splash;
   bootState.headless = plan.headless;

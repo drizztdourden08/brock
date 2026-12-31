@@ -6,7 +6,6 @@ import { instanceName } from '../../../../host/instance-name';
 import { StandardOverlays } from '../../../../overlays/StandardOverlays/StandardOverlays';
 import { ScreenHost } from '../../../../screens/ScreenHost/ScreenHost';
 import { withoutActionEntries } from '../../../../shell/TitleBar/behavior/without-action-entries';
-import { NO_ACTION_SOURCES } from '../../../../shell/TitleBar/TitleBar.constants';
 import { useScreenRegistry } from '../../../../screens/useScreenRegistry';
 import { useBrock } from '../../../useBrock';
 import { WidgetHost } from '../../../../widgets/WidgetHost/WidgetHost';
@@ -35,6 +34,7 @@ import { AppBackground } from '../AppBackground';
 import { AppRail } from '../AppRail';
 import { AppStage } from '../AppStage';
 import { AppTitleBar } from '../AppTitleBar';
+import { ModuleActionHooks } from '../ModuleActionHooks';
 import { JobHost } from '../../../../jobs/JobHost';
 import { useStartupPrompts } from '../../../../startup/useStartupPrompts';
 import { TourHost } from '../../../../tours/TourHost';
@@ -43,7 +43,7 @@ import { useBootPreload } from '../../../../lazy/useBootPreload';
 import type { AppShellProps } from './AppShell.type';
 
 const AppShell = <S extends object>(props: AppShellProps<S>) => {
-  const { settingsStore, bootTasks, log, moduleIds = NO_MODULE_IDS, moduleMenu, titleBarActions = NO_ACTION_SOURCES, searchActions, widgets, widgetKits, toolbars, toolbarPlacement, background, widgetLayout, widgetContext, widgetDisabled, layout = 'menu', screenGroups, review, startupPrompts, volume, restoreNavigation, menuBar } = props;
+  const { settingsStore, bootTasks, log, moduleIds = NO_MODULE_IDS, moduleMenu, titleBarActions, searchActions, widgets, widgetKits, toolbars, toolbarPlacement, background, widgetLayout, widgetContext, widgetDisabled, layout = 'menu', screenGroups, review, startupPrompts, volume, restoreNavigation, menuBar } = props;
   const { product, home, homeScreen, logoSrc } = useBrock();
   const titleBar = useTitleBarShown(product.window.titleBar.mobile);
   const controls = useBarControls(product.window.titleBar.controls);
@@ -56,8 +56,7 @@ const AppShell = <S extends object>(props: AppShellProps<S>) => {
   useOpenHomeOnStart(phase === 'painting' || phase === 'ready');
   useRendererBoot(settingsStore, bootTasks);
   const ready = phase === 'ready';
-  useProfileHydration(settingsStore);
-  useSaveFailureToast(settingsStore);
+  useProfileHydration(settingsStore); useSaveFailureToast(settingsStore);
   useShellInput();
   useProfileViews(settingsStore, volume, restoreNavigation);
   useIpcLogBridge(log); useAppOpenBridge();
@@ -78,6 +77,7 @@ const AppShell = <S extends object>(props: AppShellProps<S>) => {
 
   return (
     <>
+      <ModuleActionHooks sources={titleBarActions.modules} />
       <Box className="brock-app" inert={failure !== null}>
         {titleBar && (
           <AppTitleBar

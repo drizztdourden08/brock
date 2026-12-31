@@ -8,11 +8,17 @@ type MappingDbInput = Pick<MainContext, 'files' | 'paths' | 'log'> & {
   bundledPath: string | undefined;
 };
 
+interface QueuedFile {
+  path: string;
+  entries: MappingEntry[];
+}
+
 interface MappingDb {
   load: () => Promise<void>;
+  report: () => void;
   add: (mapping: string) => Promise<boolean>;
   list: () => MappingEntry[];
   forGuid: (guid: string) => string | null;
 }
 
-export type { MappingDbInput, MappingDb };
+export type { MappingDbInput, MappingDb, QueuedFile };

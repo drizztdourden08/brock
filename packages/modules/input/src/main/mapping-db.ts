@@ -1,10 +1,11 @@
 /* @layer electron-main @kind logic */
 import { existsSync } from 'node:fs';
 import { readFile } from 'node:fs/promises';
-import type { MappingDb, MappingDbInput } from './mapping-db.type';
+import type { MappingDb, MappingDbInput, QueuedFile } from './mapping-db.type';
 import { bundledDbCandidates } from './bundled-db-candidates';
 import { isMappingLine } from '../mapping/is-mapping-line';
-import { guidsOfFile } from '../mapping/mapping-sources';
+import { countMappingsInUse } from '../mapping/count-mappings-in-use';
+import { entriesOfFile } from '../mapping/entries-of-file';
 import { parseMapping } from '../mapping/parse-mapping';
 import { parseMappings } from '../mapping/parse-mappings';
 import type { MappingEntry, MappingSource } from '../mapping/mapping-entry.type';
@@ -14,19 +15,41 @@ const createMappingDb = ({ addon, files, paths, log, bundledPath }: MappingDbInp
   let cached: MappingEntry[] | null = null;
   let bundledGuids = new Set<string>();
   let userGuids = new Set<string>();
+  let queued: QueuedFile[] = [];
+
+  const queue = (path: string, text: string | null): MappingEntry[] => {
+    if (text === null) {
+      log(`input: could not read the mapping file ${path}`, 'warn');
+      return [];
+    }
+    addon.addMappingsFromFile(path);
+    const entries = entriesOfFile(text, process.platform);
+    queued.push({ path, entries });
+    log(`input: queued ${path}, SDL reads it when it starts`);
+    return entries;
+  };
 
   const load = async (): Promise<void> => {
+    queued = [];
     const bundled = bundledDbCandidates(bundledPath).find((candidate) => existsSync(candidate));
     if (bundled) {
-      log(`input: ${addon.addMappingsFromFile(bundled)} mappings from ${bundled}`);
-      bundledGuids = guidsOfFile(await readFile(bundled, 'utf8').catch(() => null), process.platform);
+      const entries = queue(bundled, await readFile(bundled, 'utf8').catch(() => null));
+      bundledGuids = new Set(entries.map((entry) => entry.guid));
     } else log('input: no bundled mapping database found', 'warn');
     if (await files.exists(USER_DB_PATH)) {
-      const userPath = paths.data(USER_DB_PATH);
-      log(`input: ${addon.addMappingsFromFile(userPath)} mappings from ${userPath}`);
-      userGuids = guidsOfFile(await files.readText(USER_DB_PATH), process.platform);
+      const entries = queue(paths.data(USER_DB_PATH), await files.readText(USER_DB_PATH));
+      for (const entry of entries) if (!entry.platform) addon.addMapping(entry.mapping);
+      userGuids = new Set(entries.map((entry) => entry.guid));
     }
     cached = null;
+  };
+
+  const report = (): void => {
+    const sdlLines = addon.mappingList?.() ?? [];
+    if (sdlLines.length === 0) return;
+    for (const { path, entries } of queued) {
+      log(`input: SDL uses ${countMappingsInUse(entries, sdlLines)} of ${entries.length} mappings from ${path}`);
+    }
   };
 
   const add = async (mapping: string): Promise<boolean> => {
@@ -53,7 +76,7 @@ const createMappingDb = ({ addon, files, paths, log, bundledPath }: MappingDbInp
     return entries;
   };
 
-  return { load, add, list, forGuid: addon.mappingForGuid };
+  return { load, report, add, list, forGuid: addon.mappingForGuid };
 };
 
 export { createMappingDb };

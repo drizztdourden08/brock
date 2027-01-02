@@ -16,7 +16,7 @@ interface StreamCandidate {
   durationSeconds: number | null;
   loopSample: number;
   sampleRate: number;
-  toBlob: () => Blob;
+  toBlob: () => Blob | Promise<Blob>;
 }
 
 interface LocatedRequest {

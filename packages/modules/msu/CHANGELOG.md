@@ -1,5 +1,16 @@
 # @drizztdourden08/brock-msu
 
+## 0.137.2
+
+### Patch Changes
+
+- ee86ea5: Changing the music no longer stops the game on phones. MSU-1 and opuz files are decoded and rebuilt in slices of 4 ms with room for frames between them, and a long MSU-1 file with an address plays from it without being read through the native bridge.
+- Updated dependencies [ee86ea5]
+  - @drizztdourden08/brock-react@0.137.2
+  - @drizztdourden08/brock-tools@0.137.2
+  - @drizztdourden08/brock-core@0.137.2
+  - @drizztdourden08/brock-electron@0.137.2
+
 ## 0.137.1
 
 ### Patch Changes

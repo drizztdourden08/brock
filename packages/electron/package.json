@@ -1,6 +1,6 @@
 {
   "name": "@drizztdourden08/brock-electron",
-  "version": "0.137.1",
+  "version": "0.137.2",
   "description": "Brock Electron layer: main-process bootstrap, window and splash, IPC handlers, diagnostics; the preload bridge builder.",
   "type": "module",
   "license": "MIT",

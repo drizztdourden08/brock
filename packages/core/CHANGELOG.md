@@ -1,5 +1,7 @@
 # @drizztdourden08/brock-core
 
+## 0.137.2
+
 ## 0.137.1
 
 ## 0.137.0

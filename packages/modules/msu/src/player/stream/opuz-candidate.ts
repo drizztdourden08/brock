@@ -9,8 +9,8 @@ const opuzCandidate = (bytes: Uint8Array): StreamCandidate => {
   const { ranges, loopRange } = parseOpuz(bytes);
   const samples = ranges.reduce((sum, range) => sum + range.samples, 0);
   const loopSample = ranges.slice(0, loopRange ?? 0).reduce((sum, range) => sum + range.samples, 0);
-  const toBlob = (): Blob => {
-    const ogg = buildOggOpus(opuzStreamPackets(ranges), { channels: OPUZ_CHANNELS, preSkip: ranges[0]?.drop ?? 0 });
+  const toBlob = async (): Promise<Blob> => {
+    const ogg = await buildOggOpus(opuzStreamPackets(ranges), { channels: OPUZ_CHANNELS, preSkip: ranges[0]?.drop ?? 0 });
     return new Blob([ogg as Uint8Array<ArrayBuffer>], { type: 'audio/ogg' });
   };
   return {

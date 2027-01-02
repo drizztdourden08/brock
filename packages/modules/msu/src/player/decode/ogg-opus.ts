@@ -1,4 +1,5 @@
 /* @layer core @kind logic */
+import { createPacer } from '../pace';
 import type { OpusPacket } from './opus-packets';
 import type { OggOpusOptions, OggPage } from './ogg-opus.type';
 import { OGG_FLAG_BOS, OGG_FLAG_EOS, OGG_LACING_UNIT, OGG_MAX_SEGMENTS } from './ogg-opus.constants';
@@ -31,7 +32,7 @@ const audioPages = (packets: OpusPacket[]): OggPage[] => {
   return pages;
 };
 
-const buildOggOpus = (packets: OpusPacket[], options: OggOpusOptions): Uint8Array => {
+const buildOggOpus = async (packets: OpusPacket[], options: OggOpusOptions): Promise<Uint8Array> => {
   const { channels, preSkip } = options;
   if (packets.length === 0) throw new Error('Cannot build an Ogg-Opus stream with no packets');
 
@@ -46,7 +47,12 @@ const buildOggOpus = (packets: OpusPacket[], options: OggOpusOptions): Uint8Arra
   if (lastPage === undefined) throw new Error('An Ogg-Opus stream has no pages');
   lastPage.flags |= OGG_FLAG_EOS;
 
-  const built = pages.map((page) => buildOggPage(page, serial));
+  const rest = createPacer();
+  const built: Uint8Array[] = [];
+  for (const page of pages) {
+    built.push(buildOggPage(page, serial));
+    await rest();
+  }
   const total = built.reduce((sum, p) => sum + p.length, 0);
   const stream = new Uint8Array(total);
   let at = 0;

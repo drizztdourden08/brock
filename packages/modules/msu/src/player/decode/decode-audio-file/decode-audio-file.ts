@@ -5,8 +5,8 @@ import { hasOpuzMagic } from '../parse-opuz';
 import type { DecodedAudio } from './decode-audio-file.type';
 import { isOpuzName } from './is-opuz-name';
 
-const decodeMsu1 = (ctx: BaseAudioContext, bytes: Uint8Array): DecodedAudio => {
-  const { channels, loopSample, sampleRate } = parseMsu1(bytes);
+const decodeMsu1 = async (ctx: BaseAudioContext, bytes: Uint8Array): Promise<DecodedAudio> => {
+  const { channels, loopSample, sampleRate } = await parseMsu1(bytes);
   const [firstChannel] = channels;
   if (firstChannel === undefined) throw new Error('An MSU-1 file decoded to no channels');
   const buffer = ctx.createBuffer(channels.length, firstChannel.length, sampleRate);

@@ -22,7 +22,7 @@ const channelSlices = (decoded: AudioBuffer, from: number, to: number): Float32A
 
 const decodeRange = async (range: OpuzRange): Promise<Float32Array<ArrayBuffer>[]> => {
   const { packets, drop, samples } = range;
-  const stream = buildOggOpus(packets, { channels: OPUZ_CHANNELS, preSkip: 0 });
+  const stream = await buildOggOpus(packets, { channels: OPUZ_CHANNELS, preSkip: 0 });
   const decoded = await scratch().decodeAudioData(stream.buffer as ArrayBuffer);
   const from = Math.min(drop, decoded.length);
   return channelSlices(decoded, from, Math.min(from + samples, decoded.length));

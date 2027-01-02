@@ -15,7 +15,7 @@ const prepareStream = async (request: StreamRequest): Promise<StreamedAudio | nu
   const candidate = streamCandidate(fileName, bytes, ctx.sampleRate);
   if (!worthProbing(candidate, request)) return null;
 
-  const blob = candidate.toBlob();
+  const blob = await candidate.toBlob();
   const url = URL.createObjectURL(blob);
   const probed = await probeDuration(url);
   const decodedBytes = candidate.decodedBytes ?? decodedBytesOf(ctx, probed ?? 0);
